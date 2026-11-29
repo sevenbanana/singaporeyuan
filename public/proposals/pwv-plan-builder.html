@@ -162,6 +162,18 @@ details.adv summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--go
 .flex{border:1.5px solid #D9C59C;background:var(--card);border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;gap:16px;font-size:15px;font-weight:600;color:var(--navy)}
 .flex span{color:var(--muted);font-weight:500}
 .notes{margin-top:8px;font-size:11.5px;color:var(--muted);text-align:right;line-height:1.7}
+.strip .c{color:var(--navy);font-weight:800}
+.rates{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 10px}
+.rates h4{font-size:13.5px;font-weight:800;color:var(--navy)}
+.rates h4 small{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+.prt{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.prt th,.prt td{padding:5px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.prt th{font-size:11.5px;font-weight:700;color:var(--muted);vertical-align:bottom;line-height:1.35}
+.prt th:first-child,.prt td:first-child{text-align:left}
+.prt tbody tr:last-child td{border-bottom:0}
+.prt td:first-child{font-weight:800;color:var(--navy)}
+.prt td.end{color:var(--muted);font-weight:600}
+.rates .ref{margin-top:6px;font-size:11.5px;color:var(--muted)}
 
 /* ---------- 网站页脚 ---------- */
 .site-foot{border-top:1px solid rgba(184,134,43,.2);background:#F4ECDB;margin-top:40px}
@@ -661,6 +673,32 @@ function growPV(g, t, anp, n){
   return Math.round(arr[n-1] * 100 * anp / pre / 100) * 100 + extra;
 }
 
+/* ---------- 4% / 0% 投资回报：按 AIA 计划书（PI）口径估算 ----------
+   PI 演示：分红再投资、不领取，回报率为扣除基金管理费之前。逐年：交保费 + Welcome Bonus（不含 Q4 额外送，PI 不含）
+   + Investment Bonus（第 8 至 11 年）→ 按（回报 − 基金管理费）增长 → 第 1 至 7 年扣补充费，第 8 年起加 0.4% Performance Bonus
+   → 扣保障费用：（已交保费 − 保单价值）× 年龄费率。保单价值高于已交保费时没有保障费用。
+   年龄费率 q = 1.8458e-5 × e^(0.102 × 年龄)，用 2026-11 三份 GAIF PI（2 Pay 10 万 / 15 万、5 Pay 6 万，39 至 40 岁）校准：
+   4% 误差约 0.3% 以内，0% 误差约 1.5% 以内，降至 0 的年龄差 1 岁以内。 */
+const COI_A = 1.8458e-5, COI_B = 0.102;
+const FMC_OF = { GAIF: 1.5, elite: 1.45, index: 1 };
+function estPV(d, r){
+  const {t, anp, age} = d, tr = tierOf(t, anp), N = MATURE - age + 1;
+  const pv = []; let v = 0, paid = 0, zero = null;
+  for (let n = 1; n <= N; n++){
+    const a = age + n - 1;
+    if (n <= t){ v += anp; paid += anp; }
+    v += anp * (tr.y[n-1] || 0) / 100;
+    if (n >= 8 && n <= 11) v += anp * IB[t] / 100;
+    const fmc = d.m === "g" && a < d.ret ? FMC_OF[d.g] : FMC_OF.GAIF;
+    v *= 1 + (r - fmc) / 100;
+    v *= n <= SUPP_YRS ? 1 - SUPP[t] / 100 : 1 + GB / 100;
+    v -= COI_A * Math.exp(COI_B * a) * Math.max(0, paid - v);
+    if (v <= 0){ v = 0; if (zero === null) zero = a; }
+    pv.push(v);
+  }
+  return {at: n => pv[n-1], zero};
+}
+
 /* ---------- 计算 ---------- */
 const money = n => "S$" + Math.round(n).toLocaleString("en-US");
 const pct = n => (Math.round(n*100)/100) + "%";
@@ -918,6 +956,9 @@ function render(d){
     ? `<span class="g">${pct(c.wbPct)}</span> Welcome Bonus${L(" 迎新红利：",": ")}<span class="g num">${money(c.wbAmt)}</span>`
       + (c.tier.extra ? `<br><span class="hl">${L(`🎁 限时促销：第1年额外送 <b>${c.tier.extra}%</b>，即 <b class="num">${money(c.extraAmt)}</b>`,`🎁 Limited-time promo: extra <b>${c.tier.extra}%</b> in Year 1, i.e. <b class="num">${money(c.extraAmt)}</b>`)}</span>` : "")
     : `<span class="mute">${L("Welcome Bonus 迎新红利：此保费档位暂无","Welcome Bonus: not available at this premium level")}</span>`;
+  const fmcNote = GR ? `${GR.gshort} ${FMC_OF[d.g]}% / GAIF ${FMC_OF.GAIF}%` : `${FMC_OF.GAIF}%`;
+  const estNote = L(`<br>4% / 0% 数字是按 AIA 计划书（PI）口径估算：分红再投资、不领取；回报率为扣除基金管理费（${fmcNote} / 年）之前；已计补充费、各项红利和保障费用，不含 Q4 限时额外送。和 PI 会有约 1% 至 2% 的差异，均非保证；保单价值降至 0 时保单终止，可追加保费（Top-up）避免。以客户本人的 PI 为准。`,
+    `<br>The 4% / 0% figures are estimated on the AIA Policy Illustration (PI) basis: dividends reinvested, not paid out; returns are before the fund management charge (${fmcNote} a year); supplementary charges, bonuses and insurance charges are included, the Q4 extra bonus is not. They may differ from the PI by about 1% to 2% and are not guaranteed. The policy ends if its value falls to 0; a top-up can prevent this. The client's own PI prevails.`);
 
   $("sheet").classList.toggle("t2", t===2);
   $("sheet").classList.toggle("growth", !!GR);
@@ -944,12 +985,14 @@ function render(d){
         ${wbLine}<br>${GR ? "" : `
         <span class="g">7-8%</span> ${L("目标分红，按季度领取","target dividend, paid quarterly")}<br>
         ${L("保单生效立刻开始领取季度分红","Quarterly dividends start as soon as the policy is in force")}<br>
-        ${L(`从第${t}年起，每年分红达到`,`From Year ${t}: dividend of`)} <span class="g num">${money(c.divs[t-1])}</span>${L(`（${money(c.divs[t-1]/12)}/月）`,` a year (${money(c.divs[t-1]/12)}/month)`)}`}
+        ${L(`从第${t}年起，每年分红达到`,`From Year ${t}: dividend of`)} <span class="g num">${money(c.divs[t-1])}</span>${L(`（${money(c.divs[t-1]/12)}/月）`,` a year (${money(c.divs[t-1]/12)}/month)`)}<br>`}
+        ${L(`第1至7年 补充费 Supplementary Charge：每年保单价值的 <span class="c">${pct(SUPP[t])}</span>`,`Supplementary charge, Years 1 to 7: <span class="c">${pct(SUPP[t])}</span> of policy value a year`)}
       </div>
       <div>
         <span class="h">${L("第8年起：","From Year 8:")}</span><br>
         ${L(`${pct(c.ibPct*4)} 投资红利 Investment Bonus：Y8 至 Y11 每年 ${pct(c.ibPct)} of AP`,`${pct(c.ibPct*4)} Investment Bonus: ${pct(c.ibPct)} of AP each year, Y8 to Y11`)}<br>${money(c.ibYr)} × 4 = <span class="g">${money(c.ibYr*4)}</span><br>
-        0.4% p.a. guaranteed bonus of Policy Value${L(" 每年保证基金红利：",": ")}<span class="g">${money(c.gb)}</span>
+        0.4% p.a. guaranteed bonus of Policy Value${L(" 每年保证基金红利：",": ")}<span class="g">${money(c.gb)}</span><br>
+        ${L("补充费不再收取","No more supplementary charge")}
       </div>
     </div>
     <div class="tl${c.tier.extra?" has-gift":""}${GR?" growth":""}">
@@ -973,6 +1016,7 @@ function render(d){
         ${msHtml}
       </div>
     </div>
+    ${ratesHtml(d, ms)}
     <div class="s-foot" style="grid-template-columns:2.3fr repeat(${ms.length},1fr)">
       <div class="maker">
         <img src="/wechat-qr.png" alt="${L("微信二维码","WeChat QR code")}">
@@ -980,7 +1024,7 @@ function render(d){
       </div>
       <div>
         <div class="flex">${L("第8年起自由灵活，随时都可以提取现金价值<span>（保单100岁到期）</span>","From Year 8, withdraw cash value flexibly at any time<span>(policy matures at age 100)</span>")}</div>
-        <p class="notes">${GR ? L(`* 假设除了分红，没有其他现金价值提取。以上为演示：增值期保单价值${d.manual?"由顾问输入":`按 BI ${GROW_RATE}% 假设回报预估（已含 Welcome Bonus），Q4 额外送部分只加本金不计增值`}；退休转分红基金后假设基金 0 增长、分红率 ${pct(d.rate)} 不变；均非保证，具体以 AIA 正式产品资料及 BI 为准。`,`* Assumes no withdrawals other than dividends. Illustration only: ${d.manual?"the value at retirement is entered by the adviser":`growth-phase values are projected from the BI at ${GROW_RATE}% (Welcome Bonus included; the Q4 extra bonus is added at cost without growth)`}; after switching to the income fund, assumes 0% growth and a constant ${pct(d.rate)} dividend rate. Not guaranteed; AIA's official product documents and BI prevail.`) : L(`* 假设除了分红，没有其他现金价值提取。以上为演示：假设基金 0 增长、分红率 ${pct(d.rate)} 不变，分红非保证；Welcome Bonus 按 2026 Q4 促销档位；具体以 AIA 正式产品资料及 BI 为准。`,`* Assumes no withdrawals other than dividends. Illustration only: assumes 0% fund growth and a constant ${pct(d.rate)} dividend rate; dividends are not guaranteed. Welcome Bonus follows the 2026 Q4 promotion tiers. AIA's official product documents and BI prevail.`)}</p>
+        <p class="notes">${GR ? L(`* 假设除了分红，没有其他现金价值提取。以上为演示：增值期保单价值${d.manual?"由顾问输入":`按 BI ${GROW_RATE}% 假设回报预估（已含 Welcome Bonus），Q4 额外送部分只加本金不计增值`}；退休转分红基金后假设基金 0 增长、分红率 ${pct(d.rate)} 不变；均非保证，具体以 AIA 正式产品资料及 BI 为准。`,`* Assumes no withdrawals other than dividends. Illustration only: ${d.manual?"the value at retirement is entered by the adviser":`growth-phase values are projected from the BI at ${GROW_RATE}% (Welcome Bonus included; the Q4 extra bonus is added at cost without growth)`}; after switching to the income fund, assumes 0% growth and a constant ${pct(d.rate)} dividend rate. Not guaranteed; AIA's official product documents and BI prevail.`) : L(`* 假设除了分红，没有其他现金价值提取。以上为演示：假设基金 0 增长、分红率 ${pct(d.rate)} 不变，分红非保证；Welcome Bonus 按 2026 Q4 促销档位；具体以 AIA 正式产品资料及 BI 为准。`,`* Assumes no withdrawals other than dividends. Illustration only: assumes 0% fund growth and a constant ${pct(d.rate)} dividend rate; dividends are not guaranteed. Welcome Bonus follows the 2026 Q4 promotion tiers. AIA's official product documents and BI prevail.`)}${estNote}</p>
       </div>
     </div>`;
   const cols = $("sheet").querySelector(".cols"), last = cols.lastElementChild;
@@ -988,6 +1032,29 @@ function render(d){
   const sw = cols.querySelector("[data-switch]"), band = $("sheet").querySelector(".band");
   if (sw && band) band.style.gridTemplateColumns = `${sw.offsetLeft - 7}px 1fr`;
   fitSheet();
+}
+// 方案图下方：4% 小表 + 0% 一行（列与上方时间轴的节点对齐）
+function ratesHtml(d, ms){
+  const yearAt = a => a - d.age + 1;
+  const r100 = v => Math.round(v / 100) * 100;
+  const fmt = v => r100(v).toLocaleString("en-US");
+  const e4 = estPV(d, 4), e0 = estPV(d, 0);
+  const cols = ms.map(m => ({age: m.age, n: yearAt(m.age), y8: yearAt(m.age) === 8}));
+  const head = cols.map(c => `<th>${c.y8 ? L(`第 8 年末 · ${c.age} 岁`,`End of Y8 · age ${c.age}`) : L(`${c.age} 岁`,`Age ${c.age}`)}</th>`).join("");
+  const cell = (e, c) => e.zero !== null && c.age >= e.zero ? `<td class="end">${L("已终止","Ended")}</td>` : `<td>${fmt(e.at(c.n))}</td>`;
+  const body = cols.map(c => cell(e4, c)).join("");
+  const c0 = cols.filter(c => e0.zero === null || c.age < e0.zero).slice(0, 2);
+  const parts = c0.map(c => c.y8 ? L(`第 8 年末 ${fmt(e0.at(c.n))}`,`${fmt(e0.at(c.n))} at the end of Year 8`) : L(`${c.age} 岁 ${fmt(e0.at(c.n))}`,`${fmt(e0.at(c.n))} at age ${c.age}`));
+  const tail = e0.zero !== null
+    ? L(`约 ${e0.zero} 岁降至 0、保单终止`,`falls to 0 around age ${e0.zero} and the policy ends`)
+    : L(`100 岁 ${fmt(e0.at(yearAt(MATURE)))}`,`${fmt(e0.at(yearAt(MATURE)))} at age 100`);
+  const payout = d.m === "g" ? "" : L("；如每年领取分红，保单价值会更低",". If dividends are paid out each year, the policy value will be lower");
+  return `<div class="rates">
+      <h4>${L("按 4% 投资回报","At a 4% investment return")}<small>${L("按 AIA 计划书（PI）口径估算，分红再投资、不领取；单位 S$，非保证","Estimated on the AIA PI basis, dividends reinvested, not paid out; S$, not guaranteed")}</small></h4>
+      <table class="prt"><thead><tr><th></th>${head}</tr></thead>
+      <tbody class="num"><tr><td>${L("保单价值","Policy value")}</td>${body}</tr></tbody></table>
+      <p class="ref num">${L(`按 0% 投资回报（同口径估算，分红再投资、不领取）：保单价值${parts.join("，")}${parts.length ? "，" : ""}${tail}${payout}。`,`At a 0% return (same basis, dividends reinvested): policy value ${parts.join(", ")}${parts.length ? ", " : ""}${tail}${payout}.`)}</p>
+    </div>`;
 }
 function fitSheet(){
   const fit = $("fit"), sh = $("sheet");
