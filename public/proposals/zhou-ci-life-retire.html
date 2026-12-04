@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>保障与退休方案对比 · 重疾 / 寿险 / 退休金 · 周先生专属 | 新加坡小圆姐</title>
+<style>
+/* Layout: singaporeyuan.com proposal style (quote.html). Ivory paper, navy + gold, compact type. Hero → price pair → coverage bands → A|B vertical timeline → cost bars → summary grid → shared CI cover → how to choose → CTA → notes. Single light theme by design. */
+:root{
+  --paper:#FBF6EA; --card:#FFFDF8;
+  --navy:#13286B; --navy-2:#1C3A8F;
+  --gold:#B8862B; --gold-deep:#9A6B17; --gold-light:#C9973A;
+  --gold-tint:#F5EAD2; --gold-tint-2:#FAF2E1; --blue-tint:#EEF3FB;
+  --green:#1E4D3B; --green-tint:#E7F0EA;
+  --red:#B4433A; --red-tint:#FBEAE6;
+  --line:#EADFC8; --ink:#2B2B2B; --muted:#6B6458;
+  --shadow:0 1px 6px rgba(120,90,30,.06);
+  --font:"Helvetica Neue","Avenir Next",Arial,"Hiragino Sans GB","PingFang SC","Microsoft YaHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.page{position:relative;max-width:1000px;margin:0 auto;padding-block:36px 36px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));overflow:hidden}
+.deco{position:absolute;top:0;right:0;width:170px;height:124px;pointer-events:none}
+.ic{width:16px;height:16px;color:var(--gold);flex:0 0 auto}
+.ic-md{width:20px;height:20px}.ic-lg{width:26px;height:26px}
+
+/* 标题 */
+.hero{position:relative;z-index:1}
+.hero h1{font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.3px;color:var(--navy);text-wrap:balance}
+.hero h1 .l2{display:block;color:var(--gold)}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.meta span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--ink)}
+.meta span.who{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.meta .ic{width:14px;height:14px}
+
+/* 小节标题 */
+.sub-head{display:flex;align-items:center;gap:9px;margin:34px 0 14px;font-size:17px;font-weight:800;color:var(--navy)}
+.sub-head::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.4}
+.sec-sub{margin:-6px 0 14px;font-size:12.5px;color:var(--muted);max-width:760px}
+.sec-sub b{color:var(--navy)}
+
+/* 价格对照 */
+.cmp-price{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.cmp-price>div{border-radius:14px;padding:14px 18px;color:#fff;position:relative;overflow:hidden}
+.cmp-price>div::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.cmp-price .a{background:var(--navy)}.cmp-price .b{background:var(--gold)}
+.cmp-price .t{font-size:12.5px;font-weight:700;opacity:.92;display:flex;align-items:center;gap:7px}
+.cmp-price .t .ic{color:#fff;width:15px;height:15px}
+.cmp-price b{display:block;margin-top:2px;font-size:26px;font-weight:800;letter-spacing:.03em;line-height:1.2}
+.cmp-price b small{font-size:12.5px;font-weight:600;opacity:.85;margin-left:4px;letter-spacing:0}
+.cmp-price .s{font-size:12px;opacity:.92;line-height:1.65}
+.cmp-price .s b{display:inline;font-size:12px;margin:0;letter-spacing:.02em}
+
+/* 色带 */
+.bands{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 10px;box-shadow:var(--shadow)}
+.bandrow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+.bandrow .who{font-size:12.5px;font-weight:800}
+.bandrow .who.a{color:var(--navy)}.bandrow .who.b{color:var(--gold-deep)}
+.band{display:flex;gap:4px;min-width:0}
+.band span{display:flex;align-items:center;justify-content:center;border-radius:999px;padding:7px 8px;color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;min-width:0}
+.band .nv{background:var(--navy)}.band .gd{background:var(--gold)}
+.band .gy{background:#E4DACA;color:var(--muted)}
+.scale{position:relative;height:18px;margin-left:66px;font-size:11.5px;color:var(--muted)}
+.scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}
+.scale span:last-child{transform:translateX(-100%)}
+.diffzone{margin-left:66px;position:relative;height:0}
+
+/* 竖版左右对比时间轴 */
+.vwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;box-shadow:var(--shadow)}
+.vtl-head,.vrow{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:12px;align-items:center}
+.vtl-head{margin-bottom:8px}
+.vh{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:800;color:#fff}
+.vh .ic{color:#fff;width:15px;height:15px}
+.vh.a{background:var(--navy)}.vh.b{background:var(--gold)}
+.vh.mid{background:none;color:var(--muted);font-size:12px;font-weight:700}
+.vtl{position:relative}
+.vtl::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,#E2D3B3,#D9C59C)}
+.vrow{position:relative;margin-bottom:9px}
+.vmid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card);padding:4px 0}
+.vmid .dot{width:14px;height:14px;border-radius:50%;background:var(--gold-tint);border:3px solid var(--card);box-shadow:0 0 0 1px #D9C59C;margin-bottom:3px}
+.vrow.ms .vmid .dot{background:var(--gold);width:16px;height:16px}
+.vmid b{font-size:14px;font-weight:800;color:var(--navy);line-height:1.3}
+.vmid small{font-size:11.5px;color:var(--muted);font-weight:600}
+.vmid .paid{margin-top:3px;font-size:11px;font-weight:700;color:var(--gold-deep);background:var(--gold-tint-2);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.vcard{position:relative;z-index:1;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:1px;box-shadow:var(--shadow)}
+.vcard.a{align-items:flex-end;text-align:right}
+.vcard.b{align-items:flex-start;text-align:left}
+.vcard b{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:.03em;line-height:1.3}
+.vcard small{font-size:11.5px;color:var(--muted)}
+.vcard .ms{display:inline-block;margin-top:2px;font-size:11px;font-weight:800;border-radius:999px;padding:1px 9px;color:#fff}
+.vcard .ms.end{background:var(--red)}
+.vcard .ms.same{background:var(--green)}
+.vcard.hit{border-color:#D9C59C;background:var(--gold-tint-2)}
+.vcard.low b{color:var(--red)}
+.vcard.both{background:transparent;border-style:dashed;box-shadow:none}
+.vtl-note{margin-top:2px;text-align:center;font-size:11.5px;color:var(--muted)}
+
+/* 金底 KPI 条 */
+.strip{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;background:var(--gold-tint);border:1px solid #E3CFA4;border-radius:14px;padding:14px 20px}
+.strip>div{display:flex;align-items:center;gap:12px;min-width:0}
+.strip>div+div{border-left:1px solid #DCC9A2;padding-left:20px;margin-left:20px}
+.strip .ic{width:26px;height:26px;color:var(--gold-deep)}
+.strip .lb{font-size:12.5px;color:var(--ink)}
+.strip b{display:block;font-size:21px;letter-spacing:.04em;font-weight:800;color:var(--gold-deep);line-height:1.2}
+.strip b small{font-size:12px;letter-spacing:.02em;color:var(--muted);font-weight:600;margin-left:6px}
+.tip{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12.5px;color:var(--ink);background:var(--gold-tint-2);border-radius:12px;padding:9px 14px}
+.tip .ic{width:16px;height:16px}
+
+/* 横向比例条 */
+.bars-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 22px 10px;box-shadow:var(--shadow);margin-top:14px}
+.bar-grp{display:grid;grid-template-columns:150px minmax(0,1fr) 88px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.bar-grp:last-child{border-bottom:0}
+.bar-grp .t{font-size:13px;font-weight:800;color:var(--navy);line-height:1.4}
+.bar-grp .t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:10px;align-items:center;margin:4px 0}
+.bar .trk{height:16px}
+.bar i{display:block;height:100%;border-radius:999px;min-width:8px}
+.bar i.a{background:var(--navy)}.bar i.b{background:var(--gold)}
+.bar span{font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.bar span em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-right:6px}
+.bar-grp .x{justify-self:end;font-size:16px;font-weight:800;color:var(--gold-deep);white-space:nowrap}
+.bar-grp .x.g{color:var(--green)}
+
+/* 方案总结概要 */
+.sumgrid{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.sg-row{display:grid;grid-template-columns:205px minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.sg-row.hd{border-top:0}
+.sg-row.hd .sg-v{padding:10px 16px;color:#fff;font-size:13px;font-weight:800;flex-direction:row;justify-content:flex-start;align-items:center;gap:7px}
+.sg-row.hd .sg-v .ic{color:#fff;width:15px;height:15px}
+.sg-row.hd .sg-v.a{background:var(--navy)}.sg-row.hd .sg-v.b{background:var(--gold)}
+.sg-k{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--gold-tint-2);font-size:13px;font-weight:800;color:var(--navy);line-height:1.35}
+.sg-k small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.sg-ic{flex:0 0 34px;height:34px;border-radius:50%;background:var(--card);border:1px solid #E3CFA4;display:grid;place-items:center}
+.sg-ic .ic{width:17px;height:17px;color:var(--gold-deep)}
+.sg-v{position:relative;padding:11px 16px;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+.sg-v.a{background:#F7F9FD}.sg-v.b{background:#FDF8EE}
+.sg-v.same{grid-column:2 / -1;background:#FBF8F1}
+.sg-v b{font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:.02em}
+.sg-v small{font-size:11.5px;color:var(--muted);line-height:1.5}
+.sg-v .eq{display:inline-flex;align-self:flex-start;font-size:10.5px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-bottom:2px}
+.win{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;margin-top:3px;font-size:11px;font-weight:800;color:var(--green);background:var(--green-tint);border-radius:999px;padding:1px 8px 1px 5px}
+.win .ic{width:13px;height:13px;color:var(--green)}
+
+/* 数据条 + 说明卡 */
+.pill-head{display:flex;align-items:center;gap:14px;margin:0 0 12px;background:linear-gradient(90deg,transparent 0,var(--gold-tint-2) 30%);border-radius:999px}
+.pill{flex:0 0 auto;padding:7px 20px 7px 18px;border-radius:999px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.pill.navy{background:var(--navy)}
+.pill-head .formula{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);padding-right:14px}
+.stat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.stat4>div{padding:10px 14px;display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--line)}
+.stat4>div:first-child{border-left:0}
+.stat4 .lb{font-size:12px;color:var(--muted)}
+.stat4 b{font-size:18px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:.02em}
+.stat4 small{font-size:11.5px;color:var(--muted);line-height:1.5}
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.explain{display:flex;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow)}
+.explain .ico{display:flex;padding:2px 14px 0 0;border-right:1px solid var(--line);align-self:stretch}
+.explain b{display:block;font-size:13.5px;color:var(--navy)}
+.explain span{font-size:12.5px;color:var(--muted);line-height:1.65}
+.explain span em{font-style:normal;font-weight:700;color:var(--navy)}
+
+/* 怎么选 */
+.sum-line{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum-line>div{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65}
+.sum-line .a{background:var(--blue-tint);border:1px solid #D9E2F2}
+.sum-line .b{background:var(--gold-tint-2);border:1px solid var(--line)}
+.sum-line b{color:var(--navy)}
+.sum-line .ic{margin-top:3px}
+
+/* 行动区块 */
+.cta{margin-top:36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--navy);border-radius:18px;padding:24px 28px;color:#fff;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(201,151,58,.35);pointer-events:none}
+.cta .who-row{display:flex;align-items:center;gap:12px}
+.cta .who-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-light);background:#fff}
+.cta h3{font-size:20px;font-weight:800;line-height:1.3}
+.cta h3 span{color:var(--gold-light)}
+.cta p.sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.8)}
+.cta .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;border:0}
+.cta .btn .ic{width:16px;height:16px;color:currentColor}
+.cta .btn.wx{background:var(--gold);color:#fff}
+.cta .btn.wx:hover{background:var(--gold-deep)}
+.cta .btn.wx b{letter-spacing:.04em}
+.cta .btn.wa{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.cta .btn.wa:hover{border-color:var(--gold-light);color:var(--gold-light)}
+.cta .btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.cta .qr{position:relative;z-index:1;background:#fff;border-radius:14px;padding:9px 9px 7px;text-align:center}
+.cta .qr img{display:block;width:120px;height:120px;object-fit:contain}
+.cta .qr span{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--navy)}
+
+/* 页尾小字 */
+.notes{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+.notes p{margin-bottom:4px;padding-left:12px;position:relative}
+.notes p::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.notes b{color:var(--ink)}
+
+@media (max-width:760px){
+  .page{padding-block:26px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .hero h1{font-size:23px}
+  .cmp-price,.why-grid,.sum-line{grid-template-columns:1fr}
+  .cmp-price b{font-size:23px}
+  .bands{padding:12px 12px 8px}
+  .bandrow{grid-template-columns:44px minmax(0,1fr);gap:8px}
+  .scale{margin-left:52px}
+  .band span{font-size:11.5px;padding:6px 6px}
+  .vwrap{padding:12px 10px 8px}
+  .vtl-head,.vrow{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:7px}
+  .vh{font-size:12px;padding:6px 7px}
+  .vh .ic{display:none}
+  .vcard{padding:7px 9px}
+  .vcard b{font-size:14px;letter-spacing:.02em}
+  .vmid b{font-size:13px}
+  .vmid small{font-size:10.5px}
+  .vmid .paid{font-size:10px;padding:1px 6px}
+  .vcard .ms{font-size:10.5px;padding:1px 7px}
+  .strip{grid-template-columns:1fr;padding:12px 14px}
+  .strip>div+div{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #DCC9A2;padding-top:10px;margin-top:10px}
+  .strip b{font-size:19px}
+  .tip{justify-content:flex-start;text-align:left}
+  .bars-card{padding:2px 14px 8px}
+  .bar-grp{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .bar-grp .x{grid-row:1;grid-column:2;font-size:15px}
+  .bar-grp>div:nth-child(2){grid-column:1/-1}
+  .bar{grid-template-columns:minmax(0,1fr) 118px;gap:8px}
+  .bar .trk{height:13px}
+  .bar span{font-size:11.5px}
+  .bar span em{font-size:10.5px;margin-right:4px}
+  .sg-row{grid-template-columns:1fr 1fr}
+  .sg-k{grid-column:1/-1;padding:8px 12px}
+  .sg-row.hd .sg-k{display:none}
+  .sg-ic{flex-basis:30px;height:30px}.sg-ic .ic{width:15px;height:15px}
+  .sg-v{padding:9px 12px}
+  .sg-v.same{grid-column:1 / -1}
+  .sg-v b{font-size:13.5px}
+  .sg-row.hd .sg-v{padding:9px 12px;font-size:12.5px}
+  .pill-head{flex-direction:column;align-items:flex-start;gap:6px;background:none}
+  .pill{font-size:14px;padding:6px 16px}
+  .pill-head .formula{padding-left:4px}
+  .stat4{grid-template-columns:1fr 1fr}
+  .stat4>div{padding:9px 12px}
+  .stat4>div:nth-child(3){border-left:0}
+  .stat4>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat4 b{font-size:16px}
+  .explain{padding:11px 12px;gap:11px}.explain .ico{padding-right:11px}
+  .cta{grid-template-columns:1fr;padding:20px 16px;gap:16px}
+  .cta h3{font-size:18px}
+  .cta .qr{justify-self:center}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+}
+/* 保障曲线图 */
+.oop-card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 12px;box-shadow:var(--shadow)}
+.oop-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:10px}
+.oop-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink)}
+.oop-legend span{display:inline-flex;align-items:center;gap:6px}
+.oop-legend i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.oop-legend i.dash{height:0;border-top:2px dashed #A79E8E;background:none}
+.seg{display:inline-flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.oop-read{display:grid;grid-template-columns:.8fr 1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.oop-read>div{border-radius:10px;padding:7px 11px;background:var(--gold-tint-2);display:flex;flex-direction:column;gap:0;min-width:0}
+.oop-read span{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.oop-read span i{display:inline-block;width:12px;height:3px;border-radius:2px}
+.oop-read b{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:.03em}
+.oop-read .age{background:var(--navy)}.oop-read .age span,.oop-read .age b{color:#fff}
+.oop-read .df b{color:var(--gold-deep)}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-box{position:relative;min-width:560px}
+.oop-svg{display:block;width:100%;height:auto;touch-action:pan-x;cursor:crosshair}
+.oop-svg text{font-family:var(--font)}
+.oop-svg .ax{font-size:11.5px;fill:var(--muted)}
+.oop-svg .lbl{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.oop-svg .lbl2{font-size:11.5px;font-weight:600;fill:var(--muted)}
+.cnote{margin-top:6px;font-size:11.5px;color:var(--muted)}
+.swipe{display:none;font-size:11px;color:var(--muted);margin-bottom:4px}
+
+/* 每年保费柱状图 */
+.yr-card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);display:grid;gap:8px}
+.yr-h{font-size:13.5px;font-weight:800;color:var(--navy)}
+.yr-h small{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:8px}
+.yr-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:end}
+.yr-row .who{font-size:12.5px;font-weight:800;padding-bottom:1px}
+.yr-row.a{--c:var(--navy)}.yr-row.b{--c:var(--gold)}
+.yr-row.a .who{color:var(--navy)}.yr-row.b .who{color:var(--gold-deep)}
+.yr-bars{display:flex;align-items:flex-end;gap:2px;height:54px;min-width:0}
+.yr-bars span{flex:1;background:var(--c);border-radius:3px 3px 0 0;min-width:0}
+.yr-bars span.off{background:linear-gradient(rgba(255,253,248,.5),rgba(255,253,248,.5)),var(--c)}
+.yr-cap{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.yr-cap .caps{display:flex;font-size:12px;font-weight:700;color:var(--navy)}
+.yr-cap .caps span{text-align:center;border-top:1px solid var(--line);padding-top:3px;line-height:1.45;white-space:nowrap}
+.yr-cap .caps span small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+@media (max-width:760px){
+  .oop-card{padding:12px 10px 10px}
+  .oop-read{grid-template-columns:1fr 1fr}
+  .oop-read b{font-size:14.5px}
+  .swipe{display:block}
+  .yr-card{padding:12px}
+  .yr-row,.yr-cap{grid-template-columns:1fr;gap:4px}
+  .yr-cap>span:first-child{display:none}
+  .yr-cap .caps{font-size:11.5px}
+}
+/* 首年优惠 Promo（橙色系） */
+:root{--promo:#D96C0F;--promo-deep:#B4560A;--promo-tint:#FFF3E4;--promo-line:#F5CFA2}
+.promo-tag{display:inline-flex;align-items:center;gap:2px;background:var(--promo-tint);color:var(--promo-deep);border:1px solid var(--promo-line);font-size:11px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:0 8px;line-height:1.6;vertical-align:1px;white-space:nowrap}
+.promo-bar{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--promo-tint);border:1px solid var(--promo-line);border-radius:14px;padding:11px 16px}
+.promo-bar .promo-tag{font-size:12.5px;padding:2px 11px;background:var(--promo);border-color:var(--promo);color:#fff}
+.promo-bar b{font-size:18px;font-weight:800;color:var(--promo-deep);letter-spacing:.02em}
+.promo-bar span.d{font-size:12.5px;color:var(--ink)}
+.promo-bar span.d em{font-style:normal;font-weight:700;color:var(--navy)}
+.cmp-price .fy{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0 6px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.55);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700}
+.cmp-price .fy b{display:inline;font-size:20px;margin:0;letter-spacing:.03em}
+.cmp-price .fy s{font-size:12px;opacity:.75;font-weight:600}
+.cmp-price .fy .save{font-size:11.5px;font-weight:700;background:#fff;color:var(--promo-deep);border-radius:999px;padding:0 8px}
+.yr-bars{position:relative}
+.yr-bars span.off{position:relative}
+.yr-bars span.off::after{content:"9折";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;background:var(--promo);color:#fff;font-size:10px;font-weight:800;line-height:1.4;border-radius:4px;padding:0 4px;white-space:nowrap}
+.yr-row{padding-top:16px}
+@media (max-width:760px){.promo-bar{padding:10px 12px}.promo-bar b{font-size:16px}.cmp-price .fy b{font-size:18px}}
+@media (prefers-reduced-motion:no-preference){.cta .btn{transition:background .2s,border-color .2s,color .2s}}
+
+.mono{font-variant-numeric:tabular-nums}
+.pay{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.pay>div{padding:12px 16px;border-top:1px solid var(--line)}
+.pay .h{border-top:0;color:#fff;font-weight:800;font-size:13px}
+.pay .h.a{background:var(--navy)}.pay .h.b{background:var(--gold)}.pay .h.k{background:var(--gold-tint-2)}
+.pay .k{background:var(--gold-tint-2);font-size:13px;font-weight:800;color:var(--navy);display:flex;flex-direction:column;justify-content:center}
+.pay .k small{font-size:11px;color:var(--muted);font-weight:600}
+.pay .v b{display:block;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:.02em;line-height:1.2}
+.pay .v.b b{color:var(--gold-deep)}
+.pay .v small{font-size:11.5px;color:var(--muted)}
+
+.dl{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.dl h4{font-size:15px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dl p.s{font-size:12px;color:var(--muted);margin-bottom:10px}
+.dl-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--ink);text-decoration:none}
+.dl-btn:hover{border-color:var(--gold)}.dl-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dl-btn .tag{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.dl-btn .tag.a{background:var(--navy)}.dl-btn .tag.b{background:var(--gold)}
+.dl-btn b{display:block;font-size:13.5px;color:var(--navy);line-height:1.35}
+.dl-btn small{display:block;font-size:11.5px;color:var(--muted)}
+.dl-btn .go{margin-left:auto;font-size:12px;font-weight:800;color:var(--gold-deep);white-space:nowrap}
+.dl-msg{margin-top:8px;font-size:12px;color:var(--muted);min-height:1em}
+@media (max-width:760px){.dl-list{grid-template-columns:1fr}}
+@media (max-width:760px){.pay{grid-template-columns:1fr 1fr}.pay .k{grid-column:1/-1;padding:8px 12px}.pay .h.k{display:none}.pay .v b{font-size:20px}}
+
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;padding:8px 0;background:var(--paper);z-index:5}
+@media (min-width:900px){.tabs{position:sticky;top:0}}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.tab b{font-size:15.5px;font-weight:800;color:var(--navy)}
+.tab small{font-size:12px;color:var(--muted);line-height:1.4}
+.tab:hover{border-color:var(--gold)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy)}
+.tab[aria-selected=true] b{color:#fff}.tab[aria-selected=true] small{color:rgba(255,255,255,.8)}
+.ptitle{margin-top:22px;font-size:23px;line-height:1.3;font-weight:800;color:var(--navy);text-wrap:balance}
+.ptitle span{display:block;color:var(--gold);font-size:19px}
+.pmeta{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}
+.pmeta span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.pmeta .ic{width:14px;height:14px}
+[data-p][hidden]{display:none!important}
+@media (max-width:760px){.tabs{gap:6px}.tab{padding:8px 10px;min-height:56px}.tab b{font-size:14px}.tab small{font-size:11px}.ptitle{font-size:19px}.ptitle span{font-size:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7M12 15v2.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4H9l1.6 4.3L8.5 10a12.5 12.5 0 0 0 5.5 5.5l1.7-2.1L20 15v3.6A1.6 1.6 0 0 1 18.2 20C10.8 19.2 4.8 13.2 4 5.8A1.6 1.6 0 0 1 5.5 4z"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19"/><path d="M12 8.5v6M9 11.5h6"/><path d="M10 21v-3.5h4V21"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V5.5A1.5 1.5 0 0 0 16.5 4H5.5a2.5 2.5 0 0 0 0 5H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5"/><path d="M16.5 14.5h.01"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2.5a5 5 0 0 0 10 0V12"/><circle cx="19" cy="10" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.8C1.6 8 3.6 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.4 3.5 4 6.7-2 4.4-9 8.8-9 8.8z"/></symbol>
+  </defs>
+</svg>
+<div class="page">
+  <svg class="deco" viewBox="0 0 220 160" aria-hidden="true">
+    <polygon points="60,0 220,0 220,150" fill="#EFE3C8" opacity=".7"/>
+    <polygon points="130,0 220,0 220,90" fill="#E4D3AE" opacity=".6"/>
+  </svg>
+  <header class="hero"><h1><span>周先生 · 保障与退休方案对比</span><span class="l2">重疾、寿险、退休金，三组方案一页看完</span></h1>
+  <div class="meta"><span class="who"><svg class="ic" style="color:#fff"><use href="#i-user"/></svg>周先生 · 36 岁 · 男 · 不吸烟</span><span><svg class="ic"><use href="#i-doc"/></svg>计划书 · 2026.12.03</span><span><svg class="ic"><use href="#i-shield"/></svg>AIA Singapore</span></div></header>
+  <div class="tabs" role="tablist" aria-label="切换方案"><button type="button" class="tab" role="tab" id="t-ci" aria-controls="p-ci" aria-selected="true" data-t="ci"><b>重疾险</b><small>$20 万 · 定期 对比 终身</small></button><button type="button" class="tab" role="tab" id="t-life" aria-controls="p-life" aria-selected="false" data-t="life"><b>定期寿险</b><small>保到 65 岁 · $50 万 对比 $100 万</small></button><button type="button" class="tab" role="tab" id="t-retire" aria-controls="p-retire" aria-selected="false" data-t="retire"><b>退休金</b><small>AWV 对比 PWV · 55 岁转 GAIF</small></button></div>
+<section data-p="ci" id="p-ci" role="tabpanel" aria-labelledby="t-ci"><h2 class="ptitle">重疾保障方案对比<span>$20 万重疾：定期 30 年，还是终身型</span></h2><div class="pmeta"><span><svg class="ic"><use href="#i-shield"/></svg>A · AIA Secure Flexi Term 30Y + 重疾 + 早期重疾 + 全残</span><span><svg class="ic"><use href="#i-heart"/></svg>B · AIA GPP (IV) + ECPL (IV)</span></div>
+  <div class="cmp-price num">
+    <div class="a"><div class="t"><svg class="ic"><use href="#i-shield"/></svg>方案 A · 定期重疾 · 保 30 年</div>
+      <b>$2,022<small>/ 年</small></b>
+      <div class="s">首年 Vitality 优惠后 <b>$1,819.80</b> · 交 30 年至 66 岁 · 共 <b>$60,457.80</b></div></div>
+    <div class="b"><div class="t"><svg class="ic"><use href="#i-shield"/></svg>方案 B · 终身重疾 · 交 20 年</div>
+      <b>$2,704<small>/ 年</small></b>
+      <div class="s">交 20 年至 56 岁 · 共 <b>$54,080</b> · 保障到 100 岁</div></div>
+  </div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-scale"/></svg>$20 万保障都到 65–66 岁，之后才分出差别</div>
+  <p class="sec-sub">A 是纯保障，66 岁到期就结束；B 在 65 岁后保留 <b>$40,000 + 红利</b>的终身保障，并有现金价值。</p>
+  <div class="bands num" role="img" aria-label="方案 A 20 万保障 36 到 66 岁后结束；方案 B 20 万保障到 65 岁，之后 4 万加红利到 100 岁">
+    <div class="bandrow"><span class="who a">方案 A</span><div class="band"><span class="nv" style="flex:30">$20 万</span><span class="gy" style="flex:34">到期结束</span></div></div>
+    <div class="bandrow"><span class="who b">方案 B</span><div class="band"><span class="gd" style="flex:29">$20 万</span><span class="gy" style="flex:35">$4 万 + 红利</span></div></div>
+    <div class="scale"><span style="left:0">36 岁</span><span style="left:46%">65/66</span><span style="left:100%">100 岁</span></div>
+  </div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-coins"/></svg>B 每年多交 $682，但总保费反而少</div>
+  <div class="bars-card num">
+    <div class="bar-grp"><div class="t">总保费<small>A 含首年优惠</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:100.0%"></i></div><span><em>A</em>$60,457.80</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:89.5%"></i></div><span><em>B</em>$54,080</span></div></div><div class="x g">B 少 $6,377.80</div></div>
+    <div class="bar-grp"><div class="t">66 岁时退保拿回<small>3.00% / 4.25% 演示</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:0.0%"></i></div><span><em>A</em>$0</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:100.0%"></i></div><span><em>B</em>$19,236–27,672</span></div></div><div class="x">—</div></div>
+    <div class="bar-grp"><div class="t">100 岁满期金<small>3.00% / 4.25% 演示</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:0.0%"></i></div><span><em>A</em>$0</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:100.0%"></i></div><span><em>B</em>$64,776–100,604</span></div></div><div class="x">—</div></div>
+  </div>
+  <div class="tip"><svg class="ic"><use href="#i-bulb"/></svg><span>A 每年交得少但要交 30 年；B 交 20 年就停，总共少交 $6,377.80，还留下终身保障和现金价值</span></div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-doc"/></svg>逐项对比</div>
+<div class="sumgrid num"><div class="sg-row hd"><div class="sg-k"></div><div class="sg-v a"><svg class="ic"><use href="#i-shield"/></svg>方案 A · Secure Flexi Term</div><div class="sg-v b"><svg class="ic"><use href="#i-shield"/></svg>方案 B · Guaranteed Protect Plus (IV)</div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-coins"/></svg></span><span>年缴 / 月缴</span></div><div class="sg-v a"><b>$2,022 / $175.91</b><small>首年 $1,819.80（Vitality 优惠）</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>每年少 $682</span></div><div class="sg-v b"><b>$2,704 / $235.25</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cal"/></svg></span><span>缴费期</span></div><div class="sg-v a"><b>30 年</b><small>36–66 岁</small></div><div class="sg-v b"><b>20 年</b><small>36–56 岁</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>早 10 年交完</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><span>总保费</span></div><div class="sg-v a"><b>$60,457.80</b></div><div class="sg-v b"><b>$54,080</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>少 $6,377.80</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-heart"/></svg></span><span>$20 万身故 / 全残 / 重疾</span></div><div class="sg-v a"><b>至 66 岁</b></div><div class="sg-v b"><b>至 65 岁</b><small>之后 $4 万 + 红利，保到 100 岁</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>终身保障</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-hospital"/></svg></span><span>重疾覆盖</span></div><div class="sg-v a"><b>早期 32 · 中期 29 · 重症 37</b><small>早期、中期确诊即赔 $20 万</small></div><div class="sg-v b"><b>早期 42 · 中期 35 · 重症 73</b><small>早期、中期确诊即赔 $20 万</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>覆盖更广</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-plus"/></svg></span><span>特定疾病额外赔</span></div><div class="sg-v a"><b>5 种 · 每种 $25,000</b><small>不减保额，85 岁前</small></div><div class="sg-v b"><b>15 种 · 每次 $8,000</b><small>最多 5 次，不减保额，85 岁前</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-steth"/></svg></span><span>血管成形术</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>赔 10%（$20,000）</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-trend"/></svg></span><span>现金价值</span></div><div class="sg-v a"><b>没有</b><small>到期不退钱</small></div><div class="sg-v b"><b>66 岁 $19,236 / $27,672</b><small>76 岁 $28,088 / $42,514（3.00% / 4.25%）</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>有现金价值</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-clock"/></svg></span><span>66 岁以后</span></div><div class="sg-v a"><b>可续保，保费很高</b><small>按现行费率 66 岁起约 $29,998 / 年，不保证</small></div><div class="sg-v b"><b>66–85 岁可启动收入提取</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-gift"/></svg></span><span>Vitality 健康计划</span></div><div class="sg-v a"><b>保费随健康等级调整</b><small>每年 −2% 至 +2%，最低 85%</small></div><div class="sg-v b"><b>PowerUp Dollar 初始 $10,000</b><small>按健康等级 $0–15,000，理赔或满期时支付</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-lock"/></svg></span><span>保费是否保证</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>基本计划保证；重疾附约不保证</b></div></div></div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-bulb"/></svg>怎么选</div>
+<div class="sum-line"><div class="a"><svg class="ic" style="color:var(--navy)"><use href="#i-shield"/></svg><span><b>选方案 A：</b>更在意每年现金流；只想把 66 岁前的工作期保好；不需要储蓄部分</span></div><div class="b"><svg class="ic"><use href="#i-shield"/></svg><span><b>选方案 B：</b>想 56 岁前交完；总保费更少还能拿回现金价值；希望 65 岁后仍有一份终身保障</span></div></div>
+</section><section data-p="life" id="p-life" role="tabpanel" aria-labelledby="t-life" hidden><h2 class="ptitle">定期寿险方案对比<span>保到 65 岁：$50 万还是 $100 万</span></h2><div class="pmeta"><span><svg class="ic"><use href="#i-shield"/></svg>AIA Secure Flexi Term To Age 65</span><span><svg class="ic"><use href="#i-user"/></svg>+ 全残附约</span></div>
+  <div class="cmp-price num">
+    <div class="a"><div class="t"><svg class="ic"><use href="#i-shield"/></svg>方案 A · $50 万保到 65 岁</div>
+      <b>$794.75<small>/ 年</small></b>
+      <div class="s">月缴 $69.15 · 首年优惠后 <b>$715.27</b> · 29 年共 <b>$22,968.27</b></div></div>
+    <div class="b"><div class="t"><svg class="ic"><use href="#i-shield"/></svg>方案 B · $100 万保到 65 岁</div>
+      <b>$1,309<small>/ 年</small></b>
+      <div class="s">月缴 $113.88 · 首年优惠后 <b>$1,178.10</b> · 29 年共 <b>$37,830.10</b></div></div>
+  </div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-coins"/></svg>保额翻倍，保费只多 65%</div>
+  <div class="strip num">
+    <div><svg class="ic"><use href="#i-wallet"/></svg><div><span class="lb">多 $50 万保额，每年只多</span><b>$514.25<small>每月约 $44.73</small></b></div></div>
+    <div><svg class="ic"><use href="#i-scale"/></svg><div><span class="lb">每 $10 万保额的年保费</span><b>$158.95 → $130.90<small>B 便宜约 18%</small></b></div></div>
+  </div>
+  <div class="bars-card num">
+    <div class="bar-grp"><div class="t">29 年总保费<small>含首年优惠</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:60.7%"></i></div><span><em>A</em>$22,968.27</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:100.0%"></i></div><span><em>B</em>$37,830.10</span></div></div><div class="x">+$14,861.83</div></div>
+    <div class="bar-grp"><div class="t">身故 / 全残赔付<small>36–65 岁</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:50.0%"></i></div><span><em>A</em>$500,000</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:100.0%"></i></div><span><em>B</em>$1,000,000</span></div></div><div class="x g">× 2</div></div>
+  </div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-doc"/></svg>逐项对比</div>
+<div class="sumgrid num"><div class="sg-row hd"><div class="sg-k"></div><div class="sg-v a"><svg class="ic"><use href="#i-shield"/></svg>方案 A · $50 万</div><div class="sg-v b"><svg class="ic"><use href="#i-shield"/></svg>方案 B · $100 万</div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-gift"/></svg></span><span>首年保费</span></div><div class="sg-v a"><b>$715.27</b><small>Vitality 首年优惠省 $79.48</small></div><div class="sg-v b"><b>$1,178.10</b><small>Vitality 首年优惠省 $130.90</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-coins"/></svg></span><span>年缴 / 月缴</span></div><div class="sg-v a"><b>$794.75 / $69.15</b></div><div class="sg-v b"><b>$1,309 / $113.88</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><span>29 年总保费</span></div><div class="sg-v a"><b>$22,968.27</b></div><div class="sg-v b"><b>$37,830.10</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-heart"/></svg></span><span>身故 / 末期疾病</span></div><div class="sg-v a"><b>$500,000</b></div><div class="sg-v b"><b>$1,000,000</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>保额翻倍</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-user"/></svg></span><span>完全永久残疾</span></div><div class="sg-v a"><b>$500,000</b></div><div class="sg-v b"><b>$1,000,000</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>保额翻倍</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cal"/></svg></span><span>保障期</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>36–65 岁，共 29 年</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-lock"/></svg></span><span>保费是否保证</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>基本计划保费保证不变</b><small>全残附约保费不保证</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-swap"/></svg></span><span>转换权</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>60 岁前可转为终身 / 储蓄 / 投资型保单</b><small>转换不用重新核保，保费按当时年龄计算</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-trend"/></svg></span><span>现金价值</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>没有</b><small>纯保障，到期不退钱</small></div></div></div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-bulb"/></svg>怎么选</div>
+<div class="sum-line"><div class="a"><svg class="ic" style="color:var(--navy)"><use href="#i-shield"/></svg><span><b>选方案 A：</b>预算优先；房贷、孩子教育等家庭负担不重，或已有其他寿险</span></div><div class="b"><svg class="ic"><use href="#i-shield"/></svg><span><b>选方案 B：</b>房贷、孩子教育和家庭开支要靠这份收入；按约 10 年收入来配，保额翻倍只多约 65% 保费</span></div></div>
+</section><section data-p="retire" id="p-retire" role="tabpanel" aria-labelledby="t-retire" hidden><h2 class="ptitle">退休金方案对比<span>同样投 $12 万：8 年交还是 5 年交</span></h2><div class="pmeta"><span><svg class="ic"><use href="#i-coins"/></svg>A · AIA Wealth Venture $1,250/月</span><span><svg class="ic"><use href="#i-trend"/></svg>B · AIA Platinum Wealth Venture 3.0 $2,000/月</span></div>
+  <div class="cmp-price num">
+    <div class="a"><div class="t"><svg class="ic"><use href="#i-coins"/></svg>方案 A · AWV · 每月 $1,250</div>
+      <b>$15,000<small>/ 年</small></b>
+      <div class="s">交 8 年至 44 岁 · 共 <b>$120,000</b></div></div>
+    <div class="b"><div class="t"><svg class="ic"><use href="#i-coins"/></svg>方案 B · PWV 3.0 · 每月 $2,000</div>
+      <b>$24,000<small>/ 年</small></b>
+      <div class="s">交 5 年至 41 岁 · 共 <b>$120,000</b></div></div>
+  </div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-trend"/></svg>55 岁时的账户价值</div>
+  <p class="sec-sub">两个方案都投 100% AIA Adventurous Index Fund。B 的钱早 3 年全部进场，复利时间更长。</p>
+  <div class="bars-card num">
+    <div class="bar-grp"><div class="t">8% 演示<small>55 岁</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:87.2%"></i></div><span><em>A</em>$296,200</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:100.0%"></i></div><span><em>B</em>$339,600</span></div></div><div class="x">+$43,400</div></div>
+    <div class="bar-grp"><div class="t">4% 演示<small>55 岁</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:92.0%"></i></div><span><em>A</em>$163,900</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:100.0%"></i></div><span><em>B</em>$178,200</span></div></div><div class="x">+$14,300</div></div>
+    <div class="bar-grp"><div class="t">0% 演示<small>55 岁 · 只看费用影响</small></div><div>
+<div class="bar"><div class="trk"><i class="a" style="width:97.6%"></i></div><span><em>A</em>$88,200</span></div>
+<div class="bar"><div class="trk"><i class="b" style="width:100.0%"></i></div><span><em>B</em>$90,400</span></div></div><div class="x">+$2,200</div></div>
+  </div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-cash"/></svg>55 岁转 GAIF 分红基金，每月大约领多少</div>
+  <div class="pill-head"><div class="pill navy">每月分红 ≈ 55 岁账户价值 × 派息率 ÷ 12</div>
+    <div class="seg" role="group" aria-label="派息率"><button type="button" data-r="0.05" aria-pressed="false">5%</button><button type="button" data-r="0.06" aria-pressed="false">6%</button><button type="button" data-r="0.07" class="on" aria-pressed="true">7%（过往水平）</button></div></div>
+  <div class="pay num" id="pay">
+    <div class="h k"></div><div class="h a">方案 A · AWV</div><div class="h b">方案 B · PWV</div>
+    <div class="k">4% 演示<small>55 岁 $163,900 / $178,200</small></div><div class="v a" id="a4"></div><div class="v b" id="b4"></div>
+    <div class="k">8% 演示<small>55 岁 $296,200 / $339,600</small></div><div class="v a" id="a8"></div><div class="v b" id="b8"></div>
+  </div>
+  <div class="why-grid" style="margin-top:12px">
+    <div class="explain"><div class="ico"><svg class="ic ic-lg"><use href="#i-chart"/></svg></div><div><b>派息率怎么来</b><span>GAIF 2024.03–2026.06 十次季度派息，年化平均约 <em>7.07%</em>。按季度发放，上面是折算到每月的数</span></div></div>
+    <div class="explain"><div class="ico"><svg class="ic ic-lg"><use href="#i-swap"/></svg></div><div><b>转换免费</b><span>两张保单都可选 GAIF，基金转换目前<em>不收费</em>。GAIF 管理费 1.50%/年，指数基金为 1.00%/年</span></div></div>
+    <div class="explain"><div class="ico"><svg class="ic ic-lg"><use href="#i-lock"/></svg></div><div><b>派息不保证</b><span>派息金额和频率会变，可能来自本金；从本金派息会让账户价值减少</span></div></div>
+    <div class="explain"><div class="ico"><svg class="ic ic-lg"><use href="#i-scale"/></svg></div><div><b>本金还在</b><span>领的是分红，账户价值留在保单里，随市场涨跌，需要时仍可提取</span></div></div>
+  </div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-doc"/></svg>逐项对比</div>
+<div class="sumgrid num"><div class="sg-row hd"><div class="sg-k"></div><div class="sg-v a"><svg class="ic"><use href="#i-shield"/></svg>方案 A · AIA Wealth Venture</div><div class="sg-v b"><svg class="ic"><use href="#i-shield"/></svg>方案 B · AIA Platinum Wealth Venture 3.0</div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-coins"/></svg></span><span>月缴 / 年缴</span></div><div class="sg-v a"><b>$1,250 / $15,000</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>每月压力小</span></div><div class="sg-v b"><b>$2,000 / $24,000</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cal"/></svg></span><span>缴费期</span></div><div class="sg-v a"><b>8 年</b><small>36–44 岁</small></div><div class="sg-v b"><b>5 年</b><small>36–41 岁</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>早 3 年交完</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><span>总投入</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>$120,000</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-gift"/></svg></span><span>欢迎奖励</span></div><div class="sg-v a"><b>年缴的 35%（约 $5,250）</b><small>前 5 年发放</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>奖励更多</span></div><div class="sg-v b"><b>年缴的 3%（约 $720）</b><small>前 3 年发放</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-plus"/></svg></span><span>投资奖励</span></div><div class="sg-v a"><b>第 9–12 年各 2.5%</b><small>共约 $1,500</small></div><div class="sg-v b"><b>第 8–11 年各 2.5%</b><small>共约 $2,400</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-trend"/></svg></span><span>表现奖励</span></div><div class="sg-v a"><b>第 9 年起每年 0.30%</b><small>按账户价值</small></div><div class="sg-v b"><b>第 8 年起每年 0.40%</b><small>按账户价值</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>更高</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-scale"/></svg></span><span>附加费</span></div><div class="sg-v a"><b>每年 3.6%，前 10 年</b></div><div class="sg-v b"><b>每年 3.6%，前 7 年</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>少收 3 年</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-lock"/></svg></span><span>退保费用全免</span></div><div class="sg-v a"><b>第 11 年起（47 岁）</b></div><div class="sg-v b"><b>第 8 年起（44 岁）</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>早 3 年</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-chart"/></svg></span><span>55 岁账户价值</span></div><div class="sg-v a"><b>$163,900 / $296,200</b><small>4% / 8% 演示</small></div><div class="sg-v b"><b>$178,200 / $339,600</b><small>4% / 8% 演示</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>多 $1.4–4.3 万</span></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-clock"/></svg></span><span>66 岁账户价值</span></div><div class="sg-v a"><b>$234,400 / $644,400</b><small>4% / 8% 演示</small></div><div class="sg-v b"><b>$257,700 / $746,900</b><small>4% / 8% 演示</small></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-heart"/></svg></span><span>身故保障</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>已缴保费与账户价值取较高者</b></div></div><div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-shield"/></svg></span><span>基金</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>100% AIA Adventurous Index Fund</b><small>管理费 1.00%/年 · 高风险 · 可随时转 GAIF</small></div></div></div>
+<div class="sub-head"><svg class="ic ic-md"><use href="#i-bulb"/></svg>怎么选</div>
+<div class="sum-line"><div class="a"><svg class="ic" style="color:var(--navy)"><use href="#i-shield"/></svg><span><b>选方案 A：</b>每月 $1,250 更轻松；欢迎奖励多，适合现金流要留余地的阶段</span></div><div class="b"><svg class="ic"><use href="#i-shield"/></svg><span><b>选方案 B：</b>每月拿得出 $2,000；5 年交完、钱更早进场，55 岁账户多约 $1.4–4.3 万，每月分红也更多</span></div></div>
+</section>
+<!-- 行动区块 -->
+  <div class="cta">
+    <div style="position:relative;z-index:1">
+      <div class="who-row"><img src="/avatar-round.png" alt="小圆姐">
+        <div><h3>有疑问？<br><span>找小圆姐再聊聊</span></h3></div></div>
+      <p class="sub">三组方案都可以切换对比，有问题随时找我聊。</p>
+      <div class="acts">
+        <button type="button" class="btn wx" id="wxCopy"><svg class="ic"><use href="#i-chat"/></svg><span id="wxTxt">微信 <b>singaporeyuan</b> · 点击复制</span></button>
+        <a class="btn wa" href="https://wa.me/6583750190" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-phone"/></svg>WhatsApp +65 8375 0190</a>
+      </div>
+    </div>
+    <div class="qr"><img src="/wechat-qr.png" alt="小圆姐微信二维码"><span>扫码加微信</span></div>
+  </div>
+
+  <div data-p="ci"><div class="dl"><h4><svg class="ic ic-md"><use href="#i-doc"/></svg>原计划书下载</h4><p class="s">AIA 正式计划书（Policy Illustration）PDF 版，2026 年 12 月 3 日出具，以计划书数字为准；已隐去姓名等个人资料。</p><div class="dl-list"><a class="dl-btn" href="/proposals/pdf/zhou-ci-a-term.pdf" download="周先生_方案A_定期重疾Term_计划书.pdf" target="_blank" rel="noopener"><span class="tag a">A</span><span><b>方案 A · AIA Secure Flexi Term 30 年 + 重疾</b><small>260 KB · PDF · 11 页</small></span><span class="go">下载</span></a><a class="dl-btn" href="/proposals/pdf/zhou-ci-b-gpp.pdf" download="周先生_方案B_终身重疾GPP_计划书.pdf" target="_blank" rel="noopener"><span class="tag b">B</span><span><b>方案 B · AIA Guaranteed Protect Plus (IV) + ECPL (IV)</b><small>301 KB · PDF · 16 页</small></span><span class="go">下载</span></a></div></div></div><div data-p="life" hidden><div class="dl"><h4><svg class="ic ic-md"><use href="#i-doc"/></svg>原计划书下载</h4><p class="s">AIA 正式计划书（Policy Illustration）PDF 版，2026 年 12 月 3 日出具，以计划书数字为准；已隐去姓名等个人资料。</p><div class="dl-list"><a class="dl-btn" href="/proposals/pdf/zhou-life-a-500k.pdf" download="周先生_方案A_定期寿险50万_计划书.pdf" target="_blank" rel="noopener"><span class="tag a">A</span><span><b>方案 A · $50 万定期寿险至 65 岁</b><small>256 KB · PDF · 11 页</small></span><span class="go">下载</span></a><a class="dl-btn" href="/proposals/pdf/zhou-life-b-1m.pdf" download="周先生_方案B_定期寿险100万_计划书.pdf" target="_blank" rel="noopener"><span class="tag b">B</span><span><b>方案 B · $100 万定期寿险至 65 岁</b><small>256 KB · PDF · 11 页</small></span><span class="go">下载</span></a></div></div></div><div data-p="retire" hidden><div class="dl"><h4><svg class="ic ic-md"><use href="#i-doc"/></svg>原计划书下载</h4><p class="s">AIA 正式计划书（Policy Illustration）PDF 版，2026 年 12 月 3 日出具，以计划书数字为准；已隐去姓名等个人资料。</p><div class="dl-list"><a class="dl-btn" href="/proposals/pdf/zhou-ret-a-awv.pdf" download="周先生_方案A_AWV_计划书.pdf" target="_blank" rel="noopener"><span class="tag a">A</span><span><b>方案 A · AIA Wealth Venture $1,250/月</b><small>257 KB · PDF · 20 页</small></span><span class="go">下载</span></a><a class="dl-btn" href="/proposals/pdf/zhou-ret-b-pwv.pdf" download="周先生_方案B_PWV_计划书.pdf" target="_blank" rel="noopener"><span class="tag b">B</span><span><b>方案 B · AIA Platinum Wealth Venture 3.0 $2,000/月</b><small>232 KB · PDF · 19 页</small></span><span class="go">下载</span></a></div></div></div><div class="notes"><p>本页由持牌顾问袁媛（RNF：YY-300823216）根据 2026 年 12 月 3 日 AIA 计划书及产品说明整理，仅供理解各方案的差异，<b>不构成要约或保险建议</b>。保障范围、定义及除外责任以保单条款和核保结果为准。</p><div data-p="ci"><p>方案 B 的红利、退保价值、满期金均为非保证，按 4.25% / 3.00% 演示投资回报率计算，不代表回报上下限。方案 A 为纯保障，无现金价值；30 年后续保保费按现行费率演示，不保证。</p><p>方案 A 首年保费含 AIA Vitality 首年折扣及特别折扣共 $202.20，之后保费随 Vitality 等级调整；总保费按第 2 年起 $2,022 计算。</p><p>提早退保成本高，退保价值可能低于已缴保费。收到保单后有 14 天冷静期。本保单受 SDIC 保单持有人保障计划保护。</p></div><div data-p="life" hidden><p>首年保费含 AIA Vitality 首年折扣及特别折扣，之后保费随 Vitality 等级每年 −2% 至 +2% 调整（最低为原保费的 85%）；总保费按第 2 年起原价计算。</p><p>末期癌症赔付受每人 $100 万总限额约束（与其他保单合计）。全残保障至保单到期或 70 岁，以较早者为准。</p><p>提早退保成本高，退保价值可能低于已缴保费。收到保单后有 14 天冷静期。本保单受 SDIC 保单持有人保障计划保护。</p></div><div data-p="retire" hidden><p>投资相连保单（ILP），账户价值随基金表现涨跌，不保证。55 岁、66 岁账户价值取自计划书第 19、30 个保单年度末的退保价值，按 0% / 4% / 8% 演示投资回报率（未扣基金管理费）计算，不代表回报上下限。</p><p>55 岁转 GAIF 后的每月分红为估算：账户价值 × 年化派息率 ÷ 12，派息率 7% 参考 AIA Global Adventurous Income Fund 2024.03–2026.06 十次季度派息的年化平均（约 7.07%）。派息按季度发放，金额与频率不保证，可能来自收入、已实现收益或本金。估算未计入转换后的基金表现、GAIF 1.50% 管理费及之后账户价值变化。过往表现不代表未来。</p><p>缴费期内暂停缴费会产生保费假期费用，并可能失去奖励。提早退保成本高，退保价值可能低于已缴保费。收到保单后有 14 天冷静期。本保单受 SDIC 保单持有人保障计划保护。</p></div></div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('wxCopy'), txt=document.getElementById('wxTxt');
+  var orig=txt.innerHTML;
+  function reset(){setTimeout(function(){txt.innerHTML=orig;},1800);}
+  btn.addEventListener('click',function(){
+    function ok(){txt.textContent='已复制微信号 singaporeyuan';reset();}
+    function fail(){txt.textContent='微信号：singaporeyuan';reset();}
+    try{navigator.clipboard.writeText('singaporeyuan').then(ok,fail);}catch(e){fail();}
+  });
+})();
+</script>
+<script>
+{const V={a4:163900,b4:178200,a8:296200,b8:339600};
+const f=v=>'$'+Math.round(v).toLocaleString('en-US');
+function set(r){for(const k in V){const el=document.getElementById(k);const m=V[k]*r/12;el.innerHTML='<b>'+f(m)+' / 月</b><small>'+f(V[k]*r)+' / 年</small>';}
+ document.querySelectorAll('.seg button').forEach(b=>{const on=+b.dataset.r===r;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>set(+b.dataset.r)));
+set(0.07);}
+</script>
+<script>
+{const keys=['ci','life','retire'];
+function show(k,push){if(!keys.includes(k))k='ci';
+ document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==k);
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===k));
+ if(push&&location.hash!=='#'+k){try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}}}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{show(t.dataset.t,true);const top=document.querySelector('.tabs').getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top-4});}));
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const cur=document.querySelector('.tab[aria-selected=true]').dataset.t;const i=(keys.indexOf(cur)+(e.key==='ArrowRight'?1:2))%3;show(keys[i],true);document.getElementById('t-'+keys[i]).focus();});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));}
+</script>
+</body></html>
