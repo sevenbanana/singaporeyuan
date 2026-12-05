@@ -130,12 +130,12 @@ h1{font-size:clamp(2rem,4.3vw,3.35rem);line-height:1.28;margin:8px 0 14px;color:
   <div class="hero-copy">
     <p class="eyebrow">Family Education Fund</p>
     <h1>姐姐弟弟的<br>教育金方案</h1>
-    <p class="lead">每年 S$36,000，存 5 年，之后不再投。姐姐 18 岁、弟弟 20 岁上大学，每年开学前领一次：保底 S$20,000，保单价值够厚就领 S$25,000。如果大学学费全免，同一张保单 55 岁起可以转成退休金。</p>
+    <p class="lead">每年 S$36,000，存 5 年，之后不再投。姐姐 18 岁、弟弟 20 岁上大学，每年开学前领一次：目标每年领 S$20,000，保单价值够厚就领 S$25,000（非保证）。如果大学学费全免，同一张保单 55 岁起可以转成退休金。</p>
     <div class="facts">
       <span class="fact">投保年龄 <strong>41 岁</strong></span>
       <span class="fact">一共投入 <strong>S$180,000</strong></span>
       <span class="fact">领取期 <strong>第 12–19 年</strong></span>
-      <span class="fact">每年领 <strong>2万保底 · 2.5万达标</strong></span>
+      <span class="fact">每年领 <strong>目标 2万 · 达标 2.5万</strong></span>
     </div>
   </div>
   <figure class="hero-art" id="heroArt">
@@ -189,7 +189,7 @@ h1{font-size:clamp(2rem,4.3vw,3.35rem);line-height:1.28;margin:8px 0 14px;color:
       <div class="clabel">用途</div>
       <div class="choices" id="useSwitch">
         <button type="button" class="choice active" data-v="edu"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><span><strong>教育金</strong><span>大学 8 年，每年开学前领</span></span></button>
-        <button type="button" class="choice" data-v="ret"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><strong>退休金</strong><span>学费全免时，55 岁起每季度派息</span></span></button>
+        <button type="button" class="choice" data-v="ret"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><strong>退休金</strong><span>学费全免时，55 岁转派息基金，56 岁起派息</span></span></button>
       </div>
     </div>
     <div class="cgroup">
@@ -206,7 +206,7 @@ h1{font-size:clamp(2rem,4.3vw,3.35rem);line-height:1.28;margin:8px 0 14px;color:
       <div class="choices" id="idSwitch">
         <button type="button" class="choice active" data-v="sg"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12"/><path d="M2 21h20"/><path d="M12 12v5M9.5 14.5h5"/></svg></span><span><strong>新加坡本地大学</strong><span>学费 8,300 + 生活 13,000 / 年</span></span></button>
         <button type="button" class="choice" data-v="au"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M14 5l7 7-7 7"/></svg></span><span><strong>澳洲留学</strong><span>学费 43,000 + 生活 25,000 / 年</span></span></button>
-        <button type="button" class="choice" data-v="eu"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span><strong>欧美留学</strong><span>学费 58,000 + 生活 18,000 / 年</span></span></button>
+        <button type="button" class="choice" data-v="eu"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span><strong>美国私立大学</strong><span>学费 58,000 + 住宿伙食 20,500 / 年</span></span></button>
       </div>
     </div>
     <div class="cgroup only-edu">
@@ -328,7 +328,7 @@ td.red{color:var(--danger);font-weight:700}
         <div class="only-edu">
           <p class="kicker">04 · 大学 8 年</p>
           <h2>每年开学前领一次</h2>
-          <p>领取前保单价值 ≥ S$32,500 × 剩余要领的年数，就领 S$25,000，否则领 S$20,000。</p>
+          <p>领取前保单价值 ≥ S$32,500 × 剩余要领的年数，就领 S$25,000，否则领 S$20,000。这是本方案自定的领取规则，不是 AIA 条款，也不保证每年都能足额领取。</p>
         </div>
         <div class="only-ret">
           <p class="kicker">04 · 时间线</p>
@@ -388,7 +388,7 @@ td.red{color:var(--danger);font-weight:700}
       <div class="card-head">
         <div>
           <p class="kicker">06 · 为什么用弹性规则</p>
-          <h2>先保住 2万，回报好的年份多领</h2>
+          <h2>优先满足每年 2万，回报好的年份多领</h2>
           <p id="rulesSub"></p>
         </div>
       </div>
@@ -416,7 +416,7 @@ td.red{color:var(--danger);font-weight:700}
           <li>每年开学前，小圆姐帮你核对保单价值，按规则决定领 S$20,000 还是 S$25,000。</li>
           <li>第 8 年起部分提取不收手续费。每次至少领 S$1,000，领取后保单价值要留至少 S$10,000。</li>
           <li>入学前 1–2 年，可以把接下来要领的钱先转到 AIA S$ Money Market Fund，避免刚好遇到大跌时被迫卖出。每次转换至少 S$50。</li>
-          <li>入学时间有变化（比如晚一年），领取时间跟着调整。晚一年开始领，对保单只会更有利。</li>
+          <li>入学时间有变化（比如晚一年），领取时间跟着调整。晚一年开始领，钱多投资一年，实际结果仍取决于市场表现。</li>
         </ul>
       </article>
       <article class="note">
@@ -434,7 +434,7 @@ td.red{color:var(--danger);font-weight:700}
         <ul>
           <li>55 岁时把保单价值转到 AIA Global Adventurous Income Fund（GAIF），并选择现金派息。派息默认是再投资，低于 S$50 的派息也会自动再投资。</li>
           <li>第 8 年起提取不收手续费，也可以提早开始领。</li>
-          <li>教育金和退休可以混合：只付一部分学费，剩下的同样可以在 55 岁转为派息。</li>
+          <li>教育金和退休也可以混合：只付一部分学费，剩下的在 55 岁转为派息。本页的教育金和退休金是两种独立情景，混合使用需要另外测算。</li>
         </ul>
       </article>
       <article class="note">
@@ -449,7 +449,7 @@ td.red{color:var(--danger);font-weight:700}
     </section>
 
     <section class="closing">
-      <h2 class="only-edu">先保住每年 S$20,000，回报好的年份多领一点</h2>
+      <h2 class="only-edu">优先满足每年 S$20,000 的领取目标，回报好的年份多领一点</h2>
       <h2 class="only-ret">学费用不上，这笔钱就留给 55 岁以后的自己</h2>
       <p id="closingText"></p>
       <div class="signature">新加坡小圆姐 · 陪你把家庭规划讲明白</div>
@@ -458,8 +458,8 @@ td.red{color:var(--danger);font-weight:700}
 
     <div class="disclaimer">
       <p>本页根据 AIA 计划书（SQS R-20261112-01，2026 年 12 月 5 日）、AIA Platinum Wealth Venture 3.0 产品摘要 1.0 版、AIA Adventurous Index Fund 基金摘要、NUS 2026/27 本科学费表和 AIA GAIF 基金资料（2026 年 11 月）整理，仅供说明，不构成保险合同的一部分，也不构成投资、税务或法律建议。</p>
-      <p>直接来自计划书：第 1–11 年各情景的保单价值、8% 演示下每年领 S$25,000 的结果、固定每年领 2万和 2.5万在 0%/4%/8% 下的结果、55 岁和第 8 年末的保单价值。按计划书同口径估算（计入补充费、各项红利、保障费和 1% 基金管理费）：4%、0% 和熊市测试下的弹性领取，以及 55 岁以后的派息。估算与 AIA 正式计算可能有少量差异。</p>
-      <p>0%、4%、8% 为演示投资回报（扣基金管理费前），不保证，也不代表回报上下限。费用口径（每年，今天价格）：新加坡为 NUS 2026/27 公民新生学费 S$8,300（已扣 MOE 补助，一般专业以电脑/工程类计）加生活费 S$13,000（住宿舍口径）；澳洲为主要大学本科国际生学费约 AUD 50,000 加学生签证最低生活费 AUD 29,710；欧美以美国私立大学平均学费 US$45,000 加住宿伙食 US$13,900 计（College Board 2025-26）。汇率按 2026 年 12 月 1 日（1 澳元约 S$0.85，1 美元约 S$1.29），涨价按每年 3% 推算，均为估算，实际视学校、专业和汇率而定。一切以客户本人的计划书、产品摘要和保单条款为准。</p>
+      <p>直接来自计划书：第 1–11 年各情景的保单价值、8% 演示下每年领 S$25,000 的结果、固定每年领 2万和 2.5万在 0%/4%/8% 下的结果、55 岁和第 8 年末的保单价值。按计划书同口径估算（计入补充费、各项红利、保障费和 1% 基金管理费）：4%、0% 和熊市测试下的弹性领取；55 岁以后的派息按扣除 GAIF 1.5% 管理费后的总回报 7% / 5% 估算。熊市测试是自设的压力情景，不代表最坏情况。弹性领取门槛（每年 S$32,500 × 剩余年数）是本方案自定的规则，不是 AIA 条款。估算与 AIA 正式计算可能有少量差异。</p>
+      <p>0%、4%、8% 为演示投资回报（扣基金管理费前），不保证，也不代表回报上下限。费用口径（每年，今天价格）：新加坡为 NUS 2026/27 公民新生学费 S$8,300（已扣 MOE 补助，一般专业以电脑/工程类计）加生活费 S$13,000（住宿舍口径）；澳洲为主要大学本科国际生学费约 AUD 50,000 加学生签证最低生活费 AUD 29,710；美国以私立非营利四年制大学平均学费 US$45,000 加住宿伙食 US$15,920 计（College Board 2025-26，未含书本、交通等杂费）。NUS 实行按届收费，同一届学生学费一般在修业期间不变，本页按入学那年的学费计四年，生活费逐年上涨。汇率按 2026 年 12 月 1 日（1 澳元约 S$0.85，1 美元约 S$1.29），涨价按每年 3% 推算，均为估算，实际视学校、专业和汇率而定。一切以客户本人的计划书、产品摘要和保单条款为准。</p>
     </div>
   </div>
 </div>
@@ -537,19 +537,19 @@ const bl=n=>n?(n/10000).toFixed(2).replace(/0$/,'').replace(/\.0$/,''):'0';
 const IMGS={s:document.querySelector('.child.sister img').src,b:document.querySelector('.child.brother img').src};
 const TH=[260000,227500,195000,162500,130000,97500,65000,32500];
 const WHO=['姐姐 · 大一','姐姐 · 大二','姐姐 · 大三','姐姐 · 大四','弟弟 · 大一','弟弟 · 大二','弟弟 · 大三','弟弟 · 大四'];
-const TU={sg:8300,au:43000,eu:58000},LV={sg:13000,au:25000,eu:18000},IDN={sg:'新加坡',au:'澳洲',eu:'欧美'};
-const BASIS={sg:'<b>新加坡公民 · NUS 2026/27 新生学费</b><br>已扣 MOE 补助，一般专业以电脑 / 工程类计；生活费按每年 S$13,000（住宿舍口径）。',au:'<b>澳洲 · 主要大学本科国际生</b><br>学费按每年约 AUD 50,000（约 S$43,000），墨尔本、悉尼大学一般专业约 AUD 43,000–52,000；生活费按学生签证最低要求 AUD 29,710（约 S$25,000），实际常在 AUD 30,000–45,000。',eu:'<b>欧美 · 以美国私立大学平均计</b><br>学费 US$45,000（约 S$58,000），住宿伙食 US$13,900（约 S$18,000），College Board 2025-26。英国国际生学费约 £15,000–38,000。'};
+const TU={sg:8300,au:43000,eu:58000},LV={sg:13000,au:25000,eu:20500},IDN={sg:'新加坡',au:'澳洲',eu:'美国私立大学'};
+const BASIS={sg:'<b>新加坡公民 · NUS 2026/27 新生学费</b><br>已扣 MOE 补助，一般专业以电脑 / 工程类计；生活费按每年 S$13,000（住宿舍口径）。',au:'<b>澳洲 · 主要大学本科国际生</b><br>学费按每年约 AUD 50,000（约 S$43,000），墨尔本、悉尼大学一般专业约 AUD 43,000–52,000；生活费按学生签证最低要求 AUD 29,710（约 S$25,000），实际常在 AUD 30,000–45,000。',eu:'<b>美国 · 私立非营利四年制大学平均</b><br>学费 US$45,000（约 S$58,000），住宿伙食 US$15,920（约 S$20,500），College Board 2025-26；未含书本、交通等杂费。英国、欧洲大学收费差别很大，不适用这个数字。'};
 const SN={'8':'8% 演示','4':'4% 演示','0':'0% 演示','c':'熊市测试'};
 const BADGE={'8':'扣 1% 管理费前每年 8%','4':'扣 1% 管理费前每年 4%','0':'只看费用的影响','c':'入学前一年跌 30%'};
 const INS={
- '8':['8 年都领 S$25,000','每年领取前保单价值都超过门槛，合计 S$200,000。领完后保单价值约 S$230,700，还会继续增值。这个结果和计划书「每年领 S$25,000」的附表一致。',0],
+ '8':['8 年都领 S$25,000','每年领取前保单价值都超过门槛，合计 S$200,000。领完后保单价值约 S$230,700，剩下的继续投资，价值随市场涨跌。这个结果和计划书「每年领 S$25,000」的附表一致。',0],
  '4':['前 3 年领 2万，后 5 年领 2.5万','姐姐前 3 年保单价值未到门槛，领 S$20,000；第 15 年起达标，领 S$25,000，合计 S$185,000，领完后还剩约 S$53,800。第 15 年只是刚好达标，实际也可能领 S$20,000。',0],
- 'c':['大跌之后，2万的底线还守得住','假设姐姐入学前一年（第 11 年）基金跌 30%，之后两年 +20%、+10%，其余年份按 4%。每年仍能领 S$20,000，最后一年回到 S$25,000，合计约 S$165,000，领完后约 S$20,300。',0],
+ 'c':['在这个熊市情景下，每年仍可领至少 2万','这是自设的压力测试，不是最坏情况。假设姐姐入学前一年（第 11 年）基金跌 30%，之后两年 +20%、+10%，其余年份按 4%。每年仍能领 S$20,000，最后一年回到 S$25,000，合计约 S$165,000，领完后约 S$20,300。',0],
  '0':['零回报时，弟弟最后两年不够','基金零回报时，前 6 年可以足额领取。第 18 年领取后要保留 S$10,000，只能领约 S$10,500，第 19 年无法领取。弟弟最后两年约 S$29,500 需要另外准备。',1]};
 const AGES=[56,60,65,70,75,80,85];
 let st={use:'edu',s:'8',id:'sg',live:0,infl:1,g:'0.07',yr:19,age:55};
 
-function costs(){return TH.map((_,i)=>{const y=12+i;return Math.round((TU[st.id]+(st.live?LV[st.id]:0))*(st.infl?1.03**(y-1):1)/100)*100})}
+function costs(){return TH.map((_,i)=>{const y=12+i,ty=st.id==='sg'?(i<4?12:16):y,g=n=>st.infl?1.03**(n-1):1;return Math.round((TU[st.id]*g(ty)+(st.live?LV[st.id]*g(y):0))/100)*100})}
 function retSeries(k){const a=D.ACC[k].map(x=>x*1000),g=D.G[st.g][k];return a.concat(g.pv.map(x=>x*1000))}
 
 function setActive(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('active',b.dataset.v===v))}
@@ -575,11 +575,13 @@ function renderEdu(){
  $('verdictT').textContent=gap<=0?'够，还多出 '+f(-gap):'还差 '+f(gap);
  $('verdictP').textContent=`在${IDN[st.id]}读大学，${lbl}。8 年费用约 ${f(cost)}，按规则共领 ${f(got)}。`;
  const spare=Math.max(0,left-10000);
- $('topupBox').innerHTML=gap<=0?`领完后保单里还有 <b>${f(left)}</b>，可以留作研究生、出国交换，或者 55 岁后转成退休金。`:(gap<=spare?`差额 <b>${f(gap)}</b> 可以从领完后剩下的 ${f(left)} 里多领一部分补上（须保留 S$10,000）。`:`剩下的保单价值不够补，大约还需要另外准备 <b>${f(gap-spare)}</b>。`);
+ const short=d.w.map((w,i)=>c[i]-w).filter(x=>x>0),shortN=short.length,shortS=short.reduce((x,y)=>x+y,0);
+ const yearNote=shortN?`其中有 ${shortN} 年当年领取少于当年费用，合计差约 ${f(shortS)}，要靠前几年多领留下的钱，或另外准备。`:'';
+ $('topupBox').innerHTML=gap<=0?`8 年合计够用。${yearNote}领完后保单里还有 <b>${f(left)}</b>，可以留作研究生、出国交换，或者 55 岁后转成退休金。`:(gap<=spare?`差额 <b>${f(gap)}</b> 可以在领取期间额外提取补上（每次须保留 S$10,000）。提前多领会让之后的保单价值和领取金额变少，领完后剩下的 ${f(left)} 只作参考。`:`剩下的保单价值不够补，大约还需要另外准备 <b>${f(gap-spare)}</b>。`);
  $('barsSub').textContent=`在${IDN[st.id]}读 · ${lbl}。灰色是当年费用，蓝色是当年领取，单位：万新币。`;
  // timeline
  $('timeline').className='timeline';
- $('timeline').innerHTML=d.w.map((w,i)=>{const s=i<4,part=w<c[i]-1;return `<div class="ycard${part?' partial':''}"><div class="year">第 ${12+i} 年 · ${53+i} 岁</div><div class="students"><div class="mini-pic${s?' s':''}"><img src="${s?IMGS.s:IMGS.b}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="av">${s?'姐':'弟'}</span></div></div><div class="who">${WHO[i]}</div><div class="need num">领 ${f(w)}</div><div class="paid">${w>=25000?'达到门槛':w>=20000?'保底领取':'不够 2万'} · 费用 ${wan(c[i])}</div><div class="left">年末剩 ${f(d.v[11+i])}</div></div>`}).join('');
+ $('timeline').innerHTML=d.w.map((w,i)=>{const s=i<4,part=w<c[i]-1;return `<div class="ycard${part?' partial':''}"><div class="year">第 ${12+i} 年 · ${53+i} 岁</div><div class="students"><div class="mini-pic${s?' s':''}"><img src="${s?IMGS.s:IMGS.b}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="av">${s?'姐':'弟'}</span></div></div><div class="who">${WHO[i]}</div><div class="need num">领 ${f(w)}</div><div class="paid">${w>=25000?'达到门槛':w>=20000?'领取 2万':'不够 2万'} · 费用 ${wan(c[i])}</div><div class="left">年末剩 ${f(d.v[11+i])}</div></div>`}).join('');
  const ins=INS[st.s];$('insight').classList.toggle('warn',!!ins[2]);$('insPath').setAttribute('d',ins[2]?'M12 7v6M12 16.5v.5':'M8 12l3 3 5-6');$('insT').textContent=ins[0];$('insP').textContent=ins[1];
  // bars
  const mx=Math.max(...c,...d.w)*1.08;
@@ -590,19 +592,19 @@ function renderEdu(){
  // rules
  const m=D.CMP[st.s];
  $('rulesSub').textContent=`${SN[st.s]}下，三种领法的结果。`;
- $('cgrid').innerHTML=[['f20','固定每年 2万','最稳，但好年份也只领 2万'],['f25','固定每年 2.5万','领得多，回报一差后面就不够'],['flex','弹性规则（本方案）','保底 2万，保单价值够厚才领 2.5万']].map(([k,t,s])=>{const v=m[k];return `<article class="ccard${k==='flex'?' selected':''}"><h3>${t}</h3><p>${s}</p><div class="big num">${f(v[0])}</div><div class="meter"><span style="width:${v[2]/8*100}%"></span></div><footer><span>足额领取 ${v[2]} / 8 年</span><span>领完后剩 ${f(v[1])}</span></footer></article>`}).join('');
+ $('cgrid').innerHTML=[['f20','固定每年 2万','最稳，但好年份也只领 2万'],['f25','固定每年 2.5万','领得多，回报一差后面就不够'],['flex','弹性规则（本方案）','优先领 2万，保单价值够厚才领 2.5万']].map(([k,t,s])=>{const v=m[k];return `<article class="ccard${k==='flex'?' selected':''}"><h3>${t}</h3><p>${s}</p><div class="big num">${f(v[0])}</div><div class="meter"><span style="width:${v[2]/8*100}%"></span></div><footer><span>足额领取 ${v[2]} / 8 年</span><span>领完后剩 ${f(v[1])}</span></footer></article>`}).join('');
  $('closingText').textContent=`${SN[st.s]}下，按规则 8 年共领 ${f(got)}，领完后保单价值约 ${f(left)}。在${IDN[st.id]}读大学，${st.live?'学费加生活费':'学费'} 8 年约 ${f(cost)}，${gap<=0?'领取金额足够覆盖。':'还差约 '+f(gap)+'。'}每年开学前，小圆姐陪你一起核对保单价值，再决定领多少。`;
 }
 
 function renderRet(){
  const k=st.s,g=D.G[st.g][k],pv55=D.ACC[k][13]*1000,pay=g.pay,cum=pay.reduce((a,b)=>a+b,0),seven=st.g==='0.07';
- $('basisText').innerHTML=`<b>55 岁转入 AIA Global Adventurous Income Fund</b><br>派息按保单价值约 7%/年计算。${seven?'总回报约 7% 时派息大致持平':'总回报只有 5% 时派息会动用本金，逐年减少'}。均非保证。`;
+ $('basisText').innerHTML=`<b>55 岁转入 AIA Global Adventurous Income Fund</b><br>派息按保单价值约 7%/年计算。${seven?'总回报约 7% 时派息大致持平':'总回报只有 5% 时派息会动用本金，逐年减少'}。这里的总回报指扣除 GAIF 1.5% 管理费之后。均非保证。`;
  $('sumTitle').textContent=`退休金 · ${SN[k]} · 派息期总回报${seven?'约 7%':' 5%'}`;
  $('sgrid').innerHTML=[['一共投入','S$180,000'],['55 岁保单价值',f(pv55)],['首年派息',f(pay[0])],['平均每月',f(pay[0]/12)]].map(([a,b])=>`<div class="metric"><small>${a}</small><strong class="num">${b}</strong></div>`).join('');
  const r=cum/180000;$('donut').style.setProperty('--p',Math.min(100,Math.round(r*100)));$('donutV').textContent=r.toFixed(1)+'倍';$('donutL').textContent='累计派息 / 投入';
  $('verdictT').textContent='到 85 岁累计派息约 '+wan(cum);
  $('verdictP').textContent=`首年约 ${f(pay[0])}（每月约 ${f(pay[0]/12)}），75 岁当年约 ${f(pay[19])}，85 岁当年约 ${f(pay[29])}。`;
- $('topupBox').innerHTML=k==='0'?`保单价值低于已交保费 S$180,000 时会扣保障费，<b>派息会逐年变少</b>${seven?'':'，约 85 岁保单价值降到 0'}。`:`派息<b>不保证</b>。派息高于基金实际回报时会动用本金，保单价值和之后的派息都会下降。`;
+ $('topupBox').innerHTML=k==='0'?`保单价值低于已交保费 S$180,000 时会扣保障费，<b>派息会逐年变少</b>${seven?'':'，约 84 岁末保单价值降到 0'}。`:`派息<b>不保证</b>。派息高于基金实际回报时会动用本金，保单价值和之后的派息都会下降。`;
  const ph=[['41–45 岁','缴费 5 年','每年 S$36,000','首年迎新红利 S$1,080','M3 7h18v12H3zM16 13h2M3 10h18'],['第 1–7 年','补充费','约保单价值 3.6%/年','第 7 年后停止','M5 12h14'],['第 8–11 年','投资红利','每年 S$900','另每年 0.4% 绩效红利','M12 5v14M5 12h14'],['55 岁','转入 GAIF',`保单价值 ${wan(pv55)}`,'选择现金派息','M4 12h14M13 7l5 5-5 5'],['56 岁起','每季度派息',`首年约 ${f(pay[0])}`,'非保证','M12 3v4M12 17v4M3 12h4M17 12h4']];
  $('timeline').className='timeline five';
  $('timeline').innerHTML=ph.map(([a,b,c2,d2,p])=>`<div class="ycard"><div class="year">${a}</div><div class="students"><div class="phase-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></div></div><div class="who">${b}</div><div class="need num">${c2}</div><div class="left">${d2}</div></div>`).join('');
