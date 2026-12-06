@@ -7,6 +7,15 @@ const NOURRA_HOST = [{ type: 'host', value: 'nourra.singaporeyuan.com' }];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // 口播素材页会反复修改：让浏览器每次都向服务器确认最新版本，避免手机缓存旧页面
+  async headers() {
+    return [
+      {
+        source: '/reels/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }],
+      },
+    ];
+  },
   async rewrites() {
     return {
       // 按域名分流必须在 beforeFiles 里做,否则子域名的 / 和 /en 会先命中本站的页面
