@@ -1025,6 +1025,56 @@ html:not(.light) .liq__pin b{background:var(--c-acc);color:#20180A}
 .route .route__stop.r4s{padding:4px 18px 8px}
 .route .route__stop.r4s h3{font-size:1.08rem}
 
+/* ───── 开场一问 ───── */
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:6px}
+.askc{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--c-card);border:1.5px solid var(--c-line);border-radius:22px;padding:26px 28px;position:relative;transition:border-color .25s,background .25s,transform .25s}
+.askc:hover{transform:translateY(-2px)}
+.askc__k{position:absolute;top:20px;right:24px;font-size:2.4rem;font-weight:800;color:var(--c-mute);opacity:.35}
+.askc h3{font-size:1.6rem;margin-bottom:10px}.askc h3 em{font-style:normal;color:var(--c-acc)}
+.askc p{color:var(--c-sub);line-height:1.75}
+.askc.on{border-color:var(--c-acc);background:var(--c-acc-soft)}
+.askc.off{opacity:.55}
+.askout{margin-top:22px;padding:16px 22px;border-left:3px solid var(--c-acc);background:var(--c-card2);border-radius:0 14px 14px 0}
+.askout p{line-height:1.75}.askout b{color:var(--c-acc)}
+/* ───── 为什么用寿险 ───── */
+.why{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.whyc{display:flex;flex-direction:column;gap:12px}
+.whyc .box{padding:14px 18px}.whyc .box h3{font-size:1.02rem;margin-bottom:4px}.whyc .box p{color:var(--c-sub);font-size:.9rem;line-height:1.65}
+.whytip{font-size:.92rem;line-height:1.65;margin:4px 0 6px;color:var(--c-sub)}.whytip b{color:var(--c-acc)}
+#s-why .ctrl__v{color:var(--c-acc)}
+/* ───── 保谁 ───── */
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.whoc{background:var(--c-card);border:1px solid var(--c-line);border-radius:20px;padding:18px 20px}
+.whoc--acc{border-color:var(--c-acc);background:var(--c-acc-soft)}
+.roles{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+.roles span{flex:1;min-width:0;background:var(--c-card2);border-radius:10px;padding:6px 8px;font-size:.88rem;font-weight:700;text-align:center;line-height:1.3}
+.roles i{display:block;font-style:normal;font-weight:500;font-size:.7rem;color:var(--c-mute);letter-spacing:.06em}
+.whoc ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.whoc li{font-size:.86rem;line-height:1.55;padding-left:18px;position:relative;color:var(--c-sub)}
+.whoc li::before{position:absolute;left:0;font-weight:800}
+.whoc li.p::before{content:"+";color:var(--c-green)}.whoc li.m::before{content:"−";color:var(--c-red)}
+.whoc li b{color:var(--c-text)}
+.nom{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:12px;margin-top:14px}
+.nom>div{background:var(--c-card2);border-radius:14px;padding:12px 16px;font-size:.84rem;line-height:1.6;color:var(--c-sub)}
+.nom b{display:block;color:var(--c-text);font-size:.95rem;margin-bottom:2px}
+.nom .q b{color:var(--c-acc)}
+/* ───── 杠杆还是确定性 ───── */
+.cert__axis{display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:700;color:var(--c-sub);margin-bottom:10px}
+.cert__axis i{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--c-acc),var(--c-blue))}
+.cert__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cert__grid .box{padding:14px 18px}.cert__grid .box h3{font-size:1.05rem;margin-bottom:4px}.cert__grid .box p{color:var(--c-sub);font-size:.88rem;line-height:1.6}
+.bi{margin-top:18px;background:var(--c-card);border:1px solid var(--c-acc);border-radius:20px;padding:16px 22px}
+.bi h3{font-size:1.08rem;margin-bottom:8px;color:var(--c-acc)}
+.bi ol{margin:0 0 8px;padding-left:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+.bi li{font-size:.9rem;line-height:1.6}.bi li b{color:var(--c-acc)}
+html.deck .whyc .box p,html.deck .cert__grid .box p{font-size:15px}
+html.deck .whoc li{font-size:14.5px}
+html.deck .nom>div{font-size:13.5px}
+html.deck .bi li{font-size:15.5px}
+@media(max-width:900px){
+  html:not(.deck) .ask,html:not(.deck) .why,html:not(.deck) .who3,html:not(.deck) .nom,html:not(.deck) .cert__grid,html:not(.deck) .bi ol{grid-template-columns:minmax(0,1fr)}
+}
+
 /* 演示模式字号 */
 html.deck .box p,html.deck .acct__c li{font-size:16px}
 html.deck .fstep p,html.deck .fl p,html.deck .risk p{font-size:15px}
@@ -1352,8 +1402,8 @@ body.locked #pwGate{display:flex}
   <div class="scene__art"><div class="hero__art" data-depth="-0.42"><svg class="hboat" viewBox="0 0 620 340" style="width:100%;height:auto;color:rgba(244,238,225,.34)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="hb-sun"><g filter="url(#rough)"><circle cx="497" cy="86" r="46" stroke="var(--gold)" stroke-width="2.6"/></g><g class="hb-rays" stroke="var(--gold)" stroke-width="2" opacity=".75"><path d="M497 20v-14M497 166v14M417 86h-14M591 86h14M441 30l-10-10M553 142l10 10M553 30l10-10M441 142l-10 10"/></g></g><g filter="url(#rough)" opacity=".55" stroke-width="2"><path d="M40 214v-52h26v52M78 214v-74h22v74M112 214v-40h20v40M556 214v-58h24v58"/><path d="M150 214v-96l18-14 18 14v96"/><path d="M150 132h36M40 176h26M78 158h22"/></g><g class="hb-boat"><g filter="url(#rough)"><path d="M228 214h150l-20 30q-55 12-110 0z" fill="rgba(214,169,76,.16)"/><path d="M300 214V72"/><path d="M308 84v122h74z" fill="rgba(214,169,76,.22)"/><path d="M292 92v112h-64z" fill="rgba(244,238,225,.1)"/><path class="hb-flag" d="M300 72l30 12-30 11z" fill="var(--gold)" stroke="var(--gold)"/></g></g><g stroke-width="2.6"><path class="hb-w1" d="M-114 254q30-18 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/><path class="hb-w2" d="M-150 288q34-20 68 0t68 0 68 0 68 0 68 0 68 0 68 0 68 0 68 0 68 0 68 0 68 0 68 0" opacity=".7"/><path class="hb-w3" d="M-114 320q30-18 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" opacity=".45"/></g></g></svg></div><div class="hero__sea" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><g fill="none" stroke="var(--gold)" stroke-width="1.4"><path class="hs1" d="M-240 70q60-28 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0"/><path class="hs2" d="M-240 150q60-28 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0"/><path class="hs3" d="M-240 230q60-28 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0"/></g></svg></div></div>
   <div class="inner">
     <p class="hero__tag rise">IUL · 指数型万能寿险</p>
-    <h1 class="rise" style="--d:.1s">想参与上涨，<em>又不想承受下跌</em></h1>
-    <p class="hero__sub rise" style="--d:.22s">站在客户的角度，<br>把 IUL 的钱怎么走、收益怎么算、风险在哪里，一次讲清楚。</p>
+    <h1 class="rise" style="--d:.1s">想参与上涨，<em>又怕下跌？</em></h1>
+    <p class="hero__sub rise" style="--d:.22s">站在客户的角度，把 IUL 讲清楚：<br>它能保护什么、不能保护什么，适不适合你家。</p>
     <div class="hero__meta rise" style="--d:.34s">
       <span>主讲 · 袁媛 Yuan Yuan</span>
       <span>2026 年 12 月</span>
@@ -1397,10 +1447,25 @@ body.locked #pwGate{display:flex}
       <div class="worry__list" id="worryList">
         <button type="button" class="wbtn" data-k="dep"><i style="background:var(--c-blue)"></i><b>放存款 / 储蓄</b><span>每年都在涨，很安心。但涨得慢，十几二十年下来，可能刚刚跟上物价。</span></button>
         <button type="button" class="wbtn" data-k="stk"><i style="background:var(--c-red)"></i><b>直接买股票 / 基金</b><span>长期涨得多，可遇到 2008、2022 这样的年份，一年就跌掉两三成，很难拿得住。</span></button>
-        <button type="button" class="wbtn" data-k="iul"><i style="background:var(--c-acc)"></i><b>指数挂钩 + 0% 保底</b><span>市场涨的年份分到一部分，市场跌的年份记 0%，不往下走。今天要聊的 IUL 就是这种思路。</span></button>
+        <button type="button" class="wbtn" data-k="iul"><i style="background:var(--c-acc)"></i><b>指数挂钩 + 0% 计息下限</b><span>指数涨的年份分到一部分；指数跌的年份，指数账户计息记 0%，不倒扣。今天要聊的 IUL 就是这种思路。</span></button>
       </div>
     </div>
-    <p class="src rise">示意图，线条形状为虚构，用来说明三种走法的差别，不代表任何真实产品或指数的历史表现。</p>
+    <p class="src rise">示意图，线条形状为虚构，未计入保单费用，用来说明三种走法的差别，不代表任何真实产品或指数的历史表现。IUL 的 0% 保护的是指数账户的计息，不是整张保单的价值：保单费用每月照扣。</p>
+  </div>
+</section>
+
+
+<!-- ══════════ 开场一问 ══════════ -->
+<section class="scene" id="s-ask" data-title="先问你一个问题" data-tint="#10314E">
+  <div class="inner">
+    <p class="eyebrow rise">One question first</p>
+    <h2 class="h-sec rise" style="--d:.06s">假设这笔钱已经确定要留给孩子，你更看重哪一个？</h2>
+    <div class="rule rise" style="--d:.1s"></div>
+    <div class="ask rise" style="--d:.14s" id="askGrid">
+      <button type="button" class="askc" data-k="more"><span class="askc__k">A</span><h3>尽可能<em>多</em>留</h3><p>同样一笔钱，换到尽量高的保额。可以接受：收益不如预期时，以后要补钱或调低保额。</p></button>
+      <button type="button" class="askc" data-k="sure"><span class="askc__k">B</span><h3>尽可能<em>确定</em>地留</h3><p>不管未来经济怎么样，都要确定留下一笔钱。可以接受：多交一些保费，或者保额低一些。</p></button>
+    </div>
+    <div class="askout rise" style="--d:.2s" id="askOut"><p>没有标准答案。这个选择，决定了后面适合哪种寿险、交多少保费。</p></div>
   </div>
 </section>
 
@@ -1415,8 +1480,8 @@ body.locked #pwGate{display:flex}
       <div class="route__grid r4">
         <div class="agenda__item route__stop r4s"><svg class="route__ill" viewBox="0 0 360 340" aria-hidden="true"><use href="#ill-shelter"/></svg><p class="route__tag">第一章</p><span class="route__no">01</span><h3>IUL 到底是什么？钱放在哪里？</h3><p class="route__sub">双账户 · 0% 保底从哪来</p></div>
         <div class="agenda__item route__stop r4s"><svg class="route__ill" viewBox="0 0 340 340" aria-hidden="true"><use href="#ill-sprout"/></svg><p class="route__tag">第二章</p><span class="route__no">02</span><h3>每年的收益，到底怎么算？</h3><p class="route__sub">上限 · 参与率 · 四个指数</p></div>
-        <div class="agenda__item route__stop r4s"><svg class="route__ill" viewBox="0 0 340 340" aria-hidden="true"><use href="#ill-pillars"/></svg><p class="route__tag">第三章</p><span class="route__no">03</span><h3>它怎么保护家人、传给下一代？</h3><p class="route__sub">保额杠杆 · 分期给付 · 换受保人</p></div>
-        <div class="agenda__item route__stop r4s"><svg class="route__ill" viewBox="0 0 320 380" aria-hidden="true"><use href="#ill-lighthouse"/></svg><p class="route__tag">第四章</p><span class="route__no">04</span><h3>买之前，一定要知道的事</h3><p class="route__sub">费用 · 保证 · 风险 · 适不适合</p></div>
+        <div class="agenda__item route__stop r4s"><svg class="route__ill" viewBox="0 0 340 340" aria-hidden="true"><use href="#ill-pillars"/></svg><p class="route__tag">第三章</p><span class="route__no">03</span><h3>它怎么保护家人、传给下一代？</h3><p class="route__sub">为什么用寿险 · 保谁 · 分期给付</p></div>
+        <div class="agenda__item route__stop r4s"><svg class="route__ill" viewBox="0 0 320 380" aria-hidden="true"><use href="#ill-lighthouse"/></svg><p class="route__tag">第四章</p><span class="route__no">04</span><h3>买之前，一定要知道的事</h3><p class="route__sub">费用 · 风险 · 杠杆还是确定性</p></div>
       </div>
       <div class="route__track" aria-hidden="true"><i class="route__line"></i><b style="left:12.5%"></b><b style="left:37.5%"></b><b style="left:62.5%"></b><b style="left:87.5%"></b><svg class="route__boat" style="--bx:12.5%" viewBox="0 0 64 48"><path d="M10 34h44l-6 8q-16 4-32 0z" fill="rgba(214,169,76,.3)"/><path d="M32 34V5"/><path d="M35 8v24h16z" fill="rgba(214,169,76,.35)"/><path d="M29 12v20H15z" fill="rgba(244,238,225,.12)"/><path d="M32 5l9 3.5-9 3.5z" fill="#D6A94C" stroke="#D6A94C"/></svg></div>
     </div>
@@ -1451,7 +1516,7 @@ body.locked #pwGate{display:flex}
     <div class="three">
       <div class="box rise" style="--d:.32s"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-shield"/></svg><div><h3>终身保障</h3><p>保到终身，用来照顾家人、做传承。</p></div></div>
       <div class="box rise" style="--d:.38s"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-bag3"/></svg><div><h3>增长潜力</h3><p>指数涨的年份，账户按规则分到一部分。</p></div></div>
-      <div class="box box--acc rise" style="--d:.44s"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-pillar"/></svg><div><h3>下跌保护</h3><p>指数账户每一段最低记 <b class="hl">0%</b>，跌了也不倒扣。</p></div></div>
+      <div class="box box--acc rise" style="--d:.44s"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-pillar"/></svg><div><h3>计息下限</h3><p>指数下跌时，这一段计息最低记 <b class="hl">0%</b>；每月费用仍照扣。</p></div></div>
     </div>
   </div>
 </section>
@@ -1552,13 +1617,14 @@ body.locked #pwGate{display:flex}
     <div class="rule rise" style="--d:.1s"></div>
     <div class="floor" id="floorSteps">
       <div class="fl rise" style="--d:.12s"><span class="fl__n">01</span><h3>大部分钱买债券</h3><p>投资美元债券，接近 100% 是投资级（BBB− 或以上），分散在多个地区。</p></div>
-      <div class="fl rise" style="--d:.18s"><span class="fl__n">02</span><h3>债券利息做「预算」</h3><p>债券每年产生的利息，拿出一部分作为买期权的预算。<b>本金不动。</b></p></div>
+      <div class="fl rise" style="--d:.18s"><span class="fl__n">02</span><h3>债券利息做「预算」</h3><p>简化来说：债券每年产生的利息，拿出一部分作为买期权的预算。</p></div>
       <div class="fl rise" style="--d:.24s"><span class="fl__n">03</span><h3>用预算买「看涨期权」</h3><p>相当于买一张一年期的「门票」：指数涨了，可以分到涨幅。</p></div>
       <div class="fl fl--up rise" style="--d:.3s"><span class="fl__n">04</span><h3>涨了兑现，跌了作废</h3><p>指数涨，门票兑现成收益；指数跌，门票作废，<b>损失的只是利息买的门票</b>，账户记 0%。</p></div>
     </div>
     <div class="analogy rise" style="--d:.36s" id="floorAna">
       <b class="q">💡</b>
-      <p>打个比方：你看中一套房，付一笔<b class="hl">小定金</b>锁住「一年后按今天的价格买」的权利。一年后房价涨了，你就赚到差价；房价跌了，你放弃购买，只损失定金。IUL 里，这笔「定金」来自债券利息，不动你的本金。</p>
+      <p>打个比方：你看中一套房，付一笔<b class="hl">小定金</b>锁住「一年后按今天的价格买」的权利。一年后房价涨了，你就赚到差价；房价跌了，你放弃购买，只损失定金。IUL 里，这笔「定金」来自债券利息。</p>
+      <p class="mini" style="grid-column:2;margin-top:4px">以上是简化示意，说明保险公司如何支持 0% 计息下限，不代表客户本金受到保证。</p>
     </div>
   </div>
 </section>
@@ -1690,9 +1756,9 @@ body.locked #pwGate{display:flex}
     <div class="segkpi">
       <div class="box rise" style="--d:.2s"><b class="n" id="segAvg">8.54%</b><p id="segAvgL">14 段平均计入利率（封顶型，实际）</p></div>
       <div class="box rise" style="--d:.24s"><b class="n">30.97%</b><p>涨得最多的一段（2025 年 5 月建立）；封顶型只记 9%</p></div>
-      <div class="box rise" style="--d:.28s"><b class="n">0 段</b><p>这 14 段指数都是上涨的，<b>保底 0% 没有用上</b>；碰上下跌年才会用到</p></div>
+      <div class="box box--red rise" style="--d:.28s"><b class="n" style="color:var(--c-red)">≈ 2 年行情</b><p>14 段在相邻月份建立、各持续一年，<b>时间大量重叠</b>，不是 14 年的长期平均；而且全部上涨，保底没用上</p></div>
     </div>
-    <p class="src rise">资料来源：AIA Platinum Indexed Legacy 指数账户历史计入利率（2024 年 4 月 12 日至 2025 年 5 月 12 日建立的指数段）。参与率型于 PIL (III) 才推出，「参与率 60%」一栏为按假设值套算的示意，并非实际记录。过往表现不代表未来表现。</p>
+    <p class="src rise">资料来源：AIA Platinum Indexed Legacy 指数账户历史计入利率（2024 年 4 月 12 日至 2025 年 5 月 12 日建立的指数段）。14 段观察期大量重叠，合计只覆盖约 2024 年 4 月至 2026 年 5 月。参与率型于 PIL (III) 才推出，「参与率 60%」一栏为按假设值套算的示意，并非实际记录。过往表现不代表未来表现。</p>
   </div>
 </section>
 
@@ -1820,6 +1886,32 @@ body.locked #pwGate{display:flex}
   </div>
 </section>
 
+
+<!-- ══════════ 为什么需要寿险 ══════════ -->
+<section class="scene" id="s-why" data-title="为什么用寿险传承" data-tint="#0E2B45">
+  <div class="inner">
+    <p class="eyebrow rise">Why life insurance for legacy</p>
+    <h2 class="h-sec rise" style="--d:.06s">自己投资再留给孩子，和买寿险有什么不同？</h2>
+    <div class="rule rise" style="--d:.1s"></div>
+    <div class="why">
+      <div class="box rise" style="--d:.14s;padding:16px 18px 10px">
+        <div class="ctrl" style="margin:0 0 4px">
+          <div class="ctrl__top"><label for="whyR">US$171,049 自己投资，假设扣成本后年化</label><span class="ctrl__v" id="whyRv">5.0%</span></div>
+          <input id="whyR" type="range" min="3" max="8" step="0.5" value="5">
+        </div>
+        <svg id="ch-why" class="svgc" viewBox="0 0 560 250" role="img" aria-label="自己投资的累积金额与 100 万美元保额对比"></svg>
+        <p class="whytip" id="whyTip"></p>
+      </div>
+      <div class="whyc">
+        <div class="box rise" style="--d:.18s"><h3>① 保障提前到位</h3><p>保单生效第一天，就有一笔确定的身故赔付；自己投资要时间慢慢长，越早出事，差距越大。</p></div>
+        <div class="box rise" style="--d:.22s"><h3>② 身故时有现金</h3><p>房产、公司股权不好马上变现。理赔款可以按提名给到家人，处理其他资产时手里有现金。</p></div>
+        <div class="box rise" style="--d:.26s"><h3>③ 分配更容易公平</h3><p>比如房子留给一个孩子，用保单给另一个孩子留一笔相当的钱。</p></div>
+      </div>
+    </div>
+    <p class="src rise">示意：US$171,049 为 50 岁男性、不吸烟、标准体、保额 US$100 万的 IUL（S&amp;P 500 上限）一次性保费，按较高假设回报计算。图中只比较「自己投资的累积金额」与「100 万美元目标保额」，假设保单一直有效，没有计入账户价值高于保额后的赔付变化，也没有计入税费和中途动用；不是产品利益演示。财富积累与财富传承解决的是不同问题，两者可以同时做。</p>
+  </div>
+</section>
+
 <!-- ══════════ 保额杠杆 ══════════ -->
 <section class="scene" id="s-lev" data-title="保额杠杆" data-tint="#10314E">
   <div class="inner">
@@ -1834,6 +1926,7 @@ body.locked #pwGate{display:flex}
         <div class="lbar iul"><span class="lbar__n">IUL · 封顶型<small>S&amp;P 500 上限</small></span><span class="lbar__t"><i style="width:59.3%;background:var(--c-acc);--d:.3s"></i></span><span class="lbar__v">171,049<small>约 5.8 倍</small></span></div>
         <div class="lbar iul"><span class="lbar__n">IUL · 参与率型<small>S&amp;P 500 参与率</small></span><span class="lbar__t"><i style="width:49.7%;background:var(--c-acc);--d:.4s"></i></span><span class="lbar__v">143,467<small>约 7.0 倍</small></span></div>
         <div class="lbar iul"><span class="lbar__n">IUL · 波动控制<small>Edge / Dualcast</small></span><span class="lbar__t"><i style="width:46.9%;background:var(--c-acc);--d:.5s"></i></span><span class="lbar__v">135,348<small>约 7.4 倍</small></span></div>
+        <p class="mini" style="margin-top:10px">倍数越高，越依赖假设收益能实现；分红型终身寿险的基本保额保证程度更高。</p>
       </div>
       <div class="rise" style="--d:.2s">
         <div class="box box--acc"><h3>为什么 IUL 要交的钱更少？</h3><p>因为计算保费时，用的假设收益率更高（6.35%–7.5%，非保证）。<b>保费是按「假设收益能达到」算出来的。</b></p></div>
@@ -1850,7 +1943,7 @@ body.locked #pwGate{display:flex}
     <p class="eyebrow rise">Death bequest option</p>
     <h2 class="h-sec rise" style="--d:.06s">孩子还小，一大笔钱怕管不好？可以分期给</h2>
     <div class="rule rise" style="--d:.1s"></div>
-    <p class="lede rise" style="--d:.12s;margin-top:0;margin-bottom:16px">身故赔付可以选择<b class="hl">分 2–10 年</b>给，而不是一次给完，像一个简化版的信托。下面以赔付 US$1,000 万、分 5 期为例：</p>
+    <p class="lede rise" style="--d:.12s;margin-top:0;margin-bottom:16px">身故赔付可以选择<b class="hl">分 2–10 年</b>给，而不是一次给完。它有一定的传承安排功能，但<b>不是法律意义上的信托</b>。下面以赔付 US$1,000 万、分 5 期为例：</p>
     <div class="beq" id="beqRow">
       <div class="cal rise" style="--d:.16s"><div class="cal__h">第 1 期</div><div class="cal__b">理赔批准日</div><div class="cal__v">204.4 万</div></div>
       <div class="cal rise" style="--d:.22s"><div class="cal__h">第 2 期</div><div class="cal__b">身故后满 1 年</div><div class="cal__v">204.4 万</div></div>
@@ -1865,6 +1958,39 @@ body.locked #pwGate{display:flex}
       <div class="box box--acc rise" style="--d:.58s"><h3>别忘了提名受益人</h3><p>用保单的「受益人提名」把钱指定给谁，传承才会按你的意愿走。</p></div>
     </div>
     <p class="src rise">示意：分 5 期时，每期金额 = 身故赔付 × 给付系数 0.2044。不同期数对应不同系数，以产品说明书及保单条款为准。</p>
+  </div>
+</section>
+
+
+<!-- ══════════ 保谁 ══════════ -->
+<section class="scene" id="s-who" data-title="保自己还是保孩子" data-tint="#0E2B45">
+  <div class="inner">
+    <p class="eyebrow rise">Who should be the life assured</p>
+    <h2 class="h-sec rise" style="--d:.06s">保自己、保孩子，还是传到孙辈？</h2>
+    <div class="rule rise" style="--d:.1s"></div>
+    <div class="who3" id="whoGrid">
+      <div class="whoc rise" style="--d:.14s">
+        <p class="tag">方案一 · 保自己</p>
+        <div class="roles"><span><i>持有人</i>你</span><span><i>受保人</i>你</span><span><i>受益人</i>孩子</span></div>
+        <ul><li class="p">你离世时，孩子拿到赔付</li><li class="p">保单一直在你手里，你说了算</li><li class="p">可以做信托提名（持有人须是受保人本人）</li><li class="m">按你的年龄算成本，年纪越大越贵</li></ul>
+      </div>
+      <div class="whoc rise" style="--d:.2s">
+        <p class="tag">方案二 · 保孩子</p>
+        <div class="roles"><span><i>持有人</i>你</span><span><i>受保人</i>孩子</span><span><i>受益人</i>孙辈 / 你</span></div>
+        <ul><li class="p">孩子年轻，成本低、杠杆高</li><li class="m">赔付要到<b>孩子</b>离世才发生，更像是留给孙辈</li><li class="m">你先离世时保单不赔，所有权要另作安排</li><li class="m">保单转给孩子后，孩子可以自行退保</li></ul>
+      </div>
+      <div class="whoc whoc--acc rise" style="--d:.26s">
+        <p class="tag">方案三 · 先保自己，再传下去</p>
+        <div class="roles"><span><i>持有人</i>你 → 孩子</span><span><i>受保人</i>你 → 孩子/孙辈</span><span><i>受益人</i>下一代</span></div>
+        <ul><li class="p">先按方案一安排，以后把保单转给孩子</li><li class="p">孩子再申请把受保人改成自己或孙辈</li><li class="m">新受保人要核保；费用按新受保人重新计算</li><li class="m">转让后，控制权在孩子手里</li></ul>
+      </div>
+    </div>
+    <div class="nom rise" style="--d:.32s">
+      <div><b>可撤销提名</b><span>可以提名任何人，随时自行更改；保单仍由你控制。</span></div>
+      <div><b>信托提名</b><span>只能提名配偶 / 子女，持有人须是受保人本人；之后退保、改提名等要经受托人或受益人同意，相对能隔离债权人。</span></div>
+      <div class="q"><b>还要一起想</b><span>孩子未成年时谁管钱？离婚、债务怎么防？要不要配合遗嘱或信托？这些需要和律师一起规划。</span></div>
+    </div>
+    <p class="src rise">概要说明，以新加坡《保险法》相关条文、LIA 提名指引及专业法律意见为准。保单转让、更换受保人的具体条件以 PIL (III) 产品说明书及保单条款为准。</p>
   </div>
 </section>
 
@@ -2002,7 +2128,7 @@ body.locked #pwGate{display:flex}
     <h2 class="h-sec rise" style="--d:.06s">这六个风险，签字前要心里有数</h2>
     <div class="rule rise" style="--d:.1s"></div>
     <div class="risks">
-      <div class="risk rise" style="--d:.12s"><b class="n">01</b><h3>收益不保证</h3><p>0% 保底只保证不倒扣。连续几年记 0% 时，扣完费用后账户价值会减少。</p></div>
+      <div class="risk rise" style="--d:.12s"><b class="n">01</b><h3>0% 只保护计息</h3><p>0% 只保证指数计息不倒扣，不是整张保单不亏。连续几年记 0% 时，扣完费用后账户价值会减少。</p></div>
       <div class="risk rise" style="--d:.16s"><b class="n">02</b><h3>上限、参与率会调整</h3><p>期权变贵、利率下降时，新一段的上限或参与率可能下调，最低到保证值。</p></div>
       <div class="risk rise" style="--d:.2s"><b class="n">03</b><h3>前期退出代价高</h3><p>前 15 年有退保费，加上前期扣费，早期退保可能拿回的比交的少。</p></div>
       <div class="risk rise" style="--d:.24s"><b class="n">04</b><h3>美元计价</h3><p>保单只收美元。如果你的生活开支在新币或人民币，要承担汇率变化。</p></div>
@@ -2033,6 +2159,35 @@ body.locked #pwGate{display:flex}
         <div class="gauge__msg" id="fitMsg"></div>
         <p class="notfit">可能<b>不适合</b>：几年内要用钱、想要股市全部涨幅、只需要纯保障（定期寿险更便宜）。</p>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ 杠杆 vs 确定性 ══════════ -->
+<section class="scene" id="s-mine" data-title="杠杆还是确定性" data-tint="#10314E">
+  <div class="inner">
+    <p class="eyebrow rise">Leverage vs certainty</p>
+    <h2 class="h-sec rise" style="--d:.06s">要更高的杠杆，还是更高的确定性？</h2>
+    <div class="rule rise" style="--d:.1s"></div>
+    <div class="cert rise" style="--d:.14s">
+      <div class="cert__axis"><span>杠杆更高</span><i></i><span>确定性更高</span></div>
+      <div class="cert__grid">
+        <div class="box"><p class="tag">做法一</p><h3>IUL · 最低保费</h3><p>按较高假设收益，算出刚好维持到 100 岁的保费。花得最少，最依赖收益达标。</p></div>
+        <div class="box"><p class="tag">做法二</p><h3>IUL · 多交一些</h3><p>按较低假设收益也能维持的保费。杠杆低一些，补钱的可能小很多。</p></div>
+        <div class="box"><p class="tag">做法三</p><h3>分红型终身寿险</h3><p>交足保费后基本保额有保证，分红不保证。保费最高，确定性也最高。</p></div>
+      </div>
+    </div>
+    <div class="bi rise" style="--d:.2s">
+      <h3>签字前，用你自己的保单说明书看这五个数</h3>
+      <ol id="biList">
+        <li><b>较低假设</b>下，保单能维持到几岁？会不会要补交保费？</li>
+        <li>第 <b>5、10、15</b> 年的退保价值，和已交保费差多少？</li>
+        <li><b>70、80、90 岁</b>时，每年的保险风险费大约多少？</li>
+        <li>第 11 年起每年提取 8%，<b>保额和账户价值</b>会降多少？</li>
+        <li>多交一些保费，能不能在较低假设下也撑到 <b>100 岁</b>？</li>
+      </ol>
+      <p class="mini">这些数字因人而异（年龄、性别、健康、保额、交费方式），以你的个人保单说明书为准，我们见面时逐栏看。</p>
     </div>
   </div>
 </section>
@@ -2068,7 +2223,7 @@ body.locked #pwGate{display:flex}
       <svg class="route__waves" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><use href="#ill-wavefield"/></svg>
       <div class="route__grid">
         <div class="wq route__stop"><div class="route__head"><span class="route__badge"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-glass"/></svg></span><span class="route__no">01</span></div><h3>这笔钱，多少年用不到？</h3><p>IUL 前 15 年退出有成本。先把几年内要用的钱留出来，再看剩下的。</p><p class="route__chip">时间 · 放得住</p></div>
-        <div class="wq route__stop"><div class="route__head"><span class="route__badge"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-shield"/></svg></span><span class="route__no">02</span></div><h3>我更在意多赚，还是不亏？</h3><p>IUL 用一部分涨幅，换跌的年份记 0%。这个交换，你觉得值不值？</p><p class="route__chip">取舍 · 想清楚</p></div>
+        <div class="wq route__stop"><div class="route__head"><span class="route__badge"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-shield"/></svg></span><span class="route__no">02</span></div><h3>愿意让出多少上涨空间？</h3><p>IUL 用一部分涨幅，换指数下跌时计息记 0%。这个交换，对你值不值？</p><p class="route__chip">取舍 · 想清楚</p></div>
         <div class="wq route__stop"><div class="route__head"><span class="route__badge"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-hands"/></svg></span><span class="route__no">03</span></div><h3>将来想交给谁，怎么交？</h3><p>一次给还是分期给？要不要传到孙辈？这些决定，投保时就要想好。</p><p class="route__chip">传承 · 交得好</p></div>
       </div>
       <div class="wrap-say route__say"><svg class="route__lh" viewBox="0 0 320 380" aria-hidden="true"><use href="#ill-lighthouse"/></svg><p>没有「最好的产品」，只有适不适合你家的安排。把保单说明书拿来，我们一起逐栏看。</p></div>
@@ -2652,6 +2807,49 @@ const sc=id=>document.getElementById(id);
   const s=sc("s-risk"); if(!s) return;
   const it=[...s.querySelectorAll(".risk")];
   seq(s,it.length,k=>it.forEach((e,i)=>hid(e,i>k)));
+})();
+
+/* ───── 开场一问 ───── */
+(function(){
+  const g=$("askGrid"); if(!g) return;
+  const T={more:"你更看重<b>杠杆</b>：同样的钱，换尽量高的保额。适合把一部分 IUL 用最低保费来安排，但要接受未来可能补钱或调低保额。后面会讲清楚这部分的风险。",
+           sure:"你更看重<b>确定性</b>：可以考虑分红型终身寿险，或者给 IUL 多交一些保费，让它在较低的假设收益下也能维持。代价是同样的钱，保额低一些。"};
+  g.addEventListener("click",e=>{ const b=e.target.closest(".askc"); if(!b) return;
+    [...g.children].forEach(x=>{ x.classList.toggle("on",x===b); x.classList.toggle("off",x!==b); });
+    $("askOut").innerHTML="<p>"+T[b.dataset.k]+"</p>"; });
+})();
+
+/* ───── 为什么用寿险：自己投资 vs 保额 ───── */
+(function(){
+  const svg=$("ch-why"); if(!svg) return;
+  const P=171049, SA=1e6, YM=3e6;
+  const X0=58,X1=540,Y0=212,Y1=16, xs=a=>X0+(X1-X0)*(a-50)/50, ys=v=>Y0-(Y0-Y1)*Math.min(v,YM)/YM;
+  for(let v=0;v<=YM;v+=5e5){ el("line",{x1:X0,y1:ys(v),x2:X1,y2:ys(v),class:"s-grid","stroke-width":1},svg); tx(X0-8,ys(v)+4,v?(v/1e6)+"M":"0","t-mute",{"font-size":12,"text-anchor":"end"},svg); }
+  for(let a=50;a<=100;a+=10) tx(xs(a),Y0+20,a+" 岁","t-mute",{"font-size":12,"text-anchor":"middle"},svg);
+  el("line",{x1:X0,y1:ys(SA),x2:X1,y2:ys(SA),class:"s-acc","stroke-width":3.5},svg);
+  tx(X0+6,ys(SA)-8,"保额 US$100 万：生效即有","t-acc",{"font-size":13,"font-weight":700},svg);
+  const area=el("path",{class:"f-blue",opacity:.12},svg);
+  const line=el("path",{class:"s-blue",fill:"none","stroke-width":3},svg);
+  const lab=tx(0,0,"自己投资","t-blue",{"font-size":13,"font-weight":700,"text-anchor":"end"},svg);
+  const vl=el("line",{y1:Y1,y2:Y0,class:"s-text dash","stroke-width":1,opacity:.4},svg);
+  const dot=el("circle",{r:6,class:"f-acc",stroke:"#fff","stroke-width":2},svg);
+  const xl=tx(0,0,"","t-text",{"font-size":12.5,"font-weight":700,"text-anchor":"middle"},svg);
+  const r=$("whyR");
+  const fmt=v=>v>=1e6?(v/1e6).toFixed(2)+"M":Math.round(v/1e3)+"k";
+  const upd=()=>{ const g=+r.value/100; $("whyRv").textContent=(+r.value).toFixed(1)+"%";
+    const pts=[]; for(let a=50;a<=100;a+=1) pts.push([xs(a),ys(P*Math.pow(1+g,a-50))]);
+    const d="M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L");
+    line.setAttribute("d",d); area.setAttribute("d",d+" L"+X1+" "+Y0+" L"+X0+" "+Y0+"Z");
+    const v100=P*Math.pow(1+g,50);
+    lab.setAttribute("x",X1-4); lab.setAttribute("y",v100>=YM?Y1+14:ys(v100)-10);
+    const n=Math.log(SA/P)/Math.log(1+g), ca=50+n;
+    if(ca<=100){ const x=xs(ca); [vl].forEach(e=>{e.setAttribute("x1",x);e.setAttribute("x2",x);e.style.display="";}); dot.setAttribute("cx",x); dot.setAttribute("cy",ys(SA)); dot.style.display=""; xl.style.display="";
+      xl.setAttribute("x",Math.min(Math.max(x,X0+60),X1-60)); xl.setAttribute("y",ys(SA)+22); xl.textContent="约 "+Math.round(ca)+" 岁才追上"; }
+    else { vl.style.display="none"; dot.style.display="none"; xl.style.display="none"; }
+    const row=[60,70,80,90].map(a=>a+" 岁 "+fmt(P*Math.pow(1+g,a-50))).join(" · ");
+    $("whyTip").innerHTML=(ca<=100?"按 "+(+r.value).toFixed(1)+"% 计，自己投资大约要到 <b>"+Math.round(ca)+" 岁</b>才追上 100 万；在那之前离世，寿险给家人的更多。":"按 "+(+r.value).toFixed(1)+"% 计，到 100 岁都<b>追不上</b> 100 万。")+"<br><span class=\"mini\">自己投资：" +row+"</span>";
+  };
+  r.addEventListener("input",upd); upd();
 })();
 
 /* ───── 封面：深色 / 浅色切换（记住上次选择） ───── */
