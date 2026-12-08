@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const OUT = path.resolve('public/nourra/compute');
-const SITE = 'https://nourra.singaporeyuan.com';
+// 本页是 nourra.ai 的主页;诺元控股(AIDC 运营)页在 /AIDC
+const SITE = 'https://nourra.ai';
 // 资源信息的更新日期：改了 R 之后把这里一起改掉
 const UPDATED = '2026-12-08';
 // 涉及监管法规和法律承诺的表述旁边显示「待专业审核」标记；审核通过后改成 false 再生成
@@ -135,7 +136,7 @@ function page(lang) {
   const other = zh ? '/nourra/compute/en/index.html' : '/nourra/compute/index.html';
   const home = zh ? '/nourra/index.html' : '/nourra/en/index.html';
   const privacy = zh ? '/nourra/compute/privacy.html' : '/nourra/compute/en/privacy.html';
-  const canonical = zh ? `${SITE}/compute` : `${SITE}/compute/en`;
+  const canonical = zh ? `${SITE}/` : `${SITE}/en`;
   const review = (extra = '') => (REVIEW_MARKS ? `<span class="review${extra}" title="${T('涉及法规或法律承诺，上线前需经专业人士审核', 'Regulatory or legal wording, to be reviewed by a qualified professional before launch')}">${T('待专业审核', 'Pending legal review')}</span>` : '');
   const updated = zh ? UPDATED.replace(/^(\d+)-(\d+)-(\d+)$/, (m, y, mo, d) => `${y} 年 ${+mo} 月 ${+d} 日`) : new Date(UPDATED + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -315,9 +316,9 @@ function page(lang) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${canonical}">
-<link rel="alternate" hreflang="zh-Hans" href="${SITE}/compute">
-<link rel="alternate" hreflang="en" href="${SITE}/compute/en">
-<link rel="alternate" hreflang="x-default" href="${SITE}/compute">
+<link rel="alternate" hreflang="zh-Hans" href="${SITE}/">
+<link rel="alternate" hreflang="en" href="${SITE}/en">
+<link rel="alternate" hreflang="x-default" href="${SITE}/">
 <meta name="theme-color" content="#050D1C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nourra Holdings">
@@ -338,7 +339,6 @@ function page(lang) {
     '@graph': [
       { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Nourra Holdings', legalName: 'NOURRA HOLDINGS PTE. LTD.', alternateName: '诺元控股', url: SITE, email: 'Sandy.goh@nourra.ai', address: { '@type': 'PostalAddress', streetAddress: '101 Thomson Road, #28-03A, United Square', postalCode: '307591', addressLocality: 'Singapore', addressCountry: 'SG' } },
       { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description: desc, inLanguage: zh ? 'zh-Hans' : 'en', dateModified: UPDATED, isPartOf: { '@type': 'WebSite', url: SITE, name: 'Nourra Holdings' }, about: { '@id': `${SITE}/#org` } },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: T('诺元控股', 'Nourra Holdings'), item: zh ? `${SITE}/` : `${SITE}/en/` }, { '@type': 'ListItem', position: 2, name: T('诺元算汇', 'Compute Hub'), item: canonical }] },
     ],
   })}</script>
 </head>`;
@@ -349,8 +349,8 @@ ${sprite()}
 
 <header class="site-header" data-header>
   <div class="wrap header-row">
-    <a class="lockup" href="${home}" translate="no" aria-label="${T('诺元控股官网首页', 'Nourra Holdings home')}">${MARK('mark-glow-h')}<span class="lockup-text">${lockupText}</span></a>
-    <nav class="site-nav" aria-label="${T('本页导航', 'On this page')}"><ul>${navList}</ul></nav>
+    <a class="lockup" href="#top" translate="no" aria-label="${T('诺元控股 NOURRA HOLDINGS', 'NOURRA HOLDINGS')}">${MARK('mark-glow-h')}<span class="lockup-text">${lockupText}</span></a>
+    <nav class="site-nav" aria-label="${T('主导航', 'Main')}"><ul>${navList}<li><a class="nav-aidc" href="${home}">${T('AIDC 运营', 'AIDC')}</a></li></ul></nav>
     <div class="header-actions">
       <a class="lang" href="${other}" hreflang="${zh ? 'en' : 'zh-Hans'}" lang="${zh ? 'en' : 'zh-Hans'}" aria-label="${zh ? 'Switch to English' : '切换到中文'}">${zh ? 'EN' : '中文'}</a>
       <a class="btn btn--sm btn--glass" href="#contact">${T('项目询价', 'Enquire')}</a>
@@ -360,7 +360,7 @@ ${sprite()}
   <div class="scroll-progress" aria-hidden="true"><i></i></div>
 </header>
 <div class="menu" id="menu" hidden>
-  <nav class="wrap" aria-label="${T('菜单', 'Menu')}"><ul>${nav.map(([id, l], i) => `<li style="--i:${i}"><a href="#${id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${l}</a></li>`).join('')}<li style="--i:${nav.length}"><a href="${home}"><span class="mono">↗</span>${T('诺元控股官网', 'Nourra Holdings home')}</a></li></ul></nav>
+  <nav class="wrap" aria-label="${T('菜单', 'Menu')}"><ul>${nav.map(([id, l], i) => `<li style="--i:${i}"><a href="#${id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${l}</a></li>`).join('')}<li style="--i:${nav.length}"><a href="${home}"><span class="mono">↗</span>${T('AIDC 运营 · 智算中心', 'AIDC operations')}</a></li></ul></nav>
 </div>
 
 <section class="hero hero--compute" id="top" aria-labelledby="h-hero">
@@ -578,8 +578,8 @@ ${sprite()}
     <ul class="office-mini">${offices.map((o) => `<li${o.hq ? ' class="hq"' : ''}><span class="mono">${o.tag}</span><b>${o.city}</b><address translate="no">${o.lines.join('<br>')}</address></li>`).join('')}</ul>
   </div>
   <div class="wrap footer-base">
-    <a class="lockup" href="${home}" translate="no" aria-label="${T('诺元控股官网首页', 'Nourra Holdings home')}">${MARK('mark-glow-f')}<span class="lockup-text">${lockupText}</span></a>
-    <ul class="footer-nav">${navList}<li><a href="${privacy}">${T('隐私政策与法律声明', 'Privacy and legal')}</a></li></ul>
+    <a class="lockup" href="#top" translate="no" aria-label="${T('回到顶部', 'Back to top')}">${MARK('mark-glow-f')}<span class="lockup-text">${lockupText}</span></a>
+    <ul class="footer-nav">${navList}<li><a href="${home}">${T('AIDC 运营', 'AIDC')}</a></li><li><a href="${privacy}">${T('隐私政策与法律声明', 'Privacy and legal')}</a></li></ul>
     <p class="legal">${T('© 2026 诺元控股 NOURRA HOLDINGS PTE. LTD.（UEN&nbsp;202628168R）保留所有权利。本页资源与价格仅供参考，不构成要约或任何形式的承诺。所有交易须符合适用的出口管制与制裁法规；不符合要求的业务，诺元有权拒绝。', '© 2026 NOURRA HOLDINGS PTE. LTD. (UEN&nbsp;202628168R). All rights reserved. Listings and prices on this page are indicative and are not an offer or commitment of any kind. All transactions must comply with applicable export-control and sanctions laws; Nourra may decline any business that does not.')}${review(' review--inline')}</p>
     <a class="to-top" href="#top" aria-label="${T('回到顶部', 'Back to top')}">${ico('arrow-up', 'ico ico--sm')}</a>
   </div>
@@ -598,7 +598,7 @@ function legalPage(lang) {
   const T = (a, b) => (zh ? a : b);
   const back = zh ? '/nourra/compute/index.html' : '/nourra/compute/en/index.html';
   const other = zh ? '/nourra/compute/en/privacy.html' : '/nourra/compute/privacy.html';
-  const canonical = zh ? `${SITE}/compute/privacy` : `${SITE}/compute/en/privacy`;
+  const canonical = zh ? `${SITE}/privacy` : `${SITE}/en/privacy`;
   const lockupText = T('<b>诺元控股</b><small>NOURRA HOLDINGS</small>', '<b>NOURRA</b><small>HOLDINGS</small>');
   const title = T('隐私政策与法律声明｜诺元算汇', 'Privacy policy and legal notice | Nourra Compute Hub');
   const sec = (h, ps) => `<section><h2>${h}</h2>${ps.map((p) => (p.startsWith('<ul') ? p : `<p>${p}</p>`)).join('')}</section>`;
@@ -611,8 +611,8 @@ function legalPage(lang) {
 <title>${title}</title>
 <meta name="description" content="${T('诺元算汇页面的隐私政策与法律声明：询价表单收集哪些信息、如何使用，以及资源信息的性质与出口管制要求。', 'Privacy policy and legal notice for the Nourra Compute Hub page: what the enquiry form collects and how it is used, the nature of the listings, and export-control requirements.')}">
 <link rel="canonical" href="${canonical}">
-<link rel="alternate" hreflang="zh-Hans" href="${SITE}/compute/privacy">
-<link rel="alternate" hreflang="en" href="${SITE}/compute/en/privacy">
+<link rel="alternate" hreflang="zh-Hans" href="${SITE}/privacy">
+<link rel="alternate" hreflang="en" href="${SITE}/en/privacy">
 <meta name="theme-color" content="#050D1C">
 <link rel="icon" href="/nourra/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -635,7 +635,7 @@ ${sprite()}
 <main class="wrap legal-doc">
   ${REVIEW_MARKS ? `<p class="draft-banner">${T('本页为草稿，内容须经新加坡执业律师审核后方可正式发布。', 'Draft. This page must be reviewed by a Singapore-qualified lawyer before publication.')}</p>` : ''}
   <h1>${T('隐私政策与法律声明', 'Privacy policy and legal notice')}</h1>
-  <p class="legal-meta mono">${T('适用于', 'Applies to')}: ${SITE}/compute · ${T('更新', 'Updated')} ${UPDATED}</p>
+  <p class="legal-meta mono">${T('适用于', 'Applies to')}: ${SITE} · ${T('更新', 'Updated')} ${UPDATED}</p>
   ${sec(T('一、谁在处理您的信息', '1. Who handles your information'), [T('本页由诺元控股 NOURRA HOLDINGS PTE. LTD.（新加坡 UEN 202628168R，地址：101 Thomson Road, #28-03A, United Square, Singapore 307591，下称“诺元”）运营。诺元按新加坡《个人数据保护法》（PDPA）处理您通过本页提交的个人信息。', 'This page is operated by NOURRA HOLDINGS PTE. LTD. (Singapore UEN 202628168R, 101 Thomson Road, #28-03A, United Square, Singapore 307591; “Nourra”). Nourra handles personal data submitted through this page under Singapore’s Personal Data Protection Act (PDPA).')])}
   ${sec(T('二、收集哪些信息', '2. What we collect'), [T('仅收集您在询价表单中主动填写的内容：', 'Only what you enter in the enquiry form:'), ul([T('姓名、公司、工作邮箱', 'Name, company and work email'), T('询价类型、关注区域、资源编号', 'Enquiry type, region of interest and listing ID'), T('需求或资源说明', 'Your description of your requirement or capacity')]), T('本页不使用广告或跟踪类 Cookie。语言偏好等不会被记录到服务器。服务器和托管服务商可能按常规保留访问日志（如 IP 地址、时间、浏览器类型），用于安全和故障排查。', 'This page uses no advertising or tracking cookies. Hosting providers may keep routine access logs (such as IP address, time and browser type) for security and troubleshooting.')])}
   ${sec(T('三、用途', '3. How we use it'), [T('用于回复您的询价、匹配资源、准备报价和后续沟通。若进入合作，合规审核所需的资料会另行签署协议后收集，不通过本表单。我们不会出售您的信息，也不会用于与本次询价无关的营销。', 'To reply to your enquiry, match capacity, prepare pricing and follow up. If a deal proceeds, material needed for compliance review is collected separately under an agreement, not through this form. We do not sell your information or use it for marketing unrelated to your enquiry.')])}

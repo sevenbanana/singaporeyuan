@@ -2,24 +2,42 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./lib/i18n.ts');
 
-// 诺元控股官网:静态文件放在 public/nourra/,通过子域名访问
-const NOURRA_HOST = [{ type: 'host', value: 'nourra.singaporeyuan.com' }];
+// Nourra 站点(nourra.ai,以及原来的 nourra.singaporeyuan.com):静态文件放在 public/nourra/
+//   主页 = 诺元算汇(算力业务):public/nourra/compute/
+//   /AIDC = 诺元控股(智算中心运营):public/nourra/index.html、en/index.html
+const NOURRA_HOST = [{ type: 'host', value: '(?:nourra\\.singaporeyuan\\.com|nourra\\.ai|www\\.nourra\\.ai)' }];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    // 页面里的链接写的是文件路径(这样在 Vercel 预览地址下也能用);在 Nourra 域名下跳到干净地址
+    const to = (source, destination) => ({ source, has: NOURRA_HOST, destination, permanent: false });
+    return [
+      to('/nourra/compute/index.html', '/'),
+      to('/nourra/compute/en/index.html', '/en'),
+      to('/nourra/compute/privacy.html', '/privacy'),
+      to('/nourra/compute/en/privacy.html', '/en/privacy'),
+      to('/nourra/index.html', '/AIDC'),
+      to('/nourra/en/index.html', '/AIDC/en'),
+      // 之前预览用过的 /compute 地址
+      to('/compute', '/'),
+      to('/compute/en', '/en'),
+      to('/compute/privacy', '/privacy'),
+      to('/compute/en/privacy', '/en/privacy'),
+    ];
+  },
   async rewrites() {
     return {
       // 按域名分流必须在 beforeFiles 里做,否则子域名的 / 和 /en 会先命中本站的页面
-      // 页面里的资源用相对路径(assets/…),最后一条把它们一并指到 /nourra/ 下
+      // 页面资源写的是 /nourra/assets/…,两个域名下都能直接取到
       beforeFiles: [
-        { source: '/', has: NOURRA_HOST, destination: '/nourra/index.html' },
-        { source: '/en', has: NOURRA_HOST, destination: '/nourra/en/index.html' },
-        // 算力业务页（诺元算汇）:public/nourra/compute/,子域名下用干净地址
-        { source: '/compute', has: NOURRA_HOST, destination: '/nourra/compute/index.html' },
-        { source: '/compute/en', has: NOURRA_HOST, destination: '/nourra/compute/en/index.html' },
-        { source: '/compute/privacy', has: NOURRA_HOST, destination: '/nourra/compute/privacy.html' },
-        { source: '/compute/en/privacy', has: NOURRA_HOST, destination: '/nourra/compute/en/privacy.html' },
-        // api/ 留给询价表单的接口(/api/nourra/inquiry),不能被指到 /nourra/ 下
+        { source: '/', has: NOURRA_HOST, destination: '/nourra/compute/index.html' },
+        { source: '/en', has: NOURRA_HOST, destination: '/nourra/compute/en/index.html' },
+        { source: '/privacy', has: NOURRA_HOST, destination: '/nourra/compute/privacy.html' },
+        { source: '/en/privacy', has: NOURRA_HOST, destination: '/nourra/compute/en/privacy.html' },
+        { source: '/AIDC', has: NOURRA_HOST, destination: '/nourra/index.html' },
+        { source: '/AIDC/en', has: NOURRA_HOST, destination: '/nourra/en/index.html' },
+        // 其余路径(页面资源等)指到 /nourra/ 下;api/ 留给询价接口 /api/nourra/inquiry
         { source: '/:path((?!nourra/|api/).+)', has: NOURRA_HOST, destination: '/nourra/:path' },
       ],
       afterFiles: [

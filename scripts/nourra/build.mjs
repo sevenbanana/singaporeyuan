@@ -10,7 +10,9 @@ import path from 'node:path';
 const ARGS = process.argv.slice(2);
 const SITE_MODE = ARGS.includes('--site');
 const OUT = ARGS.find((a) => !a.startsWith('--')) || path.resolve('out');
-const SITE = 'https://nourra.singaporeyuan.com';
+// 本页是 nourra.ai/AIDC 子页面(主页是诺元算汇);资源用绝对路径 /nourra/assets/,两个域名下都能用
+const SITE = 'https://nourra.ai';
+const SUB = `${SITE}/AIDC`;
 
 /* ---------- 线性图标：24×24，1.5 描边，圆角端点 ---------- */
 const ICONS = {
@@ -77,7 +79,7 @@ const phraseTitles = (html) => html.replace(/(<p class="(?:sec-title|contact-tit
 function page(lang) {
   const zh = lang === 'zh';
   const T = (a, b) => (zh ? a : b);
-  const base = zh ? '' : '../';
+  const base = '/nourra/';
   const desc = T(
     '诺元控股总部位于新加坡，是智算中心（AIDC）运营商：获取土地与电力，整合机电供应链，完成工程建设，并承担长期运维与维保。',
     'Nourra Holdings, headquartered in Singapore, operates AI data centres end to end: land and power, the mechanical and electrical supply chain, construction, and long-term operations and maintenance.'
@@ -322,16 +324,16 @@ function page(lang) {
 <title>诺元控股 Nourra Holdings｜AIDC 运营专家</title>` : `<title>NOURRA.AI 官网预览</title>
 <meta name="claude:viewport-fit-sides" content="cover">`}
 <meta name="description" content="${desc}">
-<link rel="canonical" href="${SITE}/">
-<link rel="alternate" hreflang="zh-Hans" href="${SITE}/">
-<link rel="alternate" hreflang="en" href="${SITE}/en/">
-<link rel="alternate" hreflang="x-default" href="${SITE}/">
+<link rel="canonical" href="${SUB}">
+<link rel="alternate" hreflang="zh-Hans" href="${SUB}">
+<link rel="alternate" hreflang="en" href="${SUB}/en">
+<link rel="alternate" hreflang="x-default" href="${SUB}">
 <meta name="theme-color" content="#050D1C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nourra Holdings">
 <meta property="og:title" content="诺元控股 Nourra Holdings｜AIDC 运营专家">
 <meta property="og:description" content="${desc}">
-<meta property="og:url" content="${SITE}/">
+<meta property="og:url" content="${SUB}">
 <meta name="twitter:card" content="summary">`
     : `<!doctype html>
 <html lang="en">
@@ -340,16 +342,16 @@ function page(lang) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nourra Holdings | AI data centre operator</title>
 <meta name="description" content="${desc}">
-<link rel="canonical" href="${SITE}/en/">
-<link rel="alternate" hreflang="en" href="${SITE}/en/">
-<link rel="alternate" hreflang="zh-Hans" href="${SITE}/">
-<link rel="alternate" hreflang="x-default" href="${SITE}/">
+<link rel="canonical" href="${SUB}/en">
+<link rel="alternate" hreflang="en" href="${SUB}/en">
+<link rel="alternate" hreflang="zh-Hans" href="${SUB}">
+<link rel="alternate" hreflang="x-default" href="${SUB}">
 <meta name="theme-color" content="#050D1C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nourra Holdings">
 <meta property="og:title" content="Nourra Holdings | AI data centre operator">
 <meta property="og:description" content="${desc}">
-<meta property="og:url" content="${SITE}/en/">
+<meta property="og:url" content="${SUB}/en">
 <meta name="twitter:card" content="summary">`;
 
   const common = `
@@ -371,10 +373,10 @@ function page(lang) {
 
 <header class="site-header" data-header>
   <div class="wrap header-row">
-    <a class="lockup" href="#top" translate="no" aria-label="${T('诺元控股 NOURRA HOLDINGS', 'NOURRA HOLDINGS')}">${MARK('mark-glow-h')}<span class="lockup-text">${lockupText}</span></a>
+    <a class="lockup" href="${zh ? '/nourra/compute/index.html' : '/nourra/compute/en/index.html'}" translate="no" aria-label="${T('诺元控股 NOURRA HOLDINGS', 'NOURRA HOLDINGS')}">${MARK('mark-glow-h')}<span class="lockup-text">${lockupText}</span></a>
     <nav class="site-nav" aria-label="${T('主导航', 'Main')}"><ul>${navList}</ul></nav>
     <div class="header-actions">
-      <a class="lang" href="${zh ? 'en/' : '../'}" hreflang="${zh ? 'en' : 'zh-Hans'}" lang="${zh ? 'en' : 'zh-Hans'}" aria-label="${zh ? 'Switch to English' : '切换到中文'}">${zh ? 'EN' : '中文'}</a>
+      <a class="lang" href="${zh ? '/nourra/en/index.html' : '/nourra/index.html'}" hreflang="${zh ? 'en' : 'zh-Hans'}" lang="${zh ? 'en' : 'zh-Hans'}" aria-label="${zh ? 'Switch to English' : '切换到中文'}">${zh ? 'EN' : '中文'}</a>
       <a class="btn btn--sm btn--glass" href="#contact">${T('合作洽谈', 'Talk to us')}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="${T('打开菜单', 'Open menu')}" data-label-open="${T('打开菜单', 'Open menu')}" data-label-close="${T('关闭菜单', 'Close menu')}"><span></span><span></span></button>
     </div>
