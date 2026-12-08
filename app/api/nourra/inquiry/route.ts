@@ -11,6 +11,9 @@ import { NextRequest, NextResponse } from 'next/server';
  * 询价不会丢，只是要访客自己点发送。
  */
 
+// 默认转发到诺元算汇专用的 Formspree 表单（通知发到诺元邮箱）；设置环境变量可改用其他地址
+const DEFAULT_ENDPOINT = 'https://formspree.io/f/xrpkbago';
+
 export const dynamic = 'force-dynamic';
 
 const KINDS = ['need', 'supply', 'maas'] as const;
@@ -58,7 +61,7 @@ export async function POST(req: NextRequest) {
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
   if (limited(ip)) return NextResponse.json({ ok: false, error: 'rate_limited' }, { status: 429 });
 
-  const endpoint = process.env.NOURRA_INQUIRY_ENDPOINT;
+  const endpoint = process.env.NOURRA_INQUIRY_ENDPOINT || DEFAULT_ENDPOINT;
   if (!endpoint) return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
 
   const kindLabel = { need: '算力需求 Compute requirement', supply: '资源合作 Capacity partnership', maas: 'MaaS 测试 MaaS trial' }[d.kind];
