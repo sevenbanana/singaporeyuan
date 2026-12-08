@@ -43,7 +43,7 @@ export const config = {
   //
   // birthday:给老公的生日惊喜页,页面自带暗号门,不叠站点密码
   matcher: [
-    '/((?!password|api/password|api/gaobufan|_next|gaobufan|clients|birthday|.*\\..*).*)',
+    '/((?!password|api/password|api/gaobufan|api/nourra|_next|gaobufan|clients|birthday|.*\\..*).*)',
     '/proposals/piw-vs-platg-case.html',
   ],
 };
