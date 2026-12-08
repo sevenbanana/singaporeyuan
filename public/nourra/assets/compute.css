@@ -285,3 +285,26 @@ details[open] > summary .acc-x::after { transform: rotate(0deg); }
   .filters { margin-top: 14px; }
   .filters:not(.is-open) { display: none; }
 }
+
+/* ---------- 首屏动效：全球算力网络画布 + 资源滚动条 ---------- */
+.hero-net { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.6s ease; }
+.hero.net-on .hero-net { opacity: 1; }
+.hero.net-on .hero-dots { opacity: 0; transition: opacity 1.2s ease; }
+.stat-u { margin-left: 4px; font-size: clamp(1rem, .9rem + .4vw, 1.3rem); font-weight: 300; color: var(--on-dark-2); }
+.hero-ticker { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin-top: clamp(22px, 3vh, 32px); padding: 8px 14px 8px 10px; border-radius: var(--r-ctl); border: 1px solid var(--line-dark); background: rgba(5, 13, 28, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--on-dark-2); font-size: .75rem; letter-spacing: .04em; text-decoration: none; white-space: nowrap; overflow: hidden; transition: border-color .3s; }
+.hero-ticker:hover { border-color: var(--line-dark-strong); }
+.tk-live { display: inline-flex; align-items: center; gap: 6px; flex: none; padding-right: 12px; border-right: 1px solid var(--line-dark-strong); color: var(--sky); font-size: .6875rem; letter-spacing: .14em; }
+.tk-live i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 8px var(--sky); }
+.tk-text { overflow: hidden; text-overflow: ellipsis; }
+.tk-caret { flex: none; width: 7px; height: 13px; margin-left: -6px; background: var(--sky); opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ticker { animation: fadeUp 1.1s var(--ease-out) .86s both; }
+  .tk-live i { animation: tkBlink 1.6s ease-in-out infinite; }
+  .tk-caret { animation: tkCaret 1s steps(1) infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .tk-caret { display: none; } }
+@keyframes tkBlink { 50% { opacity: .25; box-shadow: none; } }
+@keyframes tkCaret { 50% { opacity: 0; } }
+@media (max-width: 720px) {
+  .hero-ticker { display: flex; font-size: .6875rem; }
+}

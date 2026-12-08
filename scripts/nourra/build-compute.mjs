@@ -172,7 +172,17 @@ function page(lang) {
   const modelName = { 'gb300': 'GB300 NVL72', 'hgx-b300': 'HGX B300', 'b300': T('B300（其他配置）', 'B300 (other)'), 'unspec': T('未指明卡型', 'Model not specified'), 'none': T('不适用（托管）', 'n/a (colocation)') };
 
   /* ---------- 首屏数字 ---------- */
-  const stat = (v, label) => `<div class="stat"><dt>${label}</dt><dd><b>${v}</b></dd></div>`;
+  // data-count：首屏数字从 0 滚动到目标值（减少动态效果时直接显示）
+  const stat = (n, label, unit = '', dec = 0) => `<div class="stat"><dt>${label}</dt><dd><b data-count="${n}" data-dec="${dec}">${dec ? n.toFixed(dec) : fmt(n)}</b>${unit ? `<span class="stat-u">${unit}</span>` : ''}</dd></div>`;
+
+  /* ---------- 首屏动效数据：地图节点与资源滚动条 ---------- */
+  const heroNodes = REGIONS.map((k) => { const [x, y] = XY(k); return { k, x, y, n: COUNT(k), label: k === 'sea' ? T('新加坡 · 枢纽', 'SINGAPORE HUB') : regName[k] }; });
+  const tickerItems = R.filter((r) => r.t !== 'colo' || r.mw >= 5).map((r) => {
+    const st = status(r);
+    const what = r.t === 'colo' ? `${r.mw} MW ${T('机房托管', 'colocation')}` : r.t === 'gpu' && r.n ? `${L(r.spec)} · ${fmt(r.n)} GPU` : L(r.spec);
+    const when = r.t === 'colo' ? T('现有', 'now') : L(r.rfs);
+    return `${r.id} · ${what} · ${L(r.place)} · ${when} · ${stName[st]}`;
+  });
 
   /* ---------- 资源目录 ---------- */
   const row = (r) => {
@@ -366,6 +376,7 @@ ${sprite()}
 <section class="hero hero--compute" id="top" aria-labelledby="h-hero">
   <div class="hero-bg" aria-hidden="true">
     <img class="hero-dots" src="/nourra/assets/world-dots.svg" alt="" width="1080" height="384" fetchpriority="low">
+    <canvas class="hero-net" data-nodes='${JSON.stringify(heroNodes).replace(/'/g, '&#39;')}'></canvas>
     <div class="hero-light"></div>
     <div class="hero-grid"></div>
   </div>
@@ -379,13 +390,14 @@ ${sprite()}
       <a class="btn btn--primary" href="#catalogue"><span>${T('查看资源目录', 'Browse capacity')}</span>${ico('arrow-right', 'ico ico--sm')}</a>
       <a class="btn btn--ghost" href="#contact" data-kind="supply"><span>${T('我有资源可合作', 'List your capacity')}</span></a>
     </div>
+    <a class="hero-ticker mono" href="#catalogue" aria-hidden="true" tabindex="-1" data-ticker='${JSON.stringify(tickerItems).replace(/'/g, '&#39;')}'><span class="tk-live"><i></i>LIVE</span><span class="tk-text">${esc(tickerItems[0])}</span><span class="tk-caret"></span></a>
   </div>
   <div class="wrap hero-foot">
     <dl class="hero-stats">
-      ${stat(fmt(GPU_TOTAL), T('张 GPU 可租', 'GPUs available to lease'))}
-      ${stat(`${MW_TOTAL} MW`, T('机房托管容量', 'colocation capacity'))}
-      ${stat(`${HW.units}`, T('台整机现货', 'servers in stock'))}
-      ${stat(`${R.length}`, T('项资源 · 5 个区域', 'listings · 5 regions'))}
+      ${stat(GPU_TOTAL, T('张 GPU 可租', 'GPUs available to lease'))}
+      ${stat(MW_TOTAL, T('机房托管容量', 'colocation capacity'), 'MW', 1)}
+      ${stat(HW.units, T('台整机现货', 'servers in stock'))}
+      ${stat(R.length, T('项资源 · 5 个区域', 'listings · 5 regions'))}
     </dl>
     <p class="hero-note mono">${T('资源更新', 'Updated')} ${updated} · <a href="#basis">${T('统计口径', 'How we count')}</a></p>
   </div>

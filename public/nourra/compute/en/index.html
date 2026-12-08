@@ -49,6 +49,7 @@
 <section class="hero hero--compute" id="top" aria-labelledby="h-hero">
   <div class="hero-bg" aria-hidden="true">
     <img class="hero-dots" src="/nourra/assets/world-dots.svg" alt="" width="1080" height="384" fetchpriority="low">
+    <canvas class="hero-net" data-nodes='[{"k":"sea","x":283.82,"y":70.65,"n":4,"label":"SINGAPORE HUB"},{"k":"jp","x":319.69,"y":36.32,"n":1,"label":"Japan"},{"k":"na","x":81.65,"y":32.5,"n":10,"label":"North America"},{"k":"in","x":252.88,"y":52.92,"n":6,"label":"South Asia"},{"k":"eu","x":188.68,"y":21.9,"n":1,"label":"Europe"}]'></canvas>
     <div class="hero-light"></div>
     <div class="hero-grid"></div>
   </div>
@@ -60,13 +61,14 @@
       <a class="btn btn--primary" href="#catalogue"><span>Browse capacity</span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
       <a class="btn btn--ghost" href="#contact" data-kind="supply"><span>List your capacity</span></a>
     </div>
+    <a class="hero-ticker mono" href="#catalogue" aria-hidden="true" tabindex="-1" data-ticker='["NR-SEA-01 · HGX B300 · 2,048 GPU · Singapore or India · Feb 2027 · To be confirmed","NR-SEA-02 · Deployed GPU cluster · Johor, Malaysia · Now · Deployed","NR-SEA-04 · Existing capacity for sublease · Jakarta, Indonesia · Now · Deployed","NR-JP-01 · B300 cluster · Kanto, Japan · Q1 2027 · Scheduled","NR-NA-01 · GB300 NVL72 · 5,760 GPU · United States · Jan 2027 · Scheduled","NR-NA-02 · HGX B300 · InfiniBand · 1,024 GPU · United States · Feb 2027 · Scheduled","NR-NA-03 · HGX B300 · 1,024 GPU · United States · Dec 2026 · Scheduled","NR-NA-04 · HGX B300 · 512 GPU · Washington State, US · Dec 2026 · To be confirmed","NR-NA-05 · HGX B300 · 256 GPU · United States or Canada · Jan–Feb 2027 · Scheduled","NR-NA-11 · 10 MW colocation · Arizona, US · now · Deployed","NR-NA-12 · 7 MW colocation · Multiple cities, US · now · Deployed","NR-NA-13 · 6 MW colocation · Tennessee, US · now · Deployed","NR-IN-01 · 5 MW colocation · Mumbai, India · now · Deployed","NR-IN-02 · 5 MW colocation · Hyderabad, India · now · Deployed","NR-IN-03 · 5 MW colocation · Kolkata, India · now · Deployed","NR-EU-01 · B300 · 1,024 GPU · European Union · Feb 2027 · Scheduled","NR-GL-01 · HGX B300 · 2,048 GPU · Multiple locations · Feb 2027 · To be confirmed","NR-HW-01 · 8U server · HGX B300 8-GPU · Servers in stock · Dec 2026 · Scheduled"]'><span class="tk-live"><i></i>LIVE</span><span class="tk-text">NR-SEA-01 · HGX B300 · 2,048 GPU · Singapore or India · Feb 2027 · To be confirmed</span><span class="tk-caret"></span></a>
   </div>
   <div class="wrap hero-foot">
     <dl class="hero-stats">
-      <div class="stat"><dt>GPUs available to lease</dt><dd><b>11,648</b></dd></div>
-      <div class="stat"><dt>colocation capacity</dt><dd><b>47.5 MW</b></dd></div>
-      <div class="stat"><dt>servers in stock</dt><dd><b>96</b></dd></div>
-      <div class="stat"><dt>listings · 5 regions</dt><dd><b>24</b></dd></div>
+      <div class="stat"><dt>GPUs available to lease</dt><dd><b data-count="11648" data-dec="0">11,648</b></dd></div>
+      <div class="stat"><dt>colocation capacity</dt><dd><b data-count="47.5" data-dec="1">47.5</b><span class="stat-u">MW</span></dd></div>
+      <div class="stat"><dt>servers in stock</dt><dd><b data-count="96" data-dec="0">96</b></dd></div>
+      <div class="stat"><dt>listings · 5 regions</dt><dd><b data-count="24" data-dec="0">24</b></dd></div>
     </dl>
     <p class="hero-note mono">Updated 8 December 2026 · <a href="#basis">How we count</a></p>
   </div>
