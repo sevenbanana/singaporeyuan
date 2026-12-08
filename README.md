@@ -39,16 +39,19 @@ npm run dev
 3. 登录你买域名的注册商后台,把这些 DNS 记录填进去(或把 nameserver 改成 Vercel 提供的)。
 4. 等几分钟到几小时生效,HTTPS 会自动配置。
 
-## 诺元控股官网 nourra.singaporeyuan.com
+## Nourra 站点 nourra.ai(另有 nourra.singaporeyuan.com)
 
-- 页面是静态文件,放在 `public/nourra/`(中文 `index.html`、英文 `en/index.html`、样式和交互在 `assets/`)。
-  `next.config.mjs` 按域名把 `nourra.singaporeyuan.com` 的所有请求指到这个目录;`middleware.ts` 让这个域名跳过站点密码,对外公开。
-- 改文案:编辑 `scripts/nourra/build.mjs`,然后运行 `node scripts/nourra/build.mjs public/nourra --site` 重新生成两个页面。
-  改样式或动效:直接改 `public/nourra/assets/site.css`、`main.js`。
-- 首次绑定域名:Vercel 项目 → Settings → Domains → 添加 `nourra.singaporeyuan.com`。
-  如果域名的 DNS 不在 Vercel,再到注册商后台按 Vercel 的提示加一条 CNAME(主机名 `nourra`)。
-
----
+- 主页是**诺元算汇**(算力业务):`/`、`/en`,隐私政策与法律声明 `/privacy`、`/en/privacy`。
+  文件在 `public/nourra/compute/`,由 `scripts/nourra/build-compute.mjs` 生成(资源清单在 `R`,改完同时改 `UPDATED` 日期),
+  运行 `node scripts/nourra/build-compute.mjs`。本页新增样式和交互在 `public/nourra/assets/compute.css`、`compute.js`。
+  法规与法律表述旁的「待专业审核」标记由脚本里的 `REVIEW_MARKS` 控制,审核通过后改成 `false` 重新生成。
+- **诺元控股**(智算中心 AIDC 运营)是子页面:`/AIDC`、`/AIDC/en`。文件是 `public/nourra/index.html`、`en/index.html`,
+  改文案编辑 `scripts/nourra/build.mjs`,运行 `node scripts/nourra/build.mjs public/nourra --site`。样式和动效在 `public/nourra/assets/site.css`、`main.js`(两页共用)。
+- `next.config.mjs` 按域名分流,页面里的链接写文件路径(Vercel 预览地址下也能用),在 Nourra 域名下会跳到上面的干净地址;
+  `middleware.ts` 让 Nourra 域名跳过站点密码。
+- 询价表单提交到 `/api/nourra/inquiry`,由它转发到环境变量 `NOURRA_INQUIRY_ENDPOINT`(例如为诺元邮箱新建的 Formspree 表单地址)。
+  没配这个变量时接口回 503,页面自动改成「生成邮件草稿 + 用邮件发送」,询价不会丢。
+- 绑定域名:Vercel 项目 → Settings → Domains → 添加 `nourra.ai`(和 `www.nourra.ai`)。DNS 不在 Vercel 的话,按 Vercel 提示到注册商加记录。
 
 ## 表单说明
 

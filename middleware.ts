@@ -9,10 +9,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // nourra.singaporeyuan.com:诺元控股的公司官网,对外公开,不叠站点密码
+  // Nourra 站点(nourra.ai / nourra.singaporeyuan.com):对外公开,不叠站点密码
   // (页面在 public/nourra/,由 next.config.mjs 按域名分流)
   const host = (request.headers.get('host') || '').split(':')[0].toLowerCase();
-  if (host === 'nourra.singaporeyuan.com') {
+  if (host === 'nourra.singaporeyuan.com' || host === 'nourra.ai' || host === 'www.nourra.ai') {
     return NextResponse.next();
   }
 
@@ -43,7 +43,7 @@ export const config = {
   //
   // birthday:给老公的生日惊喜页,页面自带暗号门,不叠站点密码
   matcher: [
-    '/((?!password|api/password|api/gaobufan|_next|gaobufan|clients|birthday|.*\\..*).*)',
+    '/((?!password|api/password|api/gaobufan|api/nourra|_next|gaobufan|clients|birthday|.*\\..*).*)',
     '/proposals/piw-vs-platg-case.html',
   ],
 };
