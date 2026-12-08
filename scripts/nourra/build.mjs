@@ -673,7 +673,7 @@ function page(lang) {
   <div class="wrap footer-base">
     <div class="lockup" translate="no">${MARK('mark-glow-f')}<span class="lockup-text">${lockupText}</span></div>
     <ul class="footer-nav">${navList}</ul>
-    <p class="legal">${T('© 2026 诺元控股 NOURRA HOLDINGS PTE. LTD.（UEN&nbsp;202628168R）保留所有权利。本站内容仅为公司介绍，不构成要约或任何形式的承诺。', '© 2026 NOURRA HOLDINGS PTE. LTD. (UEN&nbsp;202628168R). All rights reserved. This site is a company introduction and is not an offer or commitment of any kind.')}</p>
+    <p class="legal">${T('© 2026 诺元算汇 NOURRA HOLDINGS PTE. LTD.（UEN&nbsp;202628168R）保留所有权利。本站内容仅为公司介绍，不构成要约或任何形式的承诺。', '© 2026 Nourra Compute Hub · NOURRA HOLDINGS PTE. LTD. (UEN&nbsp;202628168R). All rights reserved. This site is a company introduction and is not an offer or commitment of any kind.')}</p>
     <a class="to-top" href="#top" aria-label="${T('回到顶部', 'Back to top')}">${ico('arrow-up', 'ico ico--sm')}</a>
   </div>
 </footer>

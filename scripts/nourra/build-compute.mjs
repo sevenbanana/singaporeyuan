@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const OUT = path.resolve('public/nourra/compute');
-// 本页是 nourra.ai 的主页;诺元控股(AIDC 运营)页在 /AIDC
+// 本页是 nourra.ai 的主页(诺元算汇);旗下诺元控股(AIDC 运营)页在 /AIDC
 const SITE = 'https://nourra.ai';
 // 资源信息的更新日期：改了 R 之后把这里一起改掉
 const UPDATED = '2026-12-08';
@@ -140,12 +140,12 @@ function page(lang) {
   const review = (extra = '') => (REVIEW_MARKS ? `<span class="review${extra}" title="${T('涉及法规或法律承诺，上线前需经专业人士审核', 'Regulatory or legal wording, to be reviewed by a qualified professional before launch')}">${T('待专业审核', 'Pending legal review')}</span>` : '');
   const updated = zh ? UPDATED.replace(/^(\d+)-(\d+)-(\d+)$/, (m, y, mo, d) => `${y} 年 ${+mo} 月 ${+d} 日`) : new Date(UPDATED + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-  const title = T('诺元算汇 · GPU 算力、机房托管与硬件供应｜诺元控股 Nourra', 'Nourra Compute Hub | GPU capacity, colocation and hardware | Nourra Holdings');
+  const title = T('诺元算汇 Nourra · GPU 算力、机房托管与硬件供应', 'Nourra Compute Hub | GPU capacity, colocation and hardware');
   const desc = T(
-    `诺元控股旗下算力业务：汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力、机房托管容量与整机现货，每一单按出口管制要求完成合规审核后由新加坡主体签约。`,
-    'Nourra Holdings’ compute business: GPU capacity, colocation and servers across North America, Japan, Southeast Asia, South Asia and Europe, each deal reviewed for export-control compliance before our Singapore entity signs.'
+    `诺元算汇：汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力、机房托管容量与整机现货，每一单按出口管制要求完成合规审核后由新加坡主体签约。`,
+    'Nourra Compute Hub: GPU capacity, colocation and servers across North America, Japan, Southeast Asia, South Asia and Europe, each deal reviewed for export-control compliance before our Singapore entity signs.'
   );
-  const lockupText = T('<b>诺元控股</b><small>NOURRA HOLDINGS</small>', '<b>NOURRA</b><small>HOLDINGS</small>');
+  const lockupText = T('<b>诺元算汇</b><small>NOURRA COMPUTE HUB</small>', '<b>NOURRA</b><small>COMPUTE HUB</small>');
   const eyebrow = (id, label, en, icon) =>
     `<h2 class="eyebrow" id="${id}"><span class="eyebrow-ico">${ico(icon)}</span><span>${label}</span>${zh && en ? `<span class="eyebrow-en">${en}</span>` : ''}</h2>`;
 
@@ -255,9 +255,9 @@ function page(lang) {
     ['shield', T('合规前置，不是事后补', 'Compliance comes first'),
       T('每一单先过八项审核、取得律师意见和资源方书面认可，再谈签约。合规材料由诺元组织准备。', 'Every deal passes eight checks, a legal opinion and the provider’s written acceptance before signing. Nourra organises the compliance file.')],
     ['scale', T('新加坡主体，背靠背签约', 'Singapore entity, back-to-back terms'),
-      T('由诺元控股（新加坡）作为签约方，上下游合同的首期款、违约与退出条款保持一致。', 'Nourra Holdings in Singapore signs as counterparty, with upfront payment, default and exit terms matched up and down the chain.')],
+      T('由新加坡主体 NOURRA HOLDINGS PTE. LTD. 作为签约方，上下游合同的首期款、违约与退出条款保持一致。', 'Our Singapore entity, NOURRA HOLDINGS PTE. LTD., signs as counterparty, with upfront payment, default and exit terms matched up and down the chain.')],
     ['rack', T('懂机房的运营团队', 'A team that runs data centres'),
-      T('诺元控股本身是智算中心运营商，自有工程与驻场运维团队；评估资源时看得懂电力、冷却和交付节点。', 'Nourra Holdings is itself an AI data centre operator with its own engineering and on-site operations teams, so we can read power, cooling and delivery milestones when assessing capacity.')],
+      T('诺元算汇旗下的诺元控股是智算中心（AIDC）运营商，自有工程与驻场运维团队；评估资源时看得懂电力、冷却和交付节点。', 'Nourra Holdings, our AIDC arm, is an AI data centre operator with its own engineering and on-site operations teams, so we can read power, cooling and delivery milestones when assessing capacity.')],
   ];
 
   /* ---------- 合规八项 ---------- */
@@ -331,7 +331,7 @@ function page(lang) {
 <link rel="alternate" hreflang="x-default" href="${SITE}/">
 <meta name="theme-color" content="#050D1C">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Nourra Holdings">
+<meta property="og:site_name" content="${T('诺元算汇 Nourra', 'Nourra Compute Hub')}">
 <meta property="og:locale" content="${zh ? 'zh_CN' : 'en_SG'}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
@@ -347,8 +347,8 @@ function page(lang) {
 <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Nourra Holdings', legalName: 'NOURRA HOLDINGS PTE. LTD.', alternateName: '诺元控股', url: SITE, email: 'Sandy.goh@nourra.ai', address: { '@type': 'PostalAddress', streetAddress: '101 Thomson Road, #28-03A, United Square', postalCode: '307591', addressLocality: 'Singapore', addressCountry: 'SG' } },
-      { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description: desc, inLanguage: zh ? 'zh-Hans' : 'en', dateModified: UPDATED, isPartOf: { '@type': 'WebSite', url: SITE, name: 'Nourra Holdings' }, about: { '@id': `${SITE}/#org` } },
+      { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Nourra Compute Hub', legalName: 'NOURRA HOLDINGS PTE. LTD.', alternateName: '诺元算汇', url: SITE, email: 'Sandy.goh@nourra.ai', address: { '@type': 'PostalAddress', streetAddress: '101 Thomson Road, #28-03A, United Square', postalCode: '307591', addressLocality: 'Singapore', addressCountry: 'SG' } },
+      { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description: desc, inLanguage: zh ? 'zh-Hans' : 'en', dateModified: UPDATED, isPartOf: { '@type': 'WebSite', url: SITE, name: 'Nourra Compute Hub' }, about: { '@id': `${SITE}/#org` } },
     ],
   })}</script>
 </head>`;
@@ -359,7 +359,7 @@ ${sprite()}
 
 <header class="site-header" data-header>
   <div class="wrap header-row">
-    <a class="lockup" href="#top" translate="no" aria-label="${T('诺元控股 NOURRA HOLDINGS', 'NOURRA HOLDINGS')}">${MARK('mark-glow-h')}<span class="lockup-text">${lockupText}</span></a>
+    <a class="lockup" href="#top" translate="no" aria-label="${T('诺元算汇 NOURRA COMPUTE HUB', 'NOURRA COMPUTE HUB')}">${MARK('mark-glow-h')}<span class="lockup-text">${lockupText}</span></a>
     <nav class="site-nav" aria-label="${T('主导航', 'Main')}"><ul>${navList}<li><a class="nav-aidc" href="${home}">${T('AIDC 运营', 'AIDC')}</a></li></ul></nav>
     <div class="header-actions">
       <a class="lang" href="${other}" hreflang="${zh ? 'en' : 'zh-Hans'}" lang="${zh ? 'en' : 'zh-Hans'}" aria-label="${zh ? 'Switch to English' : '切换到中文'}">${zh ? 'EN' : '中文'}</a>
@@ -385,7 +385,7 @@ ${sprite()}
     <h1 class="hero-title" id="h-hero">${zh
     ? '<span class="line"><span>全球算力，</span></span><span class="line"><span class="grad">合规接入。</span></span>'
     : '<span class="line"><span>Global compute,</span></span><span class="line"><span class="grad">accessed compliantly.</span></span>'}</h1>
-    <p class="hero-lede">${T('诺元控股汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力、机房托管容量与整机现货。每一单先完成出口管制合规审核、取得资源方书面认可，再由新加坡主体签约。', 'Nourra Holdings brings together GPU capacity, colocation space and servers across North America, Japan, Southeast Asia, South Asia and Europe. Every deal clears an export-control compliance review and the provider’s written acceptance before our Singapore entity signs.')}</p>
+    <p class="hero-lede">${T('诺元算汇汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力、机房托管容量与整机现货。每一单先完成出口管制合规审核、取得资源方书面认可，再由新加坡主体签约。', 'Nourra Compute Hub brings together GPU capacity, colocation space and servers across North America, Japan, Southeast Asia, South Asia and Europe. Every deal clears an export-control compliance review and the provider’s written acceptance before our Singapore entity signs.')}</p>
     <div class="hero-cta">
       <a class="btn btn--primary" href="#catalogue"><span>${T('查看资源目录', 'Browse capacity')}</span>${ico('arrow-right', 'ico ico--sm')}</a>
       <a class="btn btn--ghost" href="#contact" data-kind="supply"><span>${T('我有资源可合作', 'List your capacity')}</span></a>
@@ -592,7 +592,7 @@ ${sprite()}
   <div class="wrap footer-base">
     <a class="lockup" href="#top" translate="no" aria-label="${T('回到顶部', 'Back to top')}">${MARK('mark-glow-f')}<span class="lockup-text">${lockupText}</span></a>
     <ul class="footer-nav">${navList}<li><a href="${home}">${T('AIDC 运营', 'AIDC')}</a></li><li><a href="${privacy}">${T('隐私政策与法律声明', 'Privacy and legal')}</a></li></ul>
-    <p class="legal">${T('© 2026 诺元控股 NOURRA HOLDINGS PTE. LTD.（UEN&nbsp;202628168R）保留所有权利。本页资源与价格仅供参考，不构成要约或任何形式的承诺。所有交易须符合适用的出口管制与制裁法规；不符合要求的业务，诺元有权拒绝。', '© 2026 NOURRA HOLDINGS PTE. LTD. (UEN&nbsp;202628168R). All rights reserved. Listings and prices on this page are indicative and are not an offer or commitment of any kind. All transactions must comply with applicable export-control and sanctions laws; Nourra may decline any business that does not.')}${review(' review--inline')}</p>
+    <p class="legal">${T('© 2026 诺元算汇 NOURRA HOLDINGS PTE. LTD.（UEN&nbsp;202628168R）保留所有权利。本站内容仅为公司介绍，不构成要约或任何形式的承诺。', '© 2026 Nourra Compute Hub · NOURRA HOLDINGS PTE. LTD. (UEN&nbsp;202628168R). All rights reserved. This site is a company introduction and is not an offer or commitment of any kind.')}</p>
     <a class="to-top" href="#top" aria-label="${T('回到顶部', 'Back to top')}">${ico('arrow-up', 'ico ico--sm')}</a>
   </div>
 </footer>
@@ -611,7 +611,7 @@ function legalPage(lang) {
   const back = zh ? '/nourra/compute/index.html' : '/nourra/compute/en/index.html';
   const other = zh ? '/nourra/compute/en/privacy.html' : '/nourra/compute/privacy.html';
   const canonical = zh ? `${SITE}/privacy` : `${SITE}/en/privacy`;
-  const lockupText = T('<b>诺元控股</b><small>NOURRA HOLDINGS</small>', '<b>NOURRA</b><small>HOLDINGS</small>');
+  const lockupText = T('<b>诺元算汇</b><small>NOURRA COMPUTE HUB</small>', '<b>NOURRA</b><small>COMPUTE HUB</small>');
   const title = T('隐私政策与法律声明｜诺元算汇', 'Privacy policy and legal notice | Nourra Compute Hub');
   const sec = (h, ps) => `<section><h2>${h}</h2>${ps.map((p) => (p.startsWith('<ul') ? p : `<p>${p}</p>`)).join('')}</section>`;
   const ul = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
@@ -648,7 +648,7 @@ ${sprite()}
   ${REVIEW_MARKS ? `<p class="draft-banner">${T('本页为草稿，内容须经新加坡执业律师审核后方可正式发布。', 'Draft. This page must be reviewed by a Singapore-qualified lawyer before publication.')}</p>` : ''}
   <h1>${T('隐私政策与法律声明', 'Privacy policy and legal notice')}</h1>
   <p class="legal-meta mono">${T('适用于', 'Applies to')}: ${SITE} · ${T('更新', 'Updated')} ${UPDATED}</p>
-  ${sec(T('一、谁在处理您的信息', '1. Who handles your information'), [T('本页由诺元控股 NOURRA HOLDINGS PTE. LTD.（新加坡 UEN 202628168R，地址：101 Thomson Road, #28-03A, United Square, Singapore 307591，下称“诺元”）运营。诺元按新加坡《个人数据保护法》（PDPA）处理您通过本页提交的个人信息。', 'This page is operated by NOURRA HOLDINGS PTE. LTD. (Singapore UEN 202628168R, 101 Thomson Road, #28-03A, United Square, Singapore 307591; “Nourra”). Nourra handles personal data submitted through this page under Singapore’s Personal Data Protection Act (PDPA).')])}
+  ${sec(T('一、谁在处理您的信息', '1. Who handles your information'), [T('本页由诺元算汇 NOURRA HOLDINGS PTE. LTD.（新加坡 UEN 202628168R，地址：101 Thomson Road, #28-03A, United Square, Singapore 307591，下称“诺元”）运营。诺元按新加坡《个人数据保护法》（PDPA）处理您通过本页提交的个人信息。', 'This page is operated by Nourra Compute Hub, NOURRA HOLDINGS PTE. LTD. (Singapore UEN 202628168R, 101 Thomson Road, #28-03A, United Square, Singapore 307591; “Nourra”). Nourra handles personal data submitted through this page under Singapore’s Personal Data Protection Act (PDPA).')])}
   ${sec(T('二、收集哪些信息', '2. What we collect'), [T('仅收集您在询价表单中主动填写的内容：', 'Only what you enter in the enquiry form:'), ul([T('姓名、公司、工作邮箱', 'Name, company and work email'), T('询价类型、关注区域、资源编号', 'Enquiry type, region of interest and listing ID'), T('需求或资源说明', 'Your description of your requirement or capacity')]), T('本页不使用广告或跟踪类 Cookie。语言偏好等不会被记录到服务器。服务器和托管服务商可能按常规保留访问日志（如 IP 地址、时间、浏览器类型），用于安全和故障排查。', 'This page uses no advertising or tracking cookies. Hosting providers may keep routine access logs (such as IP address, time and browser type) for security and troubleshooting.')])}
   ${sec(T('三、用途', '3. How we use it'), [T('用于回复您的询价、匹配资源、准备报价和后续沟通。若进入合作，合规审核所需的资料会另行签署协议后收集，不通过本表单。我们不会出售您的信息，也不会用于与本次询价无关的营销。', 'To reply to your enquiry, match capacity, prepare pricing and follow up. If a deal proceeds, material needed for compliance review is collected separately under an agreement, not through this form. We do not sell your information or use it for marketing unrelated to your enquiry.')])}
   ${sec(T('四、向谁披露', '4. Who we share it with'), [T('表单内容通过表单处理服务商传送到诺元的工作邮箱；在您同意或为推进询价所必需时，可能向相关资源方披露公司名称和需求概要。除法律要求外，不向其他第三方披露。', 'Form submissions are delivered to Nourra’s work inbox through a form-processing provider. With your consent, or where needed to progress your enquiry, we may share your company name and a summary of your requirement with the relevant capacity provider. We do not otherwise disclose it except where the law requires.'), T('［待补充：表单处理服务商名称及其数据存储地点。］', '[To be completed: name of the form-processing provider and where it stores data.]')])}
