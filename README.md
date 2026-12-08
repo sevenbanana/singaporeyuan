@@ -41,10 +41,12 @@ npm run dev
 
 ## 诺元控股官网 nourra.singaporeyuan.com
 
-- 页面是静态文件,放在 `public/nourra/`(中文 `index.html`、英文 `en/index.html`、样式和交互在 `assets/`)。
+- 页面是一个中英双语的静态单页 `public/nourra/index.html`(样式、脚本、地图都在文件里,右上角切换中英文;
+  `/#en` 直接打开英文,旧地址 `/en` 会跳过去)。图标在 `public/nourra/assets/favicon.svg`。
   `next.config.mjs` 按域名把 `nourra.singaporeyuan.com` 的所有请求指到这个目录;`middleware.ts` 让这个域名跳过站点密码,对外公开。
-- 改文案:编辑 `scripts/nourra/build.mjs`,然后运行 `node scripts/nourra/build.mjs public/nourra --site` 重新生成两个页面。
-  改样式或动效:直接改 `public/nourra/assets/site.css`、`main.js`。
+- 改文案、资源清单或动效:直接改 `public/nourra/index.html`。中文写在页面标签里,英文在脚本的 `E` / `J` 两个对象里,
+  资源清单在脚本的 `R` 数组里;文件末尾那段「动效层」脚本和样式里的「动效层」部分负责动效。
+- 上一版官网(中英两页 + 生成脚本 `build.mjs`)存档在 `archive/nourra-v1/`,不再对外提供。
 - 首次绑定域名:Vercel 项目 → Settings → Domains → 添加 `nourra.singaporeyuan.com`。
   如果域名的 DNS 不在 Vercel,再到注册商后台按 Vercel 的提示加一条 CNAME(主机名 `nourra`)。
 

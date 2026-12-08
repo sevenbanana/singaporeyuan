@@ -7,13 +7,19 @@ const NOURRA_HOST = [{ type: 'host', value: 'nourra.singaporeyuan.com' }];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      // 新版官网是中英双语单页(页面右上角切换),旧的 /en 地址跳到首页并直接打开英文
+      { source: '/en', has: NOURRA_HOST, destination: '/#en', permanent: false },
+      { source: '/en/', has: NOURRA_HOST, destination: '/#en', permanent: false },
+    ];
+  },
   async rewrites() {
     return {
-      // 按域名分流必须在 beforeFiles 里做,否则子域名的 / 和 /en 会先命中本站的页面
-      // 页面里的资源用相对路径(assets/…),最后一条把它们一并指到 /nourra/ 下
+      // 按域名分流必须在 beforeFiles 里做,否则子域名的 / 会先命中本站的页面
+      // 页面引用的 /assets/…(如图标)由最后一条指到 /nourra/ 下
       beforeFiles: [
         { source: '/', has: NOURRA_HOST, destination: '/nourra/index.html' },
-        { source: '/en', has: NOURRA_HOST, destination: '/nourra/en/index.html' },
         { source: '/:path((?!nourra/).+)', has: NOURRA_HOST, destination: '/nourra/:path' },
       ],
       afterFiles: [
