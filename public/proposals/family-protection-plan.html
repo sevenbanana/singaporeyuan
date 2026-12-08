@@ -255,8 +255,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
 .gchart{position:relative;margin-top:22px}
 .gchart svg{display:block;width:100%;height:190px}
 .gchart .dl{position:absolute;left:48%;top:42px;font-size:19px;font-weight:700;color:var(--gold-deep);white-space:nowrap}
-.gchart .curve{stroke-dasharray:9 9;animation:gdash 1.6s linear infinite}
-@keyframes gdash{to{stroke-dashoffset:-18}}
+.gchart .curve{stroke-dasharray:9 9}
 .gbase{background:var(--navy);color:#fff;border-radius:10px;text-align:center;padding:26px 16px 24px}
 .gbase b{display:block;font-size:38px;line-height:1.2;font-weight:800}
 .gbase span{display:block;margin-top:8px;font-size:20px;opacity:.92}
@@ -273,7 +272,6 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
   .gbase b{font-size:28px}.gbase span{font-size:16px}
   .gaxis{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){.gchart .curve{animation:none}}
 @media(max-width:860px){
   h1{font-size:30px}
   .keys,.guar{grid-template-columns:1fr}
@@ -450,7 +448,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
           <li class="ttl">分红说明</li>
           <li><svg class="ic"><use href="#i-check"/></svg><span><b>年度分红：</b>第 5 年起每年可能派发；一经派发，即成为保证权益</span></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span><b>终期分红：</b>理赔、满期或退保时可能派发</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span>未来分红不保证，取决于分红基金的实际表现</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>未来分红不保证，取决于实际分红表现</span></li>
         </ul>
         <div class="ft">保证基础保障，保留长期增值空间</div>
       </div>
@@ -532,13 +530,13 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
 
     <p class="subhd">补充信息</p>
     <div class="box fund" style="margin-top:16px">
-      <h3><svg class="ic"><use href="#i-chart"/></svg>补充信息 · 分红基金过往投资回报</h3>
-      <p class="note">Life Dividends 是 2023 年推出的产品，年度分红从第 5 年、终期分红从第 10 年开始，所以<b>还没有本产品的派息记录</b>。下面是它所属分红基金过去的投资回报（已扣投资费用），来自产品摘要。</p>
+      <h3><svg class="ic"><use href="#i-chart"/></svg>补充信息 · 过往分红表现</h3>
+      <p class="note">Life Dividends 是 2023 年推出的产品，年度分红从第 5 年、终期分红从第 10 年开始，所以<b>还没有本产品的派息记录</b>。下面是 AIA 同类分红业务过往的分红表现参考（已扣投资费用），来自产品摘要。</p>
       <div class="grid2">
-        <div><p class="cap a">新币分红基金</p><svg id="fdS" viewBox="0 0 460 200"></svg></div>
-        <div><p class="cap b">美元分红基金</p><svg id="fdU" viewBox="0 0 460 200"></svg></div>
+        <div><p class="cap a">新币分红表现</p><svg id="fdS" viewBox="0 0 460 200"></svg></div>
+        <div><p class="cap b">美元分红表现</p><svg id="fdU" viewBox="0 0 460 200"></svg></div>
       </div>
-      <p class="ter">过往表现不代表将来。新币基金成立时间较短，暂无 5 年、10 年平均。分红基金总费用率：2023–2025 年分别为 1.3%、1.2%、1.1%。</p>
+      <p class="ter">过往表现不代表将来。新币版推出时间较短，暂无 5 年、10 年平均。总费用率：2023–2025 年分别为 1.3%、1.2%、1.1%。</p>
     </div>
   </section>
 
@@ -577,10 +575,10 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
 
   <ol class="notes">
     <li>数字取自 AIA Life Dividends 与 AIA Secure Flexi Term (To Age 65) 保单说明书（2026 年 12 月 7 日报价）。报价按：先生 34 岁男性、吸烟者；太太 33 岁女性、非吸烟者（已 backdate）；年缴。</li>
-    <li>「较低演示 / 较高演示」为说明书的两个演示投资回报率：新币版 3.00% / 4.25%，美元版 3.75% / 5.50%。演示利率不保证，也不代表上下限；实际分红取决于分红基金表现。退保价值 = 保证现金价值 + 累积分红 + 终期分红；身故赔付 = 保额 + 累积分红 + 终期分红。</li>
+    <li>「较低演示 / 较高演示」为说明书的两个演示投资回报率：新币版 3.00% / 4.25%，美元版 3.75% / 5.50%。演示利率不保证，也不代表上下限；实际分红以每年实际分红表现为准。退保价值 = 保证现金价值 + 累积分红 + 终期分红；身故赔付 = 保额 + 累积分红 + 终期分红。</li>
     <li>说明书退保演示年化收益（先生 74 岁 / 太太 73 岁）：新币版先生 2.04%–2.88%、太太 2.25%–3.08%；美元版先生 2.26%–3.82%、太太 2.46%–4.02%。</li>
     <li>定期寿险保费 = 基本保费 + 完全永久残疾（TPD）附加险，已整合 AIA Vitality：首年有折扣，之后保费可能随 Vitality 状态调整。定期寿险没有现金价值，65 岁到期。美元保单的保费、现金价值和赔付均以美元计，换成新币受汇率影响。</li>
-    <li>分红基金过往投资回报与总费用率取自 AIA Life Dividends 产品摘要（ver 5.0），过往表现不代表将来。</li>
+    <li>过往分红表现与总费用率取自 AIA Life Dividends 产品摘要（ver 5.0），过往表现不代表将来。</li>
     <li>本页仅供说明，不构成投资、税务或法律建议。投保前请阅读完整的保单说明书和产品摘要。</li>
   </ol>
   <footer>新加坡小圆姐 ｜ 袁媛 Yuan Yuan · AIA Singapore 代表 · RNF No. YY-300823216</footer>
