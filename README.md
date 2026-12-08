@@ -49,7 +49,7 @@ npm run dev
   改文案编辑 `scripts/nourra/build.mjs`,运行 `node scripts/nourra/build.mjs public/nourra --site`。样式和动效在 `public/nourra/assets/site.css`、`main.js`(两页共用)。
 - `next.config.mjs` 按域名分流,页面里的链接写文件路径(Vercel 预览地址下也能用),在 Nourra 域名下会跳到上面的干净地址;
   `middleware.ts` 让 Nourra 域名跳过站点密码。
-- 询价表单提交到 `/api/nourra/inquiry`,由它转发到环境变量 `NOURRA_INQUIRY_ENDPOINT`(例如为诺元邮箱新建的 Formspree 表单地址)。
+- 询价表单提交到 `/api/nourra/inquiry`,由它转发到诺元算汇专用的 Formspree 表单 `https://formspree.io/f/xrpkbago`;设置环境变量 `NOURRA_INQUIRY_ENDPOINT` 可改用其他地址。
   没配这个变量时接口回 503,页面自动改成「生成邮件草稿 + 用邮件发送」,询价不会丢。
 - 绑定域名:Vercel 项目 → Settings → Domains → 添加 `nourra.ai`(和 `www.nourra.ai`)。DNS 不在 Vercel 的话,按 Vercel 提示到注册商加记录。
 
