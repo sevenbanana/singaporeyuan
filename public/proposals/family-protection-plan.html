@@ -180,6 +180,18 @@ h2 .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radi
 .combo.a .total b{color:var(--gold-deep)}.combo.b .total b{color:var(--navy)}
 .total b small{display:block;font-size:14px;color:var(--muted);font-weight:700}
 /* controls */
+.hint{display:flex;align-items:center;gap:10px;margin:18px 0 10px;padding:10px 16px;border-radius:12px;background:var(--gold-tint-2);border:1px dashed #D9C59C;font-size:14px;color:var(--ink)}
+.hint .ic{width:22px;height:22px;color:var(--gold-deep);flex:0 0 auto}
+.hint b{color:var(--navy)}
+.cg{display:flex;flex-direction:column;gap:4px}
+.cg>small{font-size:12px;font-weight:700;color:var(--gold-deep);letter-spacing:.04em}
+summary.more{display:inline-flex;align-items:center;gap:6px;list-style:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px}
+summary.more::-webkit-details-marker{display:none}
+summary.more:hover{border-color:var(--gold)}
+details[open] summary.more .lbl-open{display:none}
+details:not([open]) summary.more .lbl-close{display:none}
+.dl-tip{display:inline-flex;margin-left:10px;align-items:center;gap:6px;font-weight:700;color:var(--gold-deep)}
+.dl-tip .ic{width:16px;height:16px}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:none;border:0;border-radius:999px;padding:7px 18px;cursor:pointer}
 .seg button.on{background:var(--navy);color:#fff}
@@ -309,6 +321,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="7"/><rect x="11" y="7" width="3" height="11"/><rect x="16" y="13" width="3" height="5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 10.5V9a1.5 1.5 0 013 0v2"/><path d="M15 10.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a5 5 0 01-4-2l-2.6-3.5a1.5 1.5 0 012.3-1.9L9 15"/><path d="M5 5.5l-1.5-1M14.5 4.5L16 3M9.5 2.5V1"/></symbol>
   <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4h5l2 4 3 1M11 15l-1-4"/></symbol>
 </svg>
 <div class="wrap">
@@ -507,10 +520,11 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
     </div>
     <div class="sumbox">两个版本在各自币种下拥有<b>相同的保证基础身故保额及保证现金价值</b>，主要差异在于保单币种、实际资金投入、非保证分红及汇率影响。币种选择可以结合家庭现有资产分布、未来资金用途及下一代的长期生活安排综合考虑。</div>
 
+    <div class="hint"><svg class="ic"><use href="#i-tap"/></svg><span>下面是<b>互动图表</b>：点按钮切换<b>先生 / 太太</b>、<b>身故赔付 / 退保价值</b>，左右<b>拖动滑块</b>查看任意年龄的数字。</span></div>
     <div class="ctrls">
-      <div class="seg" id="whoSeg"><button type="button" data-w="h" class="on">先生</button><button type="button" data-w="w">太太</button></div>
-      <div class="seg" id="metSeg"><button type="button" data-m="db" class="on">身故赔付</button><button type="button" data-m="sv">退保价值</button></div>
-      <div class="agebox"><b id="agev">65 岁</b><input id="age" type="range" min="35" max="100" step="1" value="65" aria-label="年龄"></div>
+      <div class="cg"><small>① 点选成员</small><div class="seg" id="whoSeg"><button type="button" data-w="h" class="on">先生</button><button type="button" data-w="w">太太</button></div></div>
+      <div class="cg"><small>② 点选查看项目</small><div class="seg" id="metSeg"><button type="button" data-m="db" class="on">身故赔付</button><button type="button" data-m="sv">退保价值</button></div></div>
+      <div class="cg"><small>③ 左右拖动，选择年龄</small><div class="agebox"><b id="agev">65 岁</b><input id="age" type="range" min="35" max="100" step="1" value="65" aria-label="年龄"></div></div>
     </div>
 
     <div class="kpis">
@@ -526,7 +540,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
     </div>
     <p class="foot" style="margin-top:8px">图表数字来自保单说明书，按各自币种显示。较低 / 较高演示情景：新币版 3.00% / 4.25%，美元版 3.75% / 5.50%，均不保证。</p>
 
-    <details><summary>查看逐年数字表 ›</summary><div class="box tw" style="margin-top:8px"><table id="tbl"></table></div></details>
+    <details><summary class="more"><svg class="ic" style="width:16px;height:16px"><use href="#i-chart"/></svg><span class="lbl-open">点击展开逐年数字表 ›</span><span class="lbl-close">点击收起逐年数字表 ‹</span></summary><div class="box tw" style="margin-top:8px"><table id="tbl"></table></div></details>
 
     <p class="subhd">补充信息</p>
     <div class="box fund" style="margin-top:16px">
@@ -556,7 +570,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-si
   <!-- 7 -->
   <section class="sec">
     <h2><span class="no">7</span>完整保单说明书</h2>
-    <p class="intro">每份方案的完整保单说明书（Policy Illustration），已隐去姓名，其余内容与原件一致。</p>
+    <p class="intro">每份方案的完整保单说明书（Policy Illustration），已隐去姓名，其余内容与原件一致。<span class="dl-tip"><svg class="ic"><use href="#i-down"/></svg>点击下方任意一项即可下载 PDF</span></p>
     <div class="grid2">
     <div class="box dl"><h3><svg class="ic"><use href="#i-user"/></svg>先生</h3>
       <a href="%E8%AE%A1%E5%88%92%E4%B9%A6%EF%BC%88%E5%B7%B2%E6%89%93%E7%A0%81%EF%BC%89/%E5%85%88%E7%94%9F%20%C2%B7%20%E5%AE%9A%E6%9C%9F%20S%24100%E4%B8%87%20%C2%B7%20%E8%AE%A1%E5%88%92%E4%B9%A6.pdf" download><span class="pdf">PDF</span><span><b>定期 S$100万</b><small>AIA Secure Flexi Term · 保单说明书</small></span><span class="go"><svg class="ic"><use href="#i-down"/></svg>下载</span></a>
