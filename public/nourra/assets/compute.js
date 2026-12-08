@@ -57,6 +57,15 @@
     window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
+  /* ---------- “为什么是诺元”卡片：光斑跟随指针 ---------- */
+  $$('.wc').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   /* ---------- 进场淡入（只用于段落标题和主要区块） ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     var rvs = $$('.sec-head, .world-stats, .net-world, .catalogue, .biz-grid > li, .why > li, .comp-main, .steps5 > li, .stack3, .contact-info, .enquiry');

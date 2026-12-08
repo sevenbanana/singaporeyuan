@@ -14,7 +14,7 @@ const SITE = 'https://nourra.ai';
 // 资源信息的更新日期：改了 R 之后把这里一起改掉
 const UPDATED = '2026-12-08';
 // 涉及监管法规和法律承诺的表述旁边显示「待专业审核」标记；审核通过后改成 false 再生成
-const REVIEW_MARKS = true;
+const REVIEW_MARKS = false;
 
 /* ---------- 图标（与原官网同一套：24×24，1.5 描边） ---------- */
 const ICONS = {
@@ -62,7 +62,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 const Y5 = ['5 年', '5 years'], Y3 = ['3 年', '3 years'], Y1 = ['1 年', '1 year'], NEG = ['可议', 'Flexible'], NOW = ['现有', 'Now'],
   HYB = ['风液混合', 'Hybrid'], AIR = ['风冷', 'Air'], US = ['美国', 'United States'], T3 = 'Tier III', CO = ['机房托管', 'Colocation'],
   F27 = ['2027年2月', 'Feb 2027'], J27 = ['2027年1月', 'Jan 2027'], D26 = ['2026年12月', 'Dec 2026'];
-// t: gpu GPU 租赁 / colo 机房托管 / hw 整机现货；reg: 区域；loc: 地点（地图与筛选用）
+// t: gpu GPU 租赁 / colo 机房托管；reg: 区域；loc: 地点（地图与筛选用）
 const R = [
   { id: 'NR-SEA-01', t: 'gpu', reg: 'sea', loc: 'SG', place: ['新加坡或印度', 'Singapore or India'], spec: 'HGX B300', n: 2048, term: Y5, rfs: F27, pre: '25%', price: 5.18, note: ['超大集群；落地新加坡还是印度，以出口许可情况确定。', 'Hyperscale cluster; siting in Singapore or India depends on export licensing.'] },
   { id: 'NR-SEA-02', t: 'gpu', reg: 'sea', loc: 'JHB', place: ['马来西亚 · 柔佛', 'Johor, Malaysia'], spec: ['已部署 GPU 集群', 'Deployed GPU cluster'], term: NEG, rfs: NOW, pre: NEG, note: ['原租约调整后释放的存量算力，可整体或拆分转租。', 'Existing capacity released after a lease change; available whole or in part.'] },
@@ -87,7 +87,6 @@ const R = [
   { id: 'NR-IN-06', t: 'colo', reg: 'in', loc: 'PNQ', place: ['印度 · 浦那', 'Pune, India'], spec: CO, mw: 1, cool: HYB, tier: T3 },
   { id: 'NR-EU-01', t: 'gpu', reg: 'eu', loc: 'EU', place: ['欧盟境内', 'European Union'], spec: 'B300', n: 1024, term: Y5, rfs: F27, pre: '25%', price: 5.18 },
   { id: 'NR-GL-01', t: 'gpu', reg: 'gl', loc: null, place: ['多地可选', 'Multiple locations'], spec: 'HGX B300', n: 2048, term: Y5, rfs: F27, pre: '25%', price: 5.18, note: ['超大集群，按需求匹配站点。', 'Hyperscale cluster; site matched to requirement.'], dupOf: 'NR-SEA-01' },
-  { id: 'NR-HW-01', t: 'hw', reg: 'gl', loc: null, place: ['整机现货', 'Servers in stock'], spec: ['8U 服务器 · HGX B300 8 卡', '8U server · HGX B300 8-GPU'], units: 96, n: 768, rfs: D26, price: 759000, note: ['每台 8 × B300 288GB、2 TB 内存、8 × 800G 网卡；下单付 30%，余款 70% 于发货前一周付清。交付地以出口合规审核为准。', 'Each: 8 × B300 288 GB, 2 TB memory, 8 × 800G NICs. 30% on order, balance of 70% one week before shipment. Delivery destination subject to export-compliance review.'] },
 ];
 
 /* ---------- 由清单推出的分类（不改原始数据） ---------- */
@@ -110,11 +109,10 @@ const model = (r) => {
   return 'unspec';
 };
 
-// 合计口径：GPU 租赁只计有明确卡数、且不疑似重复的条目；整机现货单独列；机房托管按 MW 计
+// 合计口径：GPU 租赁只计有明确卡数、且不疑似重复的条目；机房托管按 MW 计
 const counted = R.filter((r) => r.t === 'gpu' && r.n && !r.dupOf);
 const GPU_TOTAL = counted.reduce((a, r) => a + r.n, 0);
 const MW_TOTAL = R.filter((r) => r.t === 'colo' && r.mw).reduce((a, r) => a + r.mw, 0);
-const HW = R.find((r) => r.t === 'hw');
 const REGIONS = ['sea', 'jp', 'na', 'in', 'eu'];
 const COUNT = (k) => R.filter((r) => r.reg === k).length;
 
@@ -140,10 +138,10 @@ function page(lang) {
   const review = (extra = '') => (REVIEW_MARKS ? `<span class="review${extra}" title="${T('涉及法规或法律承诺，上线前需经专业人士审核', 'Regulatory or legal wording, to be reviewed by a qualified professional before launch')}">${T('待专业审核', 'Pending legal review')}</span>` : '');
   const updated = zh ? UPDATED.replace(/^(\d+)-(\d+)-(\d+)$/, (m, y, mo, d) => `${y} 年 ${+mo} 月 ${+d} 日`) : new Date(UPDATED + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-  const title = T('诺元算汇 Nourra · GPU 算力、机房托管与硬件供应', 'Nourra Compute Hub | GPU capacity, colocation and hardware');
+  const title = T('诺元算汇 Nourra · GPU 算力租赁与机房托管', 'Nourra Compute Hub | GPU capacity and colocation');
   const desc = T(
-    `诺元算汇：汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力、机房托管容量与整机现货，每一单按出口管制要求完成合规审核后由新加坡主体签约。`,
-    'Nourra Compute Hub: GPU capacity, colocation and servers across North America, Japan, Southeast Asia, South Asia and Europe, each deal reviewed for export-control compliance before our Singapore entity signs.'
+    `诺元算汇：汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力与机房托管容量，每一单按出口管制要求完成合规审核后由新加坡主体签约。`,
+    'Nourra Compute Hub: GPU capacity and colocation across North America, Japan, Southeast Asia, South Asia and Europe, each deal reviewed for export-control compliance before our Singapore entity signs.'
   );
   const lockupText = T('<b>诺元算汇</b><small>NOURRA COMPUTE HUB</small>', '<b>NOURRA</b><small>COMPUTE HUB</small>');
   const eyebrow = (id, label, en, icon) =>
@@ -167,7 +165,7 @@ function page(lang) {
     in: T('孟买 · 浦那 · 海得拉巴 · 班加罗尔 · 加尔各答', 'Mumbai · Pune · Hyderabad · Bengaluru · Kolkata'),
     eu: T('欧盟境内', 'Within the EU'),
   };
-  const typeName = { gpu: T('GPU 租赁', 'GPU lease'), colo: T('机房托管', 'Colocation'), hw: T('整机现货', 'Hardware') };
+  const typeName = { gpu: T('GPU 租赁', 'GPU lease'), colo: T('机房托管', 'Colocation') };
   const stName = { deployed: T('已部署', 'Deployed'), planned: T('计划交付', 'Scheduled'), tbc: T('待确认', 'To be confirmed') };
   const modelName = { 'gb300': 'GB300 NVL72', 'hgx-b300': 'HGX B300', 'b300': T('B300（其他配置）', 'B300 (other)'), 'unspec': T('未指明卡型', 'Model not specified'), 'none': T('不适用（托管）', 'n/a (colocation)') };
 
@@ -189,14 +187,12 @@ function page(lang) {
     const st = status(r);
     const terms = r.t === 'colo'
       ? [[T('冷却', 'Cooling'), r.cool], [T('等级', 'Tier'), r.tier], [T('交付', 'Available'), NOW]]
-      : r.t === 'hw'
-        ? [[T('数量', 'Servers'), [`${r.units} 台`, String(r.units)]], [T('卡数', 'GPUs'), fmt(r.n)], [T('交付', 'Delivery'), r.rfs]]
-        : [[T('租期', 'Term'), r.term], [T('上线', 'Ready'), r.rfs], [T('首期款', 'Upfront'), r.pre]];
+      : [[T('租期', 'Term'), r.term], [T('上线', 'Ready'), r.rfs], [T('首期款', 'Upfront'), r.pre]];
     const head = r.t === 'colo'
       ? (r.mw ? `${r.mw} MW ${T('机房托管', 'colocation')}` : L(r.spec))
       : r.t === 'gpu' && r.n ? `${L(r.spec)} · ${fmt(r.n)} ${T('卡', 'GPUs')}` : L(r.spec);
     const price = r.price
-      ? `<b>US$${r.t === 'hw' ? fmt(r.price) : r.price.toFixed(2)}</b><small>${r.t === 'hw' ? T('/ 台', '/ server') : T('/ 卡·时', '/ GPU-hr')}</small>`
+      ? `<b>US${r.price.toFixed(2)}</b><small>${T('/ 卡·时', '/ GPU-hr')}</small>`
       : `<b class="ask">${T('按需报价', 'Quoted on request')}</b>`;
     const notes = [];
     if (r.note) notes.push(`${esc(L(r.note))}${r.legal ? review(' review--inline') : ''}`);
@@ -214,7 +210,7 @@ function page(lang) {
   const filters = `
         <button type="button" class="filter-toggle btn btn--sm btn--line" aria-expanded="false" aria-controls="filters">${ico('filter', 'ico ico--sm')}${T('筛选条件', 'Filters')}<b data-active-count hidden></b></button>
         <div class="filters" id="filters" role="search" aria-label="${T('筛选资源', 'Filter listings')}">
-          <label><span>${T('类型', 'Type')}</span><select data-f="type">${opt('', T('全部', 'All'))}${['gpu', 'colo', 'hw'].map((k) => opt(k, typeName[k])).join('')}</select></label>
+          <label><span>${T('类型', 'Type')}</span><select data-f="type">${opt('', T('全部', 'All'))}${['gpu', 'colo'].map((k) => opt(k, typeName[k])).join('')}</select></label>
           <label><span>${T('卡型', 'GPU model')}</span><select data-f="model">${opt('', T('全部', 'All'))}${['gb300', 'hgx-b300', 'b300', 'unspec'].map((k) => opt(k, modelName[k])).join('')}</select></label>
           <label><span>${T('地区', 'Region')}</span><select data-f="region">${opt('', T('全部', 'All'))}${[...REGIONS, 'gl'].map((k) => opt(k, regName[k])).join('')}</select></label>
           <label><span>${T('数量（GPU 卡数）', 'Quantity (GPUs)')}</span><select data-f="n">${opt('', T('不限', 'Any'))}${opt('256', '≥ 256')}${opt('1024', '≥ 1,024')}${opt('2048', '≥ 2,048')}</select></label>
@@ -242,22 +238,24 @@ function page(lang) {
     ['building', T('机房托管', 'Colocation'), 'COLOCATION',
       T('Tier III 标准的机房空间与电力，风冷或风液混合，适合已持有设备、需要落地机柜和电力的客户。', 'Tier III-standard space and power, air or hybrid cooling, for clients who already own hardware and need racks and power.'),
       `${MW_TOTAL} MW`, T('美国与印度，另有吉隆坡按需配置', 'in the US and India, plus Kuala Lumpur to order')],
-    ['package', T('硬件供应', 'Hardware supply'), 'HARDWARE',
-      T('HGX B300 8 卡整机现货，交付地以出口合规审核为准；也可与机房托管组合交付。', 'HGX B300 8-GPU servers in stock, with the delivery destination subject to export-compliance review. Can be combined with colocation.'),
-      `${HW.units} ${T('台', 'servers')}`, `${fmt(HW.n)} ${T('卡 · 2026 年 12 月交付', 'GPUs · delivery Dec 2026')}`],
   ];
   const capCards = caps.map(([icon, name, en, text, big, sub]) => `<li class="biz-card cap"><div class="biz-top"><span class="biz-ico">${ico(icon)}</span><span class="biz-en mono">${en}</span></div><h3>${name}</h3><p>${text}</p><div class="cap-fig"><b>${big}</b><span>${sub}</span></div></li>`).join('\n        ');
 
   /* ---------- 为什么是诺元 ---------- */
+  const maxReg = Math.max(...REGIONS.map(COUNT));
+  const vizRegions = `<ol class="wv-bars">${[...REGIONS].sort((a, b) => COUNT(b) - COUNT(a)).map((k) => `<li style="--w:${(COUNT(k) / maxReg * 100).toFixed(1)}%"><span>${regName[k]}</span><i></i><b class="mono">${COUNT(k)}</b></li>`).join('')}</ol>`;
+  const vizChecks = `<div class="wv-checks"><ol>${Array.from({ length: 8 }, (_, i) => `<li style="--i:${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span></li>`).join('')}</ol><p class="mono">${T('8 / 8 审核 → 律师意见 → 资源方书面认可 → 签约', '8 / 8 checks → legal opinion → provider sign-off → contract')}</p></div>`;
+  const vizFlow = `<div class="wv-flow"><span class="wv-node">${T('资源方', 'Provider')}</span><span class="wv-link"><i></i></span><span class="wv-node wv-node--hub">${T('诺元算汇', 'Nourra')}<small class="mono">SINGAPORE</small></span><span class="wv-link"><i></i></span><span class="wv-node">${T('客户', 'Client')}</span></div><ul class="wv-terms">${[T('首期款', 'Upfront'), T('违约条款', 'Default'), T('退出条款', 'Exit')].map((t) => `<li>${t}<b class="mono">${T('上下游一致', 'matched')}</b></li>`).join('')}</ul>`;
+  const vizTeam = `<ul class="wv-offices">${[['SG', T('新加坡总部', 'Singapore HQ')], ['KL', T('吉隆坡', 'Kuala Lumpur')], ['PEN', T('槟城', 'Penang')]].map(([c, n]) => `<li><b class="mono">${c}</b><span>${n}</span></li>`).join('')}</ul><a class="wv-more" href="${home}" target="_blank" rel="noopener">${T('了解 AIDC 运营', 'About our AIDC operations')} <span aria-hidden="true">↗</span></a>`;
   const why = [
     ['globe', T('一个入口，五个区域', 'One counterparty, five regions'),
-      T(`北美、日本、东南亚、南亚、欧洲共 ${R.length} 项资源，GPU、机房和整机统一由诺元对接、比较和报价。`, `${R.length} listings across North America, Japan, Southeast Asia, South Asia and Europe. GPUs, space and servers are sourced, compared and quoted through Nourra.`)],
+      T(`北美、日本、东南亚、南亚、欧洲共 ${R.length} 项资源，GPU 与机房统一由诺元对接、比较和报价。`, `${R.length} listings across North America, Japan, Southeast Asia, South Asia and Europe. GPUs and space are sourced, compared and quoted through Nourra.`), vizRegions],
     ['shield', T('合规前置，不是事后补', 'Compliance comes first'),
-      T('每一单先过八项审核、取得律师意见和资源方书面认可，再谈签约。合规材料由诺元组织准备。', 'Every deal passes eight checks, a legal opinion and the provider’s written acceptance before signing. Nourra organises the compliance file.')],
+      T('每一单先过八项审核、取得律师意见和资源方书面认可，再谈签约。合规材料由诺元组织准备。', 'Every deal passes eight checks, a legal opinion and the provider’s written acceptance before signing. Nourra organises the compliance file.'), vizChecks],
     ['scale', T('新加坡主体，背靠背签约', 'Singapore entity, back-to-back terms'),
-      T('由新加坡主体 NOURRA HOLDINGS PTE. LTD. 作为签约方，上下游合同的首期款、违约与退出条款保持一致。', 'Our Singapore entity, NOURRA HOLDINGS PTE. LTD., signs as counterparty, with upfront payment, default and exit terms matched up and down the chain.')],
+      T('由新加坡主体 NOURRA HOLDINGS PTE. LTD. 作为签约方，上下游合同的首期款、违约与退出条款保持一致。', 'Our Singapore entity, NOURRA HOLDINGS PTE. LTD., signs as counterparty, with upfront payment, default and exit terms matched up and down the chain.'), vizFlow],
     ['rack', T('懂机房的运营团队', 'A team that runs data centres'),
-      T('诺元算汇旗下的诺元控股是智算中心（AIDC）运营商，自有工程与驻场运维团队；评估资源时看得懂电力、冷却和交付节点。', 'Nourra Holdings, our AIDC arm, is an AI data centre operator with its own engineering and on-site operations teams, so we can read power, cooling and delivery milestones when assessing capacity.')],
+      T('诺元算汇旗下的诺元控股是智算中心（AIDC）运营商，自有工程与驻场运维团队；评估资源时看得懂电力、冷却和交付节点。', 'Nourra Holdings, our AIDC arm, is an AI data centre operator with its own engineering and on-site operations teams, so we can read power, cooling and delivery milestones when assessing capacity.'), vizTeam],
   ];
 
   /* ---------- 合规八项 ---------- */
@@ -360,7 +358,7 @@ ${sprite()}
 <header class="site-header" data-header>
   <div class="wrap header-row">
     <a class="lockup" href="#top" translate="no" aria-label="${T('诺元算汇 NOURRA COMPUTE HUB', 'NOURRA COMPUTE HUB')}">${MARK('mark-glow-h')}<span class="lockup-text">${lockupText}</span></a>
-    <nav class="site-nav" aria-label="${T('主导航', 'Main')}"><ul>${navList}<li><a class="nav-aidc" href="${home}">${T('AIDC 运营', 'AIDC')}</a></li></ul></nav>
+    <nav class="site-nav" aria-label="${T('主导航', 'Main')}"><ul>${navList}<li><a class="nav-aidc" href="${home}" target="_blank" rel="noopener">${T('AIDC 运营', 'AIDC')}</a></li></ul></nav>
     <div class="header-actions">
       <a class="lang" href="${other}" hreflang="${zh ? 'en' : 'zh-Hans'}" lang="${zh ? 'en' : 'zh-Hans'}" aria-label="${zh ? 'Switch to English' : '切换到中文'}">${zh ? 'EN' : '中文'}</a>
       <a class="btn btn--sm btn--glass" href="#contact">${T('项目询价', 'Enquire')}</a>
@@ -370,7 +368,7 @@ ${sprite()}
   <div class="scroll-progress" aria-hidden="true"><i></i></div>
 </header>
 <div class="menu" id="menu" hidden>
-  <nav class="wrap" aria-label="${T('菜单', 'Menu')}"><ul>${nav.map(([id, l], i) => `<li style="--i:${i}"><a href="#${id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${l}</a></li>`).join('')}<li style="--i:${nav.length}"><a href="${home}"><span class="mono">↗</span>${T('AIDC 运营 · 智算中心', 'AIDC operations')}</a></li></ul></nav>
+  <nav class="wrap" aria-label="${T('菜单', 'Menu')}"><ul>${nav.map(([id, l], i) => `<li style="--i:${i}"><a href="#${id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${l}</a></li>`).join('')}<li style="--i:${nav.length}"><a href="${home}" target="_blank" rel="noopener"><span class="mono">↗</span>${T('AIDC 运营 · 智算中心', 'AIDC operations')}</a></li></ul></nav>
 </div>
 
 <section class="hero hero--compute" id="top" aria-labelledby="h-hero">
@@ -385,7 +383,7 @@ ${sprite()}
     <h1 class="hero-title" id="h-hero">${zh
     ? '<span class="line"><span>全球算力，</span></span><span class="line"><span class="grad">合规接入。</span></span>'
     : '<span class="line"><span>Global compute,</span></span><span class="line"><span class="grad">accessed compliantly.</span></span>'}</h1>
-    <p class="hero-lede">${T('诺元算汇汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力、机房托管容量与整机现货。每一单先完成出口管制合规审核、取得资源方书面认可，再由新加坡主体签约。', 'Nourra Compute Hub brings together GPU capacity, colocation space and servers across North America, Japan, Southeast Asia, South Asia and Europe. Every deal clears an export-control compliance review and the provider’s written acceptance before our Singapore entity signs.')}</p>
+    <p class="hero-lede">${T('诺元算汇汇聚北美、日本、东南亚、南亚和欧洲的 GPU 算力与机房托管容量。每一单先完成出口管制合规审核、取得资源方书面认可，再由新加坡主体签约。', 'Nourra Compute Hub brings together GPU capacity and colocation space across North America, Japan, Southeast Asia, South Asia and Europe. Every deal clears an export-control compliance review and the provider’s written acceptance before our Singapore entity signs.')}</p>
     <div class="hero-cta">
       <a class="btn btn--primary" href="#catalogue"><span>${T('查看资源目录', 'Browse capacity')}</span>${ico('arrow-right', 'ico ico--sm')}</a>
       <a class="btn btn--ghost" href="#contact" data-kind="supply"><span>${T('我有资源可合作', 'List your capacity')}</span></a>
@@ -396,7 +394,6 @@ ${sprite()}
     <dl class="hero-stats">
       ${stat(GPU_TOTAL, T('张 GPU 可租', 'GPUs available to lease'))}
       ${stat(MW_TOTAL, T('机房托管容量', 'colocation capacity'), 'MW', 1)}
-      ${stat(HW.units, T('台整机现货', 'servers in stock'))}
       ${stat(R.length, T('项资源 · 5 个区域', 'listings · 5 regions'))}
     </dl>
     <p class="hero-note mono">${T('资源更新', 'Updated')} ${updated} · <a href="#basis">${T('统计口径', 'How we count')}</a></p>
@@ -408,8 +405,8 @@ ${sprite()}
     <div class="wrap">
       <header class="sec-head">
         ${eyebrow('h-cap', T('核心能力', 'Core capabilities'), 'Capabilities', 'layers')}
-        <p class="sec-title">${T('算力、机房、整机，一处对接。', 'Compute, space and servers, through one counterparty.')}</p>
-        <p class="sec-lede">${T('三类资源可以单独采购，也可以组合：例如整机现货加机房托管，或在已部署集群上转租。', 'Each can be sourced on its own or combined: servers plus colocation, for example, or a sublease on a deployed cluster.')}</p>
+        <p class="sec-title">${T('算力与机房，一处对接。', 'Compute and space, through one counterparty.')}</p>
+        <p class="sec-lede">${T('两类资源可以单独采购，也可以组合：例如已有设备落地机房托管，或在已部署集群上转租。', 'Each can be sourced on its own or combined: colocation for hardware you already own, for example, or a sublease on a deployed cluster.')}</p>
       </header>
       <ul class="biz-grid caps">
         ${capCards}
@@ -429,7 +426,6 @@ ${sprite()}
         <dl class="world-stats">
           <div><dt>${T('GPU 租赁', 'GPU lease')}</dt><dd><b>${R.filter((r) => r.t === 'gpu').length}</b></dd></div>
           <div><dt>${T('机房托管', 'Colocation')}</dt><dd><b>${R.filter((r) => r.t === 'colo').length}</b></dd></div>
-          <div><dt>${T('整机现货', 'Hardware')}</dt><dd><b>${R.filter((r) => r.t === 'hw').length}</b></dd></div>
         </dl>
       </div>
       <div class="world net-world">
@@ -440,7 +436,7 @@ ${sprite()}
           </svg>
             ${pins}
         </div>
-        <p class="map-note">${T('东南亚标记位于新加坡总部；连线表示业务联系，不代表网络线路。区域内具体站点见资源目录。“多地 / 不限地点”的 2 项资源未在地图上标出。', 'The Southeast Asia marker sits on our Singapore headquarters. Lines show business links, not network routes. Individual sites are listed in the catalogue; the 2 “multiple / any location” listings are not shown on the map.')}</p>
+        <p class="map-note">${T('东南亚标记位于新加坡总部；连线表示业务联系，不代表网络线路。区域内具体站点见资源目录。“多地 / 不限地点”的 1 项资源未在地图上标出。', 'The Southeast Asia marker sits on our Singapore headquarters. Lines show business links, not network routes. Individual sites are listed in the catalogue; the one “multiple / any location” listing is not shown on the map.')}</p>
         <ul class="net-regions">${regionBtns}</ul>
       </div>
     </div>
@@ -470,7 +466,7 @@ ${sprite()}
         <h3 class="basis-h">${T('统计口径与说明', 'How we count, and terms')}</h3>
         <ul>
           <li>${T(`“可租 GPU” ${fmt(GPU_TOTAL)} 张，只计有明确卡数的 GPU 租赁条目；NR-GL-01 的条款与 NR-SEA-01 完全相同，疑似同一批资源，不计入。未写明卡数的集群（NR-SEA-02、NR-SEA-04、NR-JP-01）不计入。`, `The ${fmt(GPU_TOTAL)} GPUs available to lease count only lease listings with a stated GPU count. NR-GL-01 has terms identical to NR-SEA-01 and may be the same capacity, so it is excluded. Clusters without a stated count (NR-SEA-02, NR-SEA-04, NR-JP-01) are not counted.`)}</li>
-          <li>${T(`整机现货 ${HW.units} 台（${fmt(HW.n)} 卡）为出售的服务器，单独列示，不计入可租 GPU。机房托管 ${MW_TOTAL} MW 为有明确容量的托管条目合计。`, `The ${HW.units} servers in stock (${fmt(HW.n)} GPUs) are for sale and shown separately, not counted as leasable GPUs. Colocation of ${MW_TOTAL} MW is the total of listings with a stated capacity.`)}</li>
+          <li>${T(`机房托管 ${MW_TOTAL} MW 为有明确容量的托管条目合计。`, `Colocation of ${MW_TOTAL} MW is the total of listings with a stated capacity.`)}</li>
           <li>${T('状态按资源方提供的上线时间和备注归类，签约前以资源方书面确认为准。', 'Status is classified from the ready dates and notes supplied by providers, and is subject to their written confirmation before signing.')}</li>
           <li>${T('GPU 价格为参考报价，单位为美元／卡·小时，不含税；机房托管与标注“询价”的资源按需求单独报价。资源方往往同时向多家开放同一批资源，最终以签约和首期款锁定为准。卡型、数量和上线时间以签约前资源方的书面确认为准。', 'GPU prices are indicative, in US dollars per GPU-hour, excluding taxes. Colocation and listings marked “On request” are quoted per requirement. Capacity is often offered to several parties at once and is secured only on signing and the upfront payment. GPU model, quantity and ready-for-service date are subject to the provider’s written confirmation before signing.')}</li>
         </ul>
@@ -478,14 +474,15 @@ ${sprite()}
     </div>
   </section>
 
-  <section class="section s-white" id="why" aria-labelledby="h-why">
+  <section class="section band why-band" id="why" aria-labelledby="h-why">
+    <div class="band-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head sec-head--dark">
         ${eyebrow('h-why', T('为什么是诺元', 'Why Nourra'), 'Why Nourra', 'hub')}
         <p class="sec-title">${T('资源整合、合规审核、签约交付，由同一家公司负责。', 'Sourcing, compliance review and contracting, handled by one company.')}</p>
       </header>
       <ul class="why">
-        ${why.map(([icon, h, p]) => `<li><span class="why-ico">${ico(icon)}</span><h3>${h}</h3><p>${p}</p></li>`).join('\n        ')}
+        ${why.map(([icon, h, p, viz], i) => `<li class="wc wc--${i + 1}"><div class="wc-top"><span class="why-ico">${ico(icon)}</span><span class="wc-n mono">${String(i + 1).padStart(2, '0')}</span></div><h3>${h}</h3><p>${p}</p><div class="wc-viz">${viz}</div></li>`).join('\n        ')}
       </ul>
     </div>
   </section>
@@ -591,7 +588,7 @@ ${sprite()}
   </div>
   <div class="wrap footer-base">
     <a class="lockup" href="#top" translate="no" aria-label="${T('回到顶部', 'Back to top')}">${MARK('mark-glow-f')}<span class="lockup-text">${lockupText}</span></a>
-    <ul class="footer-nav">${navList}<li><a href="${home}">${T('AIDC 运营', 'AIDC')}</a></li><li><a href="${privacy}">${T('隐私政策与法律声明', 'Privacy and legal')}</a></li></ul>
+    <ul class="footer-nav">${navList}<li><a href="${home}" target="_blank" rel="noopener">${T('AIDC 运营', 'AIDC')} ↗</a></li><li><a href="${privacy}">${T('隐私政策与法律声明', 'Privacy and legal')}</a></li></ul>
     <p class="legal">${T('© 2026 诺元算汇 NOURRA HOLDINGS PTE. LTD.（UEN&nbsp;202628168R）保留所有权利。本站内容仅为公司介绍，不构成要约或任何形式的承诺。', '© 2026 Nourra Compute Hub · NOURRA HOLDINGS PTE. LTD. (UEN&nbsp;202628168R). All rights reserved. This site is a company introduction and is not an offer or commitment of any kind.')}</p>
     <a class="to-top" href="#top" aria-label="${T('回到顶部', 'Back to top')}">${ico('arrow-up', 'ico ico--sm')}</a>
   </div>
