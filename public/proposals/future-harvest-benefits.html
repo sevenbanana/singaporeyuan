@@ -222,11 +222,20 @@ details.sched[open] summary::after{content:"收起 ▴"}
 .notes p::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .notes b{color:var(--ink)}
 
+/* 中英切换 */
+.lang{position:fixed;top:14px;right:14px;z-index:40;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 2px 10px rgba(19,40,107,.12)}
+.lang button{border:0;background:none;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:800;color:var(--navy);cursor:pointer;line-height:1.4}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[lang="en"] details.sched summary::after{content:"Expand ▾"}
+[lang="en"] details.sched[open] summary::after{content:"Collapse ▴"}
+
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
 .toast.show{opacity:1}
 
 @media (max-width:760px){
   .page{padding:24px 16px}
+  .hero{padding-top:30px}
   .hero h1{font-size:25px}
   .ppl,.ov,.twin,.alerts{grid-template-columns:1fr}
   .perks{grid-template-columns:1fr 1fr}
@@ -250,7 +259,7 @@ details.sched[open] summary::after{content:"收起 ▴"}
 @media print{
   @page{size:A4 portrait;margin:10mm}
   body{background:#fff}
-  .tools,.toast,.scn-tabs{display:none!important}
+  .tools,.toast,.scn-tabs,.lang{display:none!important}
   .page{padding:0;max-width:none}
   .scn-p[hidden]{display:block!important}
   .scn-p{border-top:1px solid var(--line);break-inside:avoid}
@@ -287,6 +296,12 @@ details.sched[open] summary::after{content:"收起 ▴"}
     <polygon points="130,0 220,0 220,90" fill="#E4D3AE" opacity=".6"/>
   </svg>
 
+  <div class="lang" role="group" aria-label="Language / 语言">
+    <button type="button" data-setlang="zh" aria-pressed="true">中文</button>
+    <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <div data-lang="zh">
   <header class="hero">
     <div class="eyebrow">EMPLOYEE BENEFITS · AIA FLEXI VITAL CARE PLUS</div>
     <h1>Future Harvest Pte. Ltd.<span class="l2">员工及家属团体医疗保障范围</span></h1>
@@ -573,6 +588,296 @@ details.sched[open] summary::after{content:"收起 ▴"}
     <p><b>资料来源：</b>AIA Flexi Vital Care Plus 报价单的保障明细表（Schedule of Benefits）。中文名称只为方便理解，理赔以保单英文定义为准。</p>
     <p>本保单受 SDIC 保单持有人保障计划保护，自动生效，无需另行办理。</p>
   </div>
+  </div>
+
+  <div data-lang="en" lang="en" hidden>
+  <header class="hero">
+    <div class="eyebrow">EMPLOYEE BENEFITS · AIA FLEXI VITAL CARE PLUS</div>
+    <h1>Future Harvest Pte. Ltd.<span class="l2">Group Medical Benefits for Employees &amp; Dependants</span></h1>
+    <div class="meta">
+      <span class="who"><svg class="ic"><use href="#i-users"/></svg>Employees + dependants</span>
+      <span><svg class="ic"><use href="#i-bed"/></svg>Hospital Plan 1 + EMM</span>
+      <span><svg class="ic"><use href="#i-steth"/></svg>GP + Specialist S$2,000</span>
+      <span><svg class="ic"><use href="#i-tooth"/></svg>Dental</span>
+      <span><svg class="ic"><use href="#i-doc"/></svg>Prepared · 24 Nov 2026</span>
+    </div>
+    <div class="tools"><button type="button" class="btn" data-print><svg class="ic"><use href="#i-print"/></svg>Print / Save PDF</button></div>
+  </header>
+
+  <div class="ppl">
+    <div class="grp">
+      <h4><svg class="ic"><use href="#i-users"/></svg>Employees</h4>
+      <p>Full-time, active employees, including directors, partners and sole proprietors. Entry age 16–69, renewable up to age 74.</p>
+    </div>
+    <div class="grp g">
+      <h4><svg class="ic"><use href="#i-users"/></svg>Dependants</h4>
+      <p>The employee's spouse and children, who get <b>the same benefits</b> as the employee once added. Spouse: entry age 16–69, renewable up to 74. Children: 2 weeks to 19 years old and unmarried; aged 19–25 must be full-time students, unmarried and financially dependent on the employee.</p>
+    </div>
+  </div>
+
+  <!-- 1 Overview -->
+  <div class="sub-head"><span class="no">1</span>Three benefits at a glance</div>
+  <div class="ov">
+    <div class="ovc">
+      <div class="hd"><span class="bubble"><svg class="ic"><use href="#i-bed"/></svg></span><div><b>Hospital &amp; Surgical</b><small>GHS Plan 1 + EMM</small></div></div>
+      <div class="big">Private hospital, 4-bedded ward</div>
+      <ul><li>Misc. charges, surgery etc. <b class="num">S$15,000</b> per disability</li><li>ICU <b class="num">S$10,000</b></li><li>Extended Major Medical pays up to another <b class="num">S$40,000</b></li></ul>
+      <a href="#s-ghs-en">See full details →</a>
+    </div>
+    <div class="ovc">
+      <div class="hd"><span class="bubble"><svg class="ic"><use href="#i-steth"/></svg></span><div><b>GP + Specialist</b><small>GP S$0 co-pay + SP Plan 4</small></div></div>
+      <div class="big">Cashless at panel clinics, unlimited visits</div>
+      <ul><li>Specialist consultations <b class="num">S$2,000</b> a year</li><li>A separate <b class="num">S$2,000</b> a year for tests &amp; scans (incl. MRI / CT)</li><li>6 TCM and 6 teleconsult visits each</li></ul>
+      <a href="#s-gp-en">See full details →</a>
+    </div>
+    <div class="ovc">
+      <div class="hd"><span class="bubble"><svg class="ic"><use href="#i-tooth"/></svg></span><div><b>Dental</b><small>Dental PPO Plus</small></div></div>
+      <div class="big">Cashless at AIA panel dentists</div>
+      <ul><li>Scaling, fillings, root canal, extractions</li><li>Non-panel dentists: reimbursed per fee schedule</li><li>Children covered from age 3</li></ul>
+      <a href="#s-dental-en">See full details →</a>
+    </div>
+  </div>
+
+
+  <!-- 2 Scenarios -->
+  <div class="sub-head"><span class="no">2</span>How to use it when you see a doctor</div>
+  <p class="sec-sub">Pick a situation to see <b>where to go, how to pay and what's covered</b>. It works the same for employees and dependants.</p>
+  <div class="scn">
+    <div class="scn-tabs" role="tablist">
+      <button type="button" role="tab" data-sc="gp" class="on" aria-selected="true"><svg class="ic"><use href="#i-pill"/></svg>Cold or fever</button>
+      <button type="button" role="tab" data-sc="sp" aria-selected="false"><svg class="ic"><use href="#i-scan"/></svg>Specialist &amp; tests</button>
+      <button type="button" role="tab" data-sc="hosp" aria-selected="false"><svg class="ic"><use href="#i-bed"/></svg>Hospital &amp; surgery</button>
+      <button type="button" role="tab" data-sc="trip" aria-selected="false"><svg class="ic"><use href="#i-plane"/></svg>Accident overseas</button>
+      <button type="button" role="tab" data-sc="dent" aria-selected="false"><svg class="ic"><use href="#i-tooth"/></svg>Dentist</button>
+    </div>
+
+    <div class="scn-p" data-sp="gp" role="tabpanel">
+      <h4>Cold, fever and minor illness<small>General Practitioner (GP)</small></h4>
+      <ol class="steps">
+        <li><span class="pay free">Cashless</span>Go to an <b>AIA panel GP clinic</b>: consultation and medicine are covered as charged, <b>unlimited visits, S$0 co-pay each time</b>. Find panel clinics in the AIA+ App.</li>
+        <li><span class="pay free">Cashless</span>Prefer TCM or an online consult: AIA panel <b>TCM, 6 visits a year</b> (consultation fee only); <b>panel teleconsultation, 6 visits a year</b>, including medicine and delivery.</li>
+        <li><span class="pay reim">Pay &amp; claim</span><b>Polyclinics</b> are covered as charged; <b>non-panel clinics</b> (incl. non-panel clinics in Johor) up to <b>S$30</b> per visit.</li>
+        <li><span class="pay reim">Pay &amp; claim</span>Urgent illness at night or on weekends at a <b>hospital A&amp;E</b>: up to <b>S$120</b> per visit.</li>
+      </ol>
+    </div>
+
+    <div class="scn-p" data-sp="sp" role="tabpanel" hidden>
+      <h4>Specialist visits and tests<small>Specialist Outpatient (SP)</small></h4>
+      <ol class="steps">
+        <li>First get a <b>referral letter</b> from a GP (or any registered doctor). It is needed for specialists, tests and physiotherapy.</li>
+        <li><span class="pay free">Cashless</span>Go to an <b>AIA panel specialist</b>; or <span class="pay reim">pay &amp; claim</span> at a <b>restructured hospital specialist clinic</b>. Physiotherapy is also claimed here.</li>
+        <li><b>Specialist consultations: S$2,000 per person per year</b>; X-rays, lab tests, <b>MRI, CT</b> and other scans have <b>a separate S$2,000 per person per year</b>. The two limits are counted separately.</li>
+        <li>Child unwell: <span class="pay free">Cashless</span> AIA panel <b>paediatric teleconsultation</b> (incl. medicine), 6 times a year, <b>no referral needed for age 7 and below</b>.</li>
+      </ol>
+    </div>
+
+    <div class="scn-p" data-sp="hosp" role="tabpanel" hidden>
+      <h4>Hospital stay and surgery<small>Hospital &amp; Surgical (GHS) + EMM</small></h4>
+      <ol class="steps">
+        <li>Planned admission or surgery: <b>apply for LOG Plus pre-authorisation at least 3 days before</b>. Once approved, there is <b>no deposit</b> on admission and <b>no bill to settle</b> at discharge within the approved amount; AIA settles with the hospital directly. Not for emergencies.</li>
+        <li>Ward: <b>private hospital 4-bedded ward</b>, up to 120 days; <b>ICU up to S$10,000</b> (or 30 days, whichever comes first).</li>
+        <li>Hospital misc. charges, surgical fees, doctor's visits, and specialist visits and tests <b>90 days before admission and 90 days after discharge</b>: <b>S$15,000 in total per disability</b>.</li>
+        <li>Stay of <b>20 days or more</b>, or a <b>major surgery</b>: EMM pays the amount above those limits, <b>up to S$40,000</b>, with 10% co-insurance.</li>
+      </ol>
+      <p class="tip"><b>Also:</b> outpatient kidney dialysis and cancer treatment up to S$15,000 a year; rehabilitation up to S$5,000 (or 30 days).</p>
+    </div>
+
+    <div class="scn-p" data-sp="trip" role="tabpanel" hidden>
+      <h4>Accident overseas<small>Hospital cover + GP</small></h4>
+      <ol class="steps">
+        <li><b>Hospitalised overseas due to an accident</b>: paid at <b>150%</b> of the limits for hospital items 1–6. Applies to employees and dependants.</li>
+        <li>Conditions: the employee <b>lives in Singapore</b> and each trip is <b>no longer than 180 days</b>.</li>
+        <li><span class="pay reim">Pay &amp; claim</span>GP visit overseas: up to <b>S$100</b> per visit (non-panel clinics in Johor: S$30).</li>
+      </ol>
+    </div>
+
+    <div class="scn-p" data-sp="dent" role="tabpanel" hidden>
+      <h4>Dental<small>Dental PPO Plus</small></h4>
+      <ol class="steps">
+        <li><span class="pay free">Cashless</span>Go to an <b>AIA panel dentist</b>: check-ups, scaling, fillings etc. are paid per policy terms.</li>
+        <li><span class="pay reim">Pay &amp; claim</span>At a <b>non-panel dentist</b>: each item is reimbursed at a fixed amount, e.g. scaling <b>S$40–60</b>, fillings <b>S$16–50</b>, root canal <b>S$150–350</b>, extraction from <b>S$30</b>.</li>
+        <li><b>Teeth injured in an accident</b>: if treated within 24 hours, this falls under the hospital plan's <b>emergency accidental outpatient treatment</b>, covering costs within 31 days.</li>
+      </ol>
+      <p class="tip"><b>Dependants:</b> children can be covered for dental from age 3.</p>
+    </div>
+  </div>
+
+  <!-- 3 Hospital -->
+  <div class="sub-head" id="s-ghs-en"><span class="no">3</span>Hospital &amp; Surgical · GHS Plan 1</div>
+  <p class="sec-sub">Unless stated otherwise, limits are <b>per disability</b>, counted separately for the employee and each dependant.</p>
+  <div class="blk">
+    <div class="blk-h"><b>Group Hospital &amp; Surgical</b><small>Per disability</small></div>
+    <div class="row"><div class="k">1a Room &amp; board<small>Paid at private hospital 4-bedded ward rates, up to 120 days</small></div><div class="v">Private 4-bedded</div></div>
+    <div class="row"><div class="k">1b Intensive Care Unit (ICU)<small>Up to 30 days, whichever comes first</small></div><div class="v num">S$10,000</div></div>
+    <div class="pool">
+      <div class="items">
+        <div class="row"><div class="k">2 Hospital miscellaneous charges<small>Hospital charges other than room, surgeon's and doctor's visit fees, incl. implants</small></div></div>
+        <div class="row"><div class="k">3 Surgical fees<small>For surgery by a non-panel specialist at a private hospital, surgeon's fees above S$1,500 are paid per AIA's surgical schedule</small></div></div>
+        <div class="row"><div class="k">4 In-hospital doctor's visits<small>Up to 120 days</small></div></div>
+        <div class="row"><div class="k">5 Pre- / post-hospitalisation specialist visits &amp; tests<small>Within 90 days before admission and 90 days after discharge</small></div></div>
+        <div class="row"><div class="k">6 Emergency accidental outpatient treatment (incl. accidental dental)<small>Treated within 24 hours of the accident; covers costs within 31 days</small></div></div>
+      </div>
+      <div class="amt"><span>Items 2–6 combined</span><b class="num">S$15,000</b><small>Per disability</small></div>
+    </div>
+    <div class="row"><div class="k">7 Miscarriage due to accident (incl. ectopic pregnancy)</div><div class="v">Within items 1–6 limits</div></div>
+    <div class="row"><div class="k">8 Overseas accidental hospitalisation<small>Living in Singapore, each trip up to 180 days; dependants included</small></div><div class="v g">Items 1–6 limits × 150%</div></div>
+    <div class="row"><div class="k">9 Death (natural or accidental)</div><div class="v num">S$5,000</div></div>
+    <div class="row"><div class="k">10 Outpatient kidney dialysis / cancer treatment</div><div class="v num">S$15,000<small>Per policy year</small></div></div>
+    <div class="row"><div class="k">11 Rehabilitation<small>Up to 30 days, whichever comes first</small></div><div class="v num">S$5,000</div></div>
+  </div>
+
+  <div class="emm">
+    <h4>EMM<small>Extended Major Medical</small></h4>
+    <div class="trig"><span>Hospital stay ≥ 20 days</span><i>or</i><span>Surgery ≥ 75% of the schedule per incision (major surgery)</span><i>→ kicks in</i></div>
+    <div class="layers">
+      <div class="l1"><small>Layer 1 · Hospital plan pays first</small><b>Up to the limits above</b></div>
+      <div class="l2"><small>Layer 2 · EMM pays the excess</small><b class="num">Up to S$40,000 / disability</b><em>EMM pays 90%, you pay 10%</em></div>
+    </div>
+    <p class="arrow">Once the bill exceeds the hospital plan limits, eligible charges above the limits are paid by EMM.</p>
+  </div>
+
+  <!-- 4 GP -->
+  <div class="sub-head" id="s-gp-en"><span class="no">4</span>General Practitioner · GP</div>
+  <p class="sec-sub"><b>S$0</b> co-pay per visit; limits are per person.</p>
+  <div class="twin">
+    <div class="blk">
+      <div class="blk-h"><b>AIA panel · Cashless</b><small>Find clinics in the AIA+ App</small></div>
+      <div class="row"><div class="k">GP clinics</div><div class="v">As charged<small>Unlimited visits</small></div></div>
+      <div class="row"><div class="k">TCM clinics<small>Consultation fee only</small></div><div class="v">As charged<small>6 visits a year</small></div></div>
+      <div class="row"><div class="k">Teleconsultation<small>Consultation, medicine and delivery</small></div><div class="v">As charged<small>6 visits a year</small></div></div>
+    </div>
+    <div class="blk">
+      <div class="blk-h"><b>Non-panel · Pay &amp; claim</b><small>Limit per visit</small></div>
+      <div class="row"><div class="k">Polyclinics</div><div class="v">As charged</div></div>
+      <div class="row"><div class="k">Hospital A&amp;E</div><div class="v num">S$120</div></div>
+      <div class="row"><div class="k">Non-panel clinics<small>Incl. non-panel clinics in Johor</small></div><div class="v num">S$30</div></div>
+      <div class="row"><div class="k">Overseas clinics</div><div class="v num">S$100</div></div>
+    </div>
+  </div>
+
+  <!-- 5 SP -->
+  <div class="sub-head"><span class="no">5</span>Specialist Outpatient · SP Plan 4</div>
+  <p class="sec-sub">Two limits of <b>S$2,000 each / person / policy year</b>, counted separately.</p>
+  <div class="twin">
+    <div class="blk">
+      <div class="blk-h"><b>Specialist consultations</b><small>Per person per year</small></div>
+      <div class="cap"><b class="num">S$2,000</b><span>shared</span></div>
+      <div class="row"><div class="k">AIA panel specialists</div><div class="v"><span class="pay free">Cashless</span></div></div>
+      <div class="row"><div class="k">AIA panel paediatric teleconsult + medicine<small>Up to 6 a year; referral needed above age 7</small></div><div class="v"><span class="pay free">Cashless</span></div></div>
+      <div class="row"><div class="k">Restructured hospital specialist clinics</div><div class="v"><span class="pay reim">Claim</span></div></div>
+      <div class="row"><div class="k">Physiotherapy</div><div class="v"><span class="pay reim">Claim</span></div></div>
+    </div>
+    <div class="blk">
+      <div class="blk-h"><b>Diagnostic tests</b><small>Per person per year</small></div>
+      <div class="cap"><b class="num">S$2,000</b><span>shared</span></div>
+      <div class="row"><div class="k">AIA panel X-ray &amp; lab tests</div><div class="v"><span class="pay free">Cashless</span></div></div>
+      <div class="row"><div class="k">Restructured hospital X-ray &amp; lab tests</div><div class="v"><span class="pay reim">Claim</span></div></div>
+      <div class="row"><div class="k">Other imaging<small>Incl. MRI, CT</small></div><div class="v"><span class="pay reim">Claim</span></div></div>
+    </div>
+  </div>
+  <div class="ref"><svg class="ic"><use href="#i-doc"/></svg><span>All specialist visits, tests and physiotherapy above need a <b>referral letter</b> from a registered doctor (except paediatric teleconsults for age 7 and below).</span></div>
+
+  <!-- 6 Dental -->
+  <div class="sub-head" id="s-dental-en"><span class="no">6</span>Dental · Dental PPO Plus</div>
+  <div class="twin">
+    <div class="blk">
+      <div class="blk-h"><b>AIA panel dentists</b><small>Cashless</small></div>
+      <div class="row"><div class="k">Check-ups, X-rays, scaling, fillings, root canal, extractions etc.<small>Paid per policy terms</small></div><div class="v"><span class="pay free">Cashless</span></div></div>
+    </div>
+    <div class="blk">
+      <div class="blk-h"><b>Non-panel dentists</b><small>Pay &amp; claim</small></div>
+      <div class="row"><div class="k">Fixed amount per item<small>Common items: scaling S$40–60, fillings S$16–50, root canal S$150–350, extraction from S$30</small></div><div class="v"><span class="pay reim">Fixed</span></div></div>
+    </div>
+  </div>
+  <details class="sched">
+    <summary>Non-panel dentists · Full fee schedule (max reimbursement per item, S$)</summary>
+    <div class="dg">
+      <section>
+        <h5>Examination · Medication · X-ray</h5>
+        <dl><dt>Dental examination</dt><dd>15</dd><dt>Painkillers, antibiotics, sterilisation &amp; materials</dt><dd>15</dd><dt>X-ray · intra-oral</dt><dd>12</dd><dt>X-ray · bitewing</dt><dd>12</dd><dt>X-ray · panoramic</dt><dd>32</dd><dt>Biopsy &amp; histopathology</dt><dd>48</dd></dl>
+        <h5>Scaling (scaling, polishing, curettage, fluoride)</h5>
+        <dl><dt>Simple</dt><dd>40</dd><dt>Complex</dt><dd>60</dd></dl>
+        <h5>Fillings · Amalgam (posterior teeth only)</h5>
+        <dl><dt>1 surface</dt><dd>16</dd><dt>2 surfaces</dt><dd>24</dd><dt>3 or more surfaces</dt><dd>32</dd><dt>Retention pin</dt><dd>9</dd></dl>
+        <h5>Fillings · Tooth-coloured</h5>
+        <dl><dt>1 surface</dt><dd>30</dd><dt>2 surfaces</dt><dd>40</dd><dt>3 surfaces</dt><dd>50</dd></dl>
+        <h5>Pulp treatment</h5>
+        <dl><dt>Pulpotomy</dt><dd>40</dd><dt>Pulp capping</dt><dd>20</dd></dl>
+        <h5>Root canal treatment</h5>
+        <dl><dt>1 canal</dt><dd>150</dd><dt>2 canals</dt><dd>220</dd><dt>3 or more canals</dt><dd>350</dd></dl>
+      </section>
+      <section>
+        <h5>Extraction</h5>
+        <dl><dt>Simple extraction (per tooth)</dt><dd>30</dd></dl>
+        <h5>Surgical extraction</h5>
+        <dl><dt>Erupted tooth or retained root</dt><dd>120</dd><dt>Soft tissue impaction</dt><dd>160</dd><dt>Partial bony impaction</dt><dd>250</dd><dt>Complete bony impaction</dt><dd>320</dd></dl>
+        <h5>Alveoloplasty</h5>
+        <dl><dt>Per quadrant, with extraction</dt><dd>30</dd><dt>Per quadrant, without extraction</dt><dd>42</dd><dt>Complete (more than one quadrant)</dt><dd>160</dd></dl>
+        <h5>Oral surgery</h5>
+        <dl><dt>Excision of tumour</dt><dd>76</dd><dt>Jaw fracture · simple</dt><dd>500</dd><dt>Jaw fracture · compound</dt><dd>600</dd></dl>
+        <h5>Denture repair</h5>
+        <dl><dt>Repair full or partial denture</dt><dd>20</dd><dt>Repair denture &amp; replace broken tooth</dt><dd>40</dd><dt>Add tooth to partial denture (replacing extracted tooth)</dt><dd>27</dd><dt>Add tooth to partial denture + clasp</dt><dd>54</dd></dl>
+        <h5>Space maintainers</h5>
+        <dl><dt>Fixed band type (unilateral or bilateral)</dt><dd>135</dd><dt>Removable (unilateral or bilateral)</dt><dd>67</dd></dl>
+      </section>
+    </div>
+  </details>
+
+  <!-- 7 Employees vs dependants -->
+  <div class="sub-head"><span class="no">7</span>Employees vs dependants</div>
+  <p class="sec-sub">Dependants must be on <b>the same plan and tier</b> as the employee. Dependants' sums assured for life, CI and accident benefits are usually 50%, but this plan only has medical benefits, so dependants' limits are <b>exactly the same</b> as the employee's.</p>
+  <div class="cmp">
+    <div class="cmp-r h"><div>Item</div><div><svg class="ic"><use href="#i-users"/></svg>Employee</div><div class="g"><svg class="ic"><use href="#i-users"/></svg>Dependants (spouse, children)</div></div>
+    <div class="cmp-r"><div class="k">Limits for all three benefits</div><div><span class="lab">Employee</span>As above</div><div><span class="lab">Dependants</span><span class="same">Same as employee</span>, counted per person</div></div>
+    <div class="cmp-r"><div class="k">Eligibility age</div><div><span class="lab">Employee</span>Entry 16–69, renewable to 74</div><div><span class="lab">Dependants</span>Spouse 16–69, renewable to 74; children 2 weeks to 19, unmarried; 19–25 must be full-time students, unmarried and financially dependent on the employee</div></div>
+    <div class="cmp-r"><div class="k">Dental</div><div><span class="lab">Employee</span>Covered</div><div><span class="lab">Dependants</span>Can be added; children from age 3</div></div>
+    <div class="cmp-r"><div class="k">Overseas accidental hospitalisation</div><div><span class="lab">Employee</span>Covered</div><div><span class="lab">Dependants</span><span class="same">Covered</span></div></div>
+    <div class="cmp-r"><div class="k">Paediatric teleconsultation</div><div><span class="lab">Employee</span>—</div><div><span class="lab">Dependants</span>Children, 6 times a year</div></div>
+    <div class="cmp-r"><div class="k">Death S$5,000</div><div><span class="lab">Employee</span>Covered</div><div><span class="lab">Dependants</span>Per policy terms</div></div>
+    <div class="cmp-r"><div class="k">Pre-existing conditions</div><div><span class="lab">Employee</span>Not covered</div><div><span class="lab">Dependants</span>Not covered</div></div>
+  </div>
+
+  <!-- 8 Reminders -->
+  <div class="sub-head"><span class="no">8</span>Before you see a doctor</div>
+  <div class="alerts">
+    <div class="al red"><svg class="ic"><use href="#i-alert"/></svg><div><b>Pre-existing conditions are not covered</b><p>This plan does not waive the pre-existing conditions exclusion: <b>illnesses or symptoms that employees and dependants already had before joining are not covered</b>. See the policy wording for the exact definition.</p></div></div>
+    <div class="al"><svg class="ic"><use href="#i-doc"/></svg><div><b>Specialists and tests need a referral</b><p>Before a specialist visit, X-ray, lab test, MRI / CT or physiotherapy, get a referral letter from a registered doctor, otherwise the claim will not be paid.</p></div></div>
+    <div class="al"><svg class="ic"><use href="#i-calendar"/></svg><div><b>Limits are per person</b><p>Hospital limits are per disability; specialist and test limits are per policy year. The employee and each dependant have their own limits.</p></div></div>
+  </div>
+
+  <!-- 9 Value-added services -->
+  <div class="sub-head"><span class="no">9</span>Value-added services</div>
+  <div class="perks">
+    <div class="perk"><b>LOG Plus pre-authorisation</b><p>Submit before a planned admission; once approved, no deposit is needed and AIA settles with the hospital directly.</p></div>
+    <div class="perk"><b>WhiteCoat</b><p>AIA's partner telehealth app: GP and specialist teleconsults, chronic disease management.</p></div>
+    <div class="perk"><b>Think Well mental wellness</b><p>Unlimited, free text chats with certified mental wellness professionals.</p></div>
+    <div class="perk"><b>AIA+ App</b><p>Find panel clinics, book teleconsults and get member perks; log in with Singpass.</p></div>
+  </div>
+  <p class="fine">Value-added services are provided according to AIA's prevailing arrangements.</p>
+
+  <!-- Adviser -->
+  <div class="cta">
+    <h3>Questions? <span>Talk to Yuan Yuan</span></h3>
+    <div class="adv">
+      <div>
+        <div class="top"><img src="/avatar-round.png" alt="Yuan Yuan"><div><b>Yuan Yuan<span>袁媛</span></b><small>Singapore Yuan · AIA Group Insurance Adviser</small></div></div>
+        <div class="rn">RNF: YY-300823216</div>
+        <div class="lines">
+          <button type="button" class="cp" data-copy="singaporeyuan"><svg class="ic"><use href="#i-chat"/></svg><span class="t">WeChat singaporeyuan · tap to copy</span></button>
+          <a href="https://wa.me/6583750190" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-phone"/></svg><span class="t">WhatsApp +65 8375 0190</span></a>
+          <div><svg class="ic"><use href="#i-mail"/></svg><span class="t">yuanyuan@aia.com.sg</span></div>
+        </div>
+      </div>
+      <div class="qr"><img src="/wechat-qr.png" alt="Yuan Yuan's WeChat QR code"><span>Scan to add on WeChat</span></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p>Prepared by licensed adviser Yuan Yuan (RNF: YY-300823216), a representative of AIA Singapore Private Limited (Reg. No. 201106386R). For reference only; <b>not an offer or insurance advice</b>. Benefits and exclusions are subject to the AIA policy terms, and acceptance is subject to AIA underwriting.</p>
+    <p><b>Source:</b> Schedule of Benefits in the AIA Flexi Vital Care Plus quotation. Claims are governed by the policy's English definitions.</p>
+    <p>This policy is protected under the Policy Owners' Protection Scheme administered by the SDIC. Coverage is automatic and no further action is required.</p>
+  </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -585,22 +890,47 @@ function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show");
 function wire(){
   const R = $("report");
   R.addEventListener("click", e => {
+    const sl = e.target.closest("[data-setlang]");
+    if (sl){ setLang(sl.dataset.setlang, true); return; }
     const tab = e.target.closest("[data-sc]");
     if (tab){
-      R.querySelectorAll("[data-sc]").forEach(b => { const on = b === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-      R.querySelectorAll("[data-sp]").forEach(p => { p.hidden = p.dataset.sp !== tab.dataset.sc; });
+      const box = tab.closest("[data-lang]");
+      box.querySelectorAll("[data-sc]").forEach(b => { const on = b === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+      box.querySelectorAll("[data-sp]").forEach(p => { p.hidden = p.dataset.sp !== tab.dataset.sc; });
       return;
     }
     const cp = e.target.closest("[data-copy]");
     if (cp){
       const v = cp.dataset.copy;
       (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(
-        () => toast("已复制微信号 " + v), () => toast("微信号：" + v));
+        () => toast(EN() ? "Copied WeChat ID " + v : "已复制微信号 " + v), () => toast((EN() ? "WeChat ID: " : "微信号：") + v));
       return;
     }
     if (e.target.closest("[data-print]")) window.print();
   });
 }
+/* 中英切换：?lang=en 或记住上次的选择 */
+const TITLES = { zh: document.title, en: "Future Harvest · Employee Group Medical Benefits | Singapore Yuan" };
+const EN = () => document.documentElement.lang === "en";
+function setLang(l, save){
+  l = l === "en" ? "en" : "zh";
+  document.querySelectorAll("[data-lang]").forEach(b => { b.hidden = b.dataset.lang !== l; });
+  document.querySelectorAll("[data-setlang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setlang === l));
+  document.documentElement.lang = l === "en" ? "en" : "zh-CN";
+  document.title = TITLES[l];
+  if (save){
+    try { localStorage.setItem("fh-lang", l); } catch(_){}
+    const u = new URL(location.href);
+    l === "en" ? u.searchParams.set("lang", "en") : u.searchParams.delete("lang");
+    history.replaceState(null, "", u);
+  }
+}
+{
+  const q = new URLSearchParams(location.search).get("lang");
+  let saved = null; try { saved = localStorage.getItem("fh-lang"); } catch(_){}
+  setLang(q || saved || "zh", false);
+}
+
 /* 打印时把牙科定额表也展开 */
 window.addEventListener("beforeprint", () => document.querySelectorAll("details.sched").forEach(d => { d.dataset.wasOpen = d.open; d.open = true; }));
 window.addEventListener("afterprint", () => document.querySelectorAll("details.sched").forEach(d => { d.open = d.dataset.wasOpen === "true"; }));
