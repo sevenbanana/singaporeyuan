@@ -410,6 +410,27 @@ button{font-family:inherit}
 .cmp-price .b .s,.cmp-price .a .s{margin-top:4px}
 @media (max-width:760px){.scen,.inc3{grid-template-columns:1fr}.scen button{flex-direction:row;align-items:baseline;gap:8px}}
 
+.layers{display:flex;flex-direction:column;gap:6px}
+.ly{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.ly summary{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:10px 40px 10px 14px;cursor:pointer;list-style:none;position:relative}
+.ly summary::-webkit-details-marker{display:none}
+.ly summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;color:var(--gold-deep)}
+.ly[open] summary::after{content:"−"}
+.ly summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+.ly .tag{grid-row:1/3;justify-self:start;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#EFE6D3;color:var(--muted)}
+.ly .tag.ta{background:var(--navy);color:#fff}.ly .tag.tb{background:var(--gold);color:#fff}
+.ly summary b{font-size:14px;color:var(--navy)}
+.ly summary small{font-size:11.5px;color:var(--muted)}
+.ly p{padding:0 16px 12px 148px;font-size:12.5px;color:var(--ink);line-height:1.7}
+.ly p b{color:var(--navy)}
+.ly.l1,.ly.l2{background:#FBF8F1}
+.ly.l3{border-color:#C9D3EA}.ly.l4{border-color:#E3CFA4}
+.check3{margin-top:12px;background:var(--gold-tint-2);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.check3 h4{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.check3 ol{padding-left:20px;font-size:12.5px;line-height:1.75}
+.check3 li{margin-bottom:4px}.check3 li b{color:var(--navy)}
+.check3 p{margin-top:6px;font-size:12px;color:var(--muted)}.check3 p b{color:var(--navy)}
+@media (max-width:760px){.ly summary{grid-template-columns:1fr;row-gap:2px}.ly .tag{grid-row:auto}.ly p{padding:0 14px 12px}}
 </style>
 </head>
 <body>
@@ -527,6 +548,30 @@ button{font-family:inherit}
     <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-chart"/></svg></span><div><b>市场波动</b><span>B 的账户价值可能在任何时候低于已交保费，短期可能大幅涨跌；底层资产涉及多种货币，有汇率风险。</span></div></div>
     <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-gift"/></svg></span><div><b>红利不保证</b><span>A 的复归红利、终期红利由 AIA 每年按分红基金表现决定，市况差时可能大幅下调；终期红利随时可调整。</span></div></div>
     <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-cal"/></svg></span><div><b>5 年缴费承诺</b><span>B 需连续 5 年每年交 $10,000。交满 5 期前停交会产生保费假期费用（年保费的 35% / 年），并失去 Power-up Bonus。</span></div></div>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-scale"/></svg>放进整体配置里的位置</div>
+  <p class="sec-sub">这两份不是用来替代已有的存款、基金或债券，而是在整体资产里<b>补上原本没有的那一块结构</b>。点开每一层看它的作用：</p>
+  <div class="layers" role="list">
+    <details class="ly l1" role="listitem"><summary><span class="tag">随时可用</span><b>现金 · 存款</b><small>应急金、近期开支</small></summary><p>流动性最高，也最容易被临时挪用。MoneySense 建议预留至少 3–6 个月开支作应急金，这部分不建议拿来买保单。</p></details>
+    <details class="ly l2" role="listitem"><summary><span class="tag">增长 · 可随时卖出</span><b>已有投资：基金 · 股票 · 债券</b><small>流动、波动，由自己决定买卖</small></summary><p>灵活度高，但没有合同承诺的最低价值，买卖时点和持有纪律全靠自己。</p></details>
+    <details class="ly l3" role="listitem" open><summary><span class="tag ta">保证 · 长期锁定</span><b>方案 A · 分红储蓄 $50,000</b><small>合同写明的保证现金价值 + 平滑后的红利</small></summary><p>补的是“确定性”：保证现金价值第 15 年起超过已交保费，到第 40 年为 $71,500；红利经分红基金平滑，不直接跟着市场每天涨跌。代价是前 15 年流动性差，提早退保会亏。</p></details>
+    <details class="ly l4" role="listitem"><summary><span class="tag tb">增长 · 退休提取</span><b>方案 B · 指数投资保单 $10,000 × 5 年</b><small>全球指数 ETF + 退休按月提取机制</small></summary><p>底层是标普 500、欧洲、日本、亚洲等指数 ETF，<b>和已有的指数基金投资会有重叠</b>。B 多出来的是保单结构：50 岁起按月提取、5 年缴费的纪律、105% 账户价值的身故赔付；代价是比直接买 ETF 多出保费费用、附加费用、退保费用和分销成本（见上方逐项对比）。</p></details>
+  </div>
+  <div class="why-grid" style="margin-top:12px">
+    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-lock"/></svg></span><div><b>A 补的是“写进合同的确定性”</b><span>保证现金价值和已宣告的复归红利不随市场下跌而减少。在压力情景下（A 只算保证、B 0% 演示），两份合计第 20 年约 <em>$93,890</em>、第 30 年约 <em>$101,156</em>，已交 $100,000。注意 0% 不是最差情况，B 仍可能亏损，这不是保本。</span></div></div>
+    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-trend"/></svg></span><div><b>B 补的是“结构”，不是独特的资产</b><span>投资标的本身和指数基金接近；选择 B，是为了退休提取机制、缴费纪律和身故赔付，并为此支付更多费用。如果只看投资回报，直接持有 ETF 的成本更低，这一点需要放在一起比较。</span></div></div>
+    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-clock"/></svg></span><div><b>两份钱分管不同时间段</b><span>A 一次交清后就开始积累，B 分 5 年投入；50 岁起 B 按月提取作为现金流，A 不动、继续积累，作为更后期的储备。各自的数字都不保证，A 的保证部分除外。</span></div></div>
+    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-heart"/></svg></span><div><b>为家庭变化留位置</b><span>A 可指定配偶或未满 16 岁的子女为第二受保人，受保人身故后保单可继续，不必结算（以 AIA 审核为准；已指定受益人、设立信托或用 SRS 购买时不能设第二受保人）。B 没有这项安排。</span></div></div>
+  </div>
+  <div class="check3">
+    <h4><svg class="ic ic-md"><use href="#i-check"/></svg>定方案之前先确认的三件事</h4>
+    <ol>
+      <li><b>未来是否可能移居海外。</b>若日后成为其他国家（例如美国）的税务居民，持有新加坡储蓄型或投资型保单可能有不同的税务处理，建议先咨询税务顾问。方案 B 的产品另有美元版本可选。</li>
+      <li><b>是否用 SRS 支付。</b>按产品说明，A 可用 SRS 一次交清（最低 $15,000），B 只有新币趸交才可用 SRS。SRS 保单的提取须按 SRS 规则，且不能设第二受保人。</li>
+      <li><b>这笔钱能放多久。</b>A 的保证价值要到第 15 年才超过已交保费，B 前 10 年有退保费用；应急金和近几年要用的钱应放在别处。</li>
+    </ol>
+    <p>两份合计的分销成本：第 5 年累计约 <b>$11,226</b>（A $3,600 + B $7,626），已含在保费和费用里。</p>
   </div>
 
   <div class="sub-head"><svg class="ic ic-md"><use href="#i-bulb"/></svg>两个方案分别对应什么需求</div>
