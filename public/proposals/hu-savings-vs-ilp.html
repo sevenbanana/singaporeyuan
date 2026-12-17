@@ -408,7 +408,7 @@ button{font-family:inherit}
 .inc3 small{font-size:11.5px;color:var(--muted)}
 .inc3 i{display:block;margin-top:6px;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--w),#EFE6D3 var(--w))}
 .cmp-price .b .s,.cmp-price .a .s{margin-top:4px}
-@media (max-width:760px){.scen,.inc3{grid-template-columns:1fr}.scen button{flex-direction:row;align-items:baseline;gap:8px}}
+@media (max-width:760px){.scen{grid-template-columns:1fr}.inc3{gap:6px}.inc3>div{padding:10px}.inc3 b{font-size:17px}.scen button{flex-direction:row;align-items:baseline;gap:8px}}
 
 .layers{display:flex;flex-direction:column;gap:6px}
 .ly{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
@@ -431,6 +431,48 @@ button{font-family:inherit}
 .check3 li{margin-bottom:4px}.check3 li b{color:var(--navy)}
 .check3 p{margin-top:6px;font-size:12px;color:var(--muted)}.check3 p b{color:var(--navy)}
 @media (max-width:760px){.ly summary{grid-template-columns:1fr;row-gap:2px}.ly .tag{grid-row:auto}.ly p{padding:0 14px 12px}}
+/* v2：精简图文 */
+.hero h1 .l2{font-size:.9em}
+.cmp-price .s .chip{display:inline-block;margin:6px 6px 0 0;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:1px 9px}
+.sub-head .hint{font-size:12px;font-weight:600;color:var(--muted)}
+.fine{margin-top:8px;font-size:11.5px;color:var(--muted)}
+.ct{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.cost-card,.stack-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.cbar{display:grid;grid-template-columns:110px minmax(0,1fr) 72px;gap:10px;align-items:center;margin:6px 0;font-size:12.5px}
+.cbar .k{color:var(--ink)}.cbar b{color:var(--navy);text-align:right}
+.trk{position:relative;height:12px;background:#F3ECDD;border-radius:999px}
+.cbar .trk i{display:block;height:100%;border-radius:999px}
+.cbar i.a{background:#2E4FA8}.cbar i.b{background:#B8862B}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--gold-tint-2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.chips small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.fund{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.alloc,.ffacts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.ar{display:grid;grid-template-columns:82px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:7px 0;font-size:12.5px}
+.ar .trk i{position:absolute;top:0;height:100%;border-radius:999px;background:#B8862B}
+.ar b{color:var(--navy);text-align:right}
+.alloc .cap{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.ffacts{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;align-content:center}
+.ffacts span{display:block;font-size:11.5px;color:var(--muted)}
+.ffacts b{font-size:19px;font-weight:800;color:var(--navy)}
+.stack-card{margin-top:12px}
+.stk{display:grid;grid-template-columns:40px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px}
+.stk .bar2{position:relative;display:flex;gap:2px;height:22px}
+.stk .bar2 i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;border-radius:4px;overflow:hidden;white-space:nowrap}
+.stk .bar2 .paid{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #6B6458}
+.stk b{color:var(--navy);text-align:right}
+.stack-card .legend i.dash{background:repeating-linear-gradient(90deg,#6B6458 0 5px,transparent 5px 9px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.duo>div,.risk4>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.duo .ic,.risk4 .ic{grid-row:1/3}
+.duo b,.risk4 b{font-size:13.5px;color:var(--navy)}
+.duo span,.risk4 span{font-size:12px;color:var(--muted)}
+.risk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.q3{display:flex;flex-direction:column;gap:8px}
+.q3>div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.65}
+.q3 b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:13px}
+.q3 em{font-style:normal;font-weight:800;color:var(--navy);margin-right:4px}
+@media (max-width:760px){.fund,.duo{grid-template-columns:1fr}.risk4{grid-template-columns:1fr 1fr}.cbar{grid-template-columns:92px minmax(0,1fr) 64px}.stk{grid-template-columns:34px minmax(0,1fr) 72px}}
 </style>
 </head>
 <body>
@@ -465,118 +507,127 @@ button{font-family:inherit}
     <polygon points="60,0 220,0 220,150" fill="#EFE3C8" opacity=".7"/>
     <polygon points="130,0 220,0 220,90" fill="#E4D3AE" opacity=".6"/>
   </svg>
-  <header class="hero"><h1><span>胡先生 · 储蓄与投资方案对比</span><span class="l2">$5 万一次交清的分红储蓄，对比每年 $1 万、交 5 年的投资相连保单</span></h1>
+  <header class="hero"><h1><span>胡先生 · 储蓄与投资方案对比</span><span class="l2">一份求稳，一份求增长</span></h1>
   <div class="meta"><span class="who"><svg class="ic" style="color:#fff"><use href="#i-user"/></svg>胡先生 · 29 岁 · 男 · 不吸烟</span><span><svg class="ic"><use href="#i-wallet"/></svg>预算 $5–10 万新币</span><span><svg class="ic"><use href="#i-doc"/></svg>计划书 · 2026.12.17</span><span><svg class="ic"><use href="#i-shield"/></svg>AIA Singapore</span></div></header>
 
   <div class="cmp-price">
-    <div class="a"><div class="t"><svg class="ic"><use href="#i-lock"/></svg>方案 A · 分红储蓄 · 一次交清</div>
-      <b class="num">$50,000<small>趸交</small></b>
-      <div class="s">AIA Smart Wealth Builder (II)（分红型储蓄险，Participating Endowment）<br>保证价值 + 非保证红利 · 保至 125 岁</div></div>
-    <div class="b"><div class="t"><svg class="ic"><use href="#i-trend"/></svg>方案 B · 投资相连 · 交 5 年</div>
-      <b class="num">$10,000<small>/ 年 × 5 年 = $50,000</small></b>
-      <div class="s">AIA Platinum Retirement Elite（投资相连保单，ILP）<br>100% 投入 AIA Adventurous Index Fund · 较高风险（Higher Risk）· 无保证价值</div></div>
+    <div class="a"><div class="t"><svg class="ic"><use href="#i-lock"/></svg>方案 A · 分红储蓄</div>
+      <b class="num">$50,000<small>一次交清</small></b>
+      <div class="s">AIA Smart Wealth Builder (II)<br><span class="chip">有保证价值</span><span class="chip">红利不保证</span></div></div>
+    <div class="b"><div class="t"><svg class="ic"><use href="#i-trend"/></svg>方案 B · 投资相连（ILP）</div>
+      <b class="num">$10,000<small>/ 年 × 5 年</small></b>
+      <div class="s">AIA Platinum Retirement Elite · Adventurous Index Fund<br><span class="chip">无保证价值</span><span class="chip">较高风险</span></div></div>
   </div>
-  <div class="tip"><svg class="ic"><use href="#i-bulb"/></svg><span>两者不是同一类产品：A 有<b>保证现金价值</b>，红利不保证；B 的账户价值<b>完全随基金涨跌</b>，可能低于已交保费。下面的数字都来自 AIA 计划书。</span></div>
 
   <div class="sub-head"><svg class="ic ic-md"><use href="#i-chart"/></svg>退保价值怎么走</div>
-  <p class="sec-sub">切换情景看三种演示结果。默认显示计划书中<b>较高的演示回报率</b>；所有情景都<b>不保证</b>，也不是回报的上下限。</p>
   <div class="scen" role="group" aria-label="演示情景">
     <button type="button" data-s="h" class="on" aria-pressed="true"><b>较高情景</b><small>A 4.25% · B 8%</small></button>
     <button type="button" data-s="l" aria-pressed="false"><b>较低情景</b><small>A 3.00% · B 4%</small></button>
     <button type="button" data-s="z" aria-pressed="false"><b>压力情景</b><small>A 只算保证 · B 0%</small></button>
   </div>
-
   <div class="chart-card">
     <div class="legend" id="legend"></div>
     <div class="chart-wrap" id="chartWrap"><svg id="chart" role="img" aria-label="两个方案退保价值随保单年度变化的折线图"></svg><div class="tt" id="tt" hidden></div></div>
-    <p class="chart-note">横轴为保单年度（括号内为年龄）。方案 B 的曲线按计划书主表，假设期间<b>不做任何提取</b>；若 50 岁起按月提取，账户价值会逐年减少，见下方“50 岁起每月提取”。</p>
+    <p class="chart-note">演示数字均不保证，也不是上下限 · B 假设不做提取 · 两边回报率口径不同（B 未扣基金管理费），不宜直接比百分比</p>
   </div>
-
   <div class="strip">
-    <div><svg class="ic"><use href="#i-lock"/></svg><div><span class="lb">方案 A 退保价值 ≥ 已交保费</span><b id="beA">—</b></div></div>
-    <div><svg class="ic"><use href="#i-trend"/></svg><div><span class="lb">方案 B 退保价值 ≥ 已交保费</span><b id="beB">—</b></div></div>
+    <div><svg class="ic"><use href="#i-lock"/></svg><div><span class="lb">A 回本（退保价值 ≥ 已交保费）</span><b id="beA">—</b></div></div>
+    <div><svg class="ic"><use href="#i-trend"/></svg><div><span class="lb">B 回本（退保价值 ≥ 已交保费）</span><b id="beB">—</b></div></div>
   </div>
 
-  <div class="sub-head"><svg class="ic ic-md"><use href="#i-cal"/></svg>关键年份一览</div>
-  <p class="sec-sub">单位：新币。两个方案已交保费最终都是 $50,000（B 在第 5 年交满）。<span id="scenLbl"></span></p>
-  <div class="tbl-wrap"><table class="mt num" id="mt"><thead><tr><th>保单年度<small>年龄</small></th><th>已交保费<small>A / B</small></th><th class="ca">方案 A 退保价值<small id="hA"></small></th><th class="cb">方案 B 退保价值<small id="hB"></small></th><th>A + B 合计<small>若两份都做</small></th></tr></thead><tbody></tbody></table></div>
-  <div class="tip"><svg class="ic"><use href="#i-scale"/></svg><span>两边的演示回报率<b>口径不同</b>：A 的 4.25% / 3.00% 是分红基金扣除投资费用后的回报率；B 的 8% / 4% / 0% 是<b>扣除基金管理费之前</b>的回报率。不能直接比较两个百分比的大小。</span></div>
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-cal"/></svg>关键年份 <small class="hint" id="scenLbl"></small></div>
+  <div class="tbl-wrap"><table class="mt num" id="mt"><thead><tr><th>保单年度<small>年龄</small></th><th>已交<small>A / B</small></th><th class="ca">A 退保价值<small id="hA"></small></th><th class="cb">B 退保价值<small id="hB"></small></th><th>A + B<small>两份都做</small></th></tr></thead><tbody></tbody></table></div>
 
   <div class="sub-head"><svg class="ic ic-md"><use href="#i-scale"/></svg>逐项对比</div>
   <div class="sumgrid num">
-    <div class="sg-row hd"><div class="sg-k"></div><div class="sg-v a"><svg class="ic"><use href="#i-lock"/></svg>A · Smart Wealth Builder (II) 趸交</div><div class="sg-v b"><svg class="ic"><use href="#i-trend"/></svg>B · Platinum Retirement Elite</div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-doc"/></svg></span><span>产品类型</span></div><div class="sg-v a"><b>分红型储蓄险</b><small>保费进入 AIA 分红基金，与其他保单共担风险，红利经平滑处理</small></div><div class="sg-v b"><b>投资相连保单（ILP）</b><small>保费买入基金单位，价值随基金净值变化；子基金不属于 Excluded Investment Product</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-coins"/></svg></span><span>缴费</span></div><div class="sg-v a"><b>一次交 $50,000</b><small>一次到位，之后没有缴费义务</small></div><div class="sg-v b"><b>每年 $10,000，交 5 年</b><small>不可调整保费；可另外追加（每次最低 $1,000，收 3%）</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-lock"/></svg></span><span>保证部分</span></div><div class="sg-v a"><b>有保证现金价值</b><small>第 15 年 $51,600 · 第 20 年 $56,000 · 第 40 年 $71,500；已宣告的复归红利也转为保证</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>有保底</span></div><div class="sg-v b"><b>没有</b><small>计划书“Guaranteed”栏全部为 0；不保本，可能亏损本金</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-chart"/></svg></span><span>风险等级</span></div><div class="sg-v a"><b>分红基金：债券约 60%、风险资产约 40%</b><small>2025 年底实际 63% / 37%；红利随基金表现调整</small></div><div class="sg-v b"><b>Higher Risk（较高风险）</b><small>股票 45–100%、债券 0–40%、商品 0–10%，主要通过 ETF 投资全球市场</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cash"/></svg></span><span>第 1 年退保拿回</span></div><div class="sg-v a"><b>$32,500（65%）</b><small>保证；第 1 天即有此保证退保价值</small></div><div class="sg-v b"><b>约 $3,379–$3,652（交了 $10,000）</b><small>首年保费扣 30% 保费费用，再扣 50% 退保费用（0%–8% 情景）</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-heart"/></svg></span><span>身故 / 末期疾病</span></div><div class="sg-v a"><b>保证至少 $52,500</b><small>取 105% 已交保费，或 101% 保证现金价值 + 红利，较高者；70 岁前另含全残保障；可设第二受保人</small></div><div class="sg-v b"><b>105% 账户价值</b><small>不保证；首 5 年意外身故额外赔已交保费的 50%；无全残保障</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><span>分销成本<br><small>含顾问佣金，已含在保费内</small></span></div><div class="sg-v a"><b>$3,600</b><small>占总保费 7.2%，一次性</small></div><div class="sg-v b"><b>第 5 年累计 $7,626</b><small>第 20 年累计 $10,606，第 40 年 $24,416（随账户价值持续产生）；追加保费另计 3.6%</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-scale"/></svg></span><span>主要费用</span></div><div class="sg-v a"><b>不单独收费</b><small>费用已计入保费，体现在红利和退保价值里；分红基金总费用率近 10 年平均 1.4%</small></div><div class="sg-v b"><b>多层费用</b><small>保费费用 30% / 20% / 10%（第 1–3 年）· 附加费用每年 2.5%（第 1–5 年）· 基金管理费每年 1.00%（上限 3%）· 退保费用 50% 起，第 11 年起为 0</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-gift"/></svg></span><span>奖励</span></div><div class="sg-v a"><b>复归红利 + 终期红利</b><small>均为非保证；复归红利一经宣告即保证</small></div><div class="sg-v b"><b>Power-up Bonus $1,250</b><small>第 10 年起每 5 年一次，前提是保费交齐；部分提取会按比例减少</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-clock"/></svg></span><span>退休提取</span></div><div class="sg-v a"><b>没有内置提取</b><small>可部分退保取现，保额和日后价值相应减少</small></div><div class="sg-v b"><b>50 岁起每月目标 $1,006</b><small>赎回基金单位支付，金额和年期不保证，账户归零则保单终止</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-swap"/></svg></span><span>灵活性</span></div><div class="sg-v a"><b>可部分退保</b></div><div class="sg-v b"><b>可追加、可换基金、可部分提取</b><small>提取每次最低 $1,000，提取后账户须留 $10,000；前 10 年收部分提取费用</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cal"/></svg></span><span>中途交不上</span></div><div class="sg-v a"><b>不适用</b><small>已一次交清</small></div><div class="sg-v b"><b>收保费假期费用</b><small>交满 5 期前停交，按年保费 35% / 年按月扣除；账户不足以扣费即失效</small></div></div>
-    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-shield"/></svg></span><span>冷静期</span></div><div class="sg-v same"><span class="eq">两方案相同</span><b>收到保单后 14 天</b><small>A 退回保费（扣体检等费用）；B 按退回当天基金价格调整后退还</small></div></div>
+    <div class="sg-row hd"><div class="sg-k"></div><div class="sg-v a"><svg class="ic"><use href="#i-lock"/></svg>A · 分红储蓄</div><div class="sg-v b"><svg class="ic"><use href="#i-trend"/></svg>B · 投资相连</div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-lock"/></svg></span><span>保证部分</span></div><div class="sg-v a"><b>有</b><small>第 15 年 $51,600 · 第 40 年 $71,500</small><span class="win"><svg class="ic"><use href="#i-check"/></svg>有保底</span></div><div class="sg-v b"><b>没有</b><small>可能亏损本金</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-chart"/></svg></span><span>投资方式</span></div><div class="sg-v a"><b>分红基金 · 债 60 / 风险资产 40</b><small>红利经平滑</small></div><div class="sg-v b"><b>全球指数 ETF · Higher Risk</b><small>随净值涨跌</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cash"/></svg></span><span>第 1 年退保</span></div><div class="sg-v a"><b>$32,500</b><small>交 $50,000 · 保证</small></div><div class="sg-v b"><b>$3,379–$3,652</b><small>交 $10,000</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-heart"/></svg></span><span>身故</span></div><div class="sg-v a"><b>至少 $52,500</b><small>保证 · 含 70 岁前全残 · 可设第二受保人</small></div><div class="sg-v b"><b>105% 账户价值</b><small>不保证 · 首 5 年意外加赔 50% 已交保费</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-gift"/></svg></span><span>奖励</span></div><div class="sg-v a"><b>复归 + 终期红利</b><small>不保证</small></div><div class="sg-v b"><b>Power-up Bonus $1,250</b><small>第 10 年起每 5 年 · 须交齐保费</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-clock"/></svg></span><span>退休提取</span></div><div class="sg-v a"><b>无内置</b><small>可部分退保</small></div><div class="sg-v b"><b>50 岁起目标 $1,006 / 月</b><small>不保证，见下方</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cal"/></svg></span><span>中途停交</span></div><div class="sg-v a"><b>不适用</b></div><div class="sg-v b"><b>收保费假期费用</b><small>交满 5 期前 · 年保费 35% / 年</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-shield"/></svg></span><span>冷静期</span></div><div class="sg-v same"><span class="eq">相同</span><b>14 天</b></div></div>
   </div>
 
-  <div class="sub-head"><svg class="ic ic-md"><use href="#i-cash"/></svg>方案 B：50 岁起每月提取 $1,006</div>
-  <p class="sec-sub">计划书补充演示：第 22 个保单年度（50 岁）起每月提取 <b>$1,006</b>（每年 $12,072），目标提 30 年。能领多久取决于基金表现：</p>
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-wallet"/></svg>费用</div>
+  <div class="cost-card num">
+    <div class="ct">分销成本（含顾问佣金，已含在保费内，不另收）</div>
+    <div class="cbar"><span class="k">A · 一次性</span><span class="trk"><i class="a" style="width:15%"></i></span><b>$3,600</b></div>
+    <div class="cbar"><span class="k">B · 至第 5 年</span><span class="trk"><i class="b" style="width:31%"></i></span><b>$7,626</b></div>
+    <div class="cbar"><span class="k">B · 至第 20 年</span><span class="trk"><i class="b" style="width:43%"></i></span><b>$10,606</b></div>
+    <div class="cbar"><span class="k">B · 至第 40 年</span><span class="trk"><i class="b" style="width:100%"></i></span><b>$24,416</b></div>
+    <div class="ct" style="margin-top:12px">B 的其他收费</div>
+    <div class="chips"><span>保费费用 30% → 20% → 10%<small>第 1–3 年</small></span><span>附加费用 2.5% / 年<small>第 1–5 年</small></span><span>基金管理费 1% / 年<small>上限 3%</small></span><span>退保费用 50% 起<small>第 11 年起为 0</small></span></div>
+    <p class="fine">A 不单独收费，费用已计入保费、体现在红利里。</p>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-cash"/></svg>B：50 岁起每月提取 $1,006，能领多久</div>
   <div class="inc3 num">
-    <div class="h"><span class="r">8% 演示</span><b>约 30 年</b><small>领到约 80 岁，账户余额 $320</small><i style="--w:100%"></i></div>
-    <div class="l"><span class="r">4% 演示</span><b>约 7 年</b><small>约 57 岁账户用完，保单终止</small><i style="--w:23%"></i></div>
-    <div class="z"><span class="r">0% 演示</span><b>约 3 年</b><small>约 53 岁账户用完，保单终止</small><i style="--w:10%"></i></div>
+    <div class="h"><span class="r">8% 演示</span><b>约 30 年</b><small>至约 80 岁</small><i style="--w:100%"></i></div>
+    <div class="l"><span class="r">4% 演示</span><b>约 7 年</b><small>约 57 岁用完</small><i style="--w:23%"></i></div>
+    <div class="z"><span class="r">0% 演示</span><b>约 3 年</b><small>约 53 岁用完</small><i style="--w:10%"></i></div>
   </div>
-  <div class="tip"><svg class="ic"><use href="#i-bulb"/></svg><span>每月 $1,006 是<b>目标金额，不是保证收入</b>。临近和进入提取期时，计划书提示可考虑转到股票比例较低的基金，以降低波动（需另行申请）。</span></div>
+  <p class="fine">目标金额，不是保证收入；账户归零保单即终止。</p>
 
-  <div class="sub-head"><svg class="ic ic-md"><use href="#i-trend"/></svg>投资标的：AIA Adventurous Index Fund</div>
-  <div class="stat4 num">
-    <div><span class="lb">成立</span><b>2024.10</b><small>历史不足 2 年</small></div>
-    <div><span class="lb">基金管理费</span><b>1.00% / 年</b><small>上限 3%；2025 年费用率 1.06%</small></div>
-    <div><span class="lb">风险分类</span><b>Higher Risk</b><small>不保本，无担保人</small></div>
-    <div><span class="lb">过往表现（至 2025.12.31）</span><b>1 年 13.42%</b><small>成立以来年化 13.18%</small></div>
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-trend"/></svg>B 的投资标的：Adventurous Index Fund</div>
+  <div class="fund">
+    <div class="alloc num" aria-label="资产配置范围">
+      <div class="ar"><span class="k">股票 ETF</span><span class="trk"><i style="left:45%;width:55%"></i></span><b>45–100%</b></div>
+      <div class="ar"><span class="k">债券 ETF</span><span class="trk"><i style="left:0;width:40%"></i></span><b>0–40%</b></div>
+      <div class="ar"><span class="k">商品 / 黄金</span><span class="trk"><i style="left:0;width:10%"></i></span><b>0–10%</b></div>
+      <div class="ar"><span class="k">现金</span><span class="trk"><i style="left:0;width:5%"></i></span><b>0–5%</b></div>
+      <small class="cap">配置范围 · 标普 500、欧洲、日本、亚洲等指数 ETF</small>
+    </div>
+    <div class="ffacts num">
+      <div><span>成立</span><b>2024.10</b></div>
+      <div><span>管理费</span><b>1.00%</b></div>
+      <div><span>1 年回报（至 2025 底）</span><b>13.42%</b></div>
+      <div><span>风险</span><b>较高</b></div>
+    </div>
   </div>
-  <div class="why-grid">
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-chart"/></svg></span><div><b>投资什么</b><span>被动指数 ETF 组合：标普 500、欧洲 Stoxx 600、日经 225、MSCI 亚洲（日本除外）等股票 ETF，美国长期国债、全球企业债、美元高收益债 ETF，以及商品与黄金 ETF。单只底层基金不超过 30%。</span></div></div>
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-scale"/></svg></span><div><b>8% 是怎么来的</b><span>计划书说明：8% 是按基准指数（彭博全球综合企业债指数 + MSCI World 净回报指数，按目标配置组合）的<em>历史表现</em>计算。基金说明书同时注明该基金<em>不以基准为管理参照</em>，实际回报可能与此有明显差别。</span></div></div>
-  </div>
-  <p class="sec-sub" style="margin-top:10px">过往表现不代表未来表现。基金成立时间短，一年期数据不足以反映完整市场周期。</p>
-
-  <div class="sub-head"><svg class="ic ic-md"><use href="#i-lock"/></svg>需要了解的风险</div>
-  <div class="why-grid">
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-clock"/></svg></span><div><b>提早退保损失大</b><span>A 保证价值要到<em>第 15 年</em>才超过已交保费；B 前 10 年有退保费用，第 1 年退保只拿回约三分之一。两者都是长期安排。</span></div></div>
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-chart"/></svg></span><div><b>市场波动</b><span>B 的账户价值可能在任何时候低于已交保费，短期可能大幅涨跌；底层资产涉及多种货币，有汇率风险。</span></div></div>
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-gift"/></svg></span><div><b>红利不保证</b><span>A 的复归红利、终期红利由 AIA 每年按分红基金表现决定，市况差时可能大幅下调；终期红利随时可调整。</span></div></div>
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-cal"/></svg></span><div><b>5 年缴费承诺</b><span>B 需连续 5 年每年交 $10,000。交满 5 期前停交会产生保费假期费用（年保费的 35% / 年），并失去 Power-up Bonus。</span></div></div>
-  </div>
+  <p class="fine">8% 演示率按基准指数历史表现计算，基金本身不以基准为管理参照；成立不足 2 年，过往表现不代表未来。</p>
 
   <div class="sub-head"><svg class="ic ic-md"><use href="#i-scale"/></svg>放进整体配置里的位置</div>
-  <p class="sec-sub">这两份不是用来替代已有的存款、基金或债券，而是在整体资产里<b>补上原本没有的那一块结构</b>。点开每一层看它的作用：</p>
   <div class="layers" role="list">
-    <details class="ly l1" role="listitem"><summary><span class="tag">随时可用</span><b>现金 · 存款</b><small>应急金、近期开支</small></summary><p>流动性最高，也最容易被临时挪用。MoneySense 建议预留至少 3–6 个月开支作应急金，这部分不建议拿来买保单。</p></details>
-    <details class="ly l2" role="listitem"><summary><span class="tag">增长 · 可随时卖出</span><b>已有投资：基金 · 股票 · 债券</b><small>流动、波动，由自己决定买卖</small></summary><p>灵活度高，但没有合同承诺的最低价值，买卖时点和持有纪律全靠自己。</p></details>
-    <details class="ly l3" role="listitem" open><summary><span class="tag ta">保证 · 长期锁定</span><b>方案 A · 分红储蓄 $50,000</b><small>合同写明的保证现金价值 + 平滑后的红利</small></summary><p>补的是“确定性”：保证现金价值第 15 年起超过已交保费，到第 40 年为 $71,500；红利经分红基金平滑，不直接跟着市场每天涨跌。代价是前 15 年流动性差，提早退保会亏。</p></details>
-    <details class="ly l4" role="listitem"><summary><span class="tag tb">增长 · 退休提取</span><b>方案 B · 指数投资保单 $10,000 × 5 年</b><small>全球指数 ETF + 退休按月提取机制</small></summary><p>底层是标普 500、欧洲、日本、亚洲等指数 ETF，<b>和已有的指数基金投资会有重叠</b>。B 多出来的是保单结构：50 岁起按月提取、5 年缴费的纪律、105% 账户价值的身故赔付；代价是比直接买 ETF 多出保费费用、附加费用、退保费用和分销成本（见上方逐项对比）。</p></details>
-  </div>
-  <div class="why-grid" style="margin-top:12px">
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-lock"/></svg></span><div><b>A 补的是“写进合同的确定性”</b><span>保证现金价值和已宣告的复归红利不随市场下跌而减少。在压力情景下（A 只算保证、B 0% 演示），两份合计第 20 年约 <em>$93,890</em>、第 30 年约 <em>$101,156</em>，已交 $100,000。注意 0% 不是最差情况，B 仍可能亏损，这不是保本。</span></div></div>
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-trend"/></svg></span><div><b>B 补的是“结构”，不是独特的资产</b><span>投资标的本身和指数基金接近；选择 B，是为了退休提取机制、缴费纪律和身故赔付，并为此支付更多费用。如果只看投资回报，直接持有 ETF 的成本更低，这一点需要放在一起比较。</span></div></div>
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-clock"/></svg></span><div><b>两份钱分管不同时间段</b><span>A 一次交清后就开始积累，B 分 5 年投入；50 岁起 B 按月提取作为现金流，A 不动、继续积累，作为更后期的储备。各自的数字都不保证，A 的保证部分除外。</span></div></div>
-    <div class="explain"><span class="ico"><svg class="ic ic-lg"><use href="#i-heart"/></svg></span><div><b>为家庭变化留位置</b><span>A 可指定配偶或未满 16 岁的子女为第二受保人，受保人身故后保单可继续，不必结算（以 AIA 审核为准；已指定受益人、设立信托或用 SRS 购买时不能设第二受保人）。B 没有这项安排。</span></div></div>
-  </div>
-  <div class="check3">
-    <h4><svg class="ic ic-md"><use href="#i-check"/></svg>定方案之前先确认的三件事</h4>
-    <ol>
-      <li><b>未来是否可能移居海外。</b>若日后成为其他国家（例如美国）的税务居民，持有新加坡储蓄型或投资型保单可能有不同的税务处理，建议先咨询税务顾问。方案 B 的产品另有美元版本可选。</li>
-      <li><b>是否用 SRS 支付。</b>按产品说明，A 可用 SRS 一次交清（最低 $15,000），B 只有新币趸交才可用 SRS。SRS 保单的提取须按 SRS 规则，且不能设第二受保人。</li>
-      <li><b>这笔钱能放多久。</b>A 的保证价值要到第 15 年才超过已交保费，B 前 10 年有退保费用；应急金和近几年要用的钱应放在别处。</li>
-    </ol>
-    <p>两份合计的分销成本：第 5 年累计约 <b>$11,226</b>（A $3,600 + B $7,626），已含在保费和费用里。</p>
+    <details class="ly l1" role="listitem"><summary><span class="tag">随时可用</span><b>现金 · 存款</b><small>应急金 3–6 个月开支</small></summary><p>流动性最高，不建议拿来买保单。</p></details>
+    <details class="ly l2" role="listitem"><summary><span class="tag">增长 · 可随时卖</span><b>已有投资</b><small>基金 · 股票 · 债券</small></summary><p>灵活，但没有合同保底，持有纪律靠自己。</p></details>
+    <details class="ly l3" role="listitem" open><summary><span class="tag ta">保证 · 长期锁定</span><b>A · 分红储蓄 $50,000</b><small>补“确定性”</small></summary><p>保证价值第 15 年起超过已交保费；红利经平滑。代价：前 15 年流动性差。</p></details>
+    <details class="ly l4" role="listitem"><summary><span class="tag tb">增长 · 退休提取</span><b>B · 指数投资保单 $10,000 × 5</b><small>补“结构”</small></summary><p>标的和指数基金<b>有重叠</b>；多出的是退休提取、缴费纪律和身故赔付，代价是比直接买 ETF 多几层费用。</p></details>
   </div>
 
-  <div class="sub-head"><svg class="ic ic-md"><use href="#i-bulb"/></svg>两个方案分别对应什么需求</div>
-  <div class="sum-line"><div class="a"><svg class="ic" style="color:var(--navy)"><use href="#i-lock"/></svg><span><b>方案 A 更贴近：</b>希望有保证的最低价值；接受前 15 年流动性差；能一次拿出 $5 万闲钱、长期不动；看重身故保障和可指定第二受保人的传承安排</span></div><div class="b"><svg class="ic"><use href="#i-trend"/></svg><span><b>方案 B 更贴近：</b>投资年期 20 年以上，能承受较大波动甚至本金亏损；未来 5 年收入稳定、能按时交费；希望 50 岁后有一笔随市场表现变化的提取</span></div></div>
-  <p class="sec-sub" style="margin-top:10px">预算 $5–10 万：只做 A 或只做 B 都在 $5 万；两个都做合计 $10 万（A 一次 $5 万 + B 每年 $1 万），其中只有 A 的部分有保证价值。是否合适，要结合完整的财务需求分析（应急金、现有保障、收入稳定性）和风险承受能力来定；ILP 购买前也会按 MAS 规定完成相应的客户评估程序。</p>
+  <div class="stack-card num">
+    <div class="ct">两份合计 · 第 20 年末由什么组成（已交 $100,000）</div>
+    <div class="legend"><span><i style="background:#2E4FA8"></i>A 保证</span><span><i style="background:#7B93D6"></i>A 红利（不保证）</span><span><i style="background:#B8862B"></i>B 账户（不保证）</span><span><i class="dash"></i>已交 $100,000</span></div>
+    <div class="stk" data-g="56000" data-n="43749" data-b="142597"><span class="k">较高</span></div>
+    <div class="stk" data-g="56000" data-n="20995" data-b="73812"><span class="k">较低</span></div>
+    <div class="stk" data-g="56000" data-n="0" data-b="37890"><span class="k">压力</span></div>
+    <p class="fine">保证部分在三种情景下都是 $56,000；压力情景合计约 $93,890。0% 不是最差情况，这不是保本。</p>
+  </div>
+
+  <div class="duo">
+    <div><svg class="ic ic-lg"><use href="#i-clock"/></svg><b>分管不同时间段</b><span>50 岁起 B 提取作现金流，A 不动继续积累</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-heart"/></svg><b>为家庭变化留位置</b><span>A 可设配偶或未满 16 岁子女为第二受保人，保单可延续</span></div>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-lock"/></svg>主要风险</div>
+  <div class="risk4">
+    <div><svg class="ic ic-lg"><use href="#i-clock"/></svg><b>提早退保亏损</b><span>A 15 年、B 10 年内</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-chart"/></svg><b>市场波动</b><span>B 可低于本金 · 含汇率</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-gift"/></svg><b>红利不保证</b><span>A 市况差时可下调</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-cal"/></svg><b>5 年缴费承诺</b><span>B 停交有费用</span></div>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-check"/></svg>定方案前先确认</div>
+  <div class="q3">
+    <div><b>1</b><span><em>未来是否移居海外？</em>成为他国税务居民后，保单税务处理可能不同，先问税务顾问；B 有美元版。</span></div>
+    <div><b>2</b><span><em>用不用 SRS？</em>A 可用 SRS 一次交清（最低 $15,000），但不能设第二受保人。</span></div>
+    <div><b>3</b><span><em>钱能放多久？</em>应急金和近几年要用的钱不放这里。</span></div>
+  </div>
+
+  <div class="sum-line" style="margin-top:14px"><div class="a"><svg class="ic" style="color:var(--navy)"><use href="#i-lock"/></svg><span><b>A 适合：</b>要保底 · 能放 15 年以上 · 看重传承</span></div><div class="b"><svg class="ic"><use href="#i-trend"/></svg><span><b>B 适合：</b>投资 20 年以上 · 能承受亏损 · 5 年收入稳定</span></div></div>
+  <p class="fine">是否合适须结合完整的财务需求分析；ILP 购买前会按 MAS 规定完成客户评估程序。</p>
 
   <div class="cta">
     <div style="position:relative;z-index:1">
@@ -685,7 +736,7 @@ function render(){
  document.getElementById('beA').innerHTML=ba?`第 ${ba} 年末<small>${AGE0+ba} 岁 · ${L[0]}</small>`:'演示期内未达到';
  document.getElementById('beB').innerHTML=bb?`第 ${bb} 年末<small>${AGE0+bb} 岁 · ${L[1]}</small>`:`演示期内未达到<small>${L[1]} · 至第 40 年 ${f(ib[ib.length-1])}</small>`;
  document.getElementById('hA').textContent=L[0];document.getElementById('hB').textContent=L[1]+'，不提取';
- document.getElementById('scenLbl').textContent='当前：'+L[2]+(s==='z'?'——A 只计保证现金价值，B 假设基金零回报。':'。');
+ document.getElementById('scenLbl').textContent='· '+L[2];
  document.querySelector('#mt tbody').innerHTML=ROWS.map(y=>{const a=at(PY,pa,y),b=at(IY,ib,y);
   const cls=v=>v<50000?' class="lo"':'';
   return `<tr><td>第 ${y} 年<small>${AGE0+y} 岁</small></td><td>$50,000 / ${f(paidB(y))}</td><td${cls(a)}>${f(a)}<small>${Math.round(a/500)}%</small></td><td${b<paidB(y)?' class="lo"':''}>${f(b)}<small>${Math.round(b/paidB(y)*100)}%</small></td><td>${f(a+b)}<small>已交 ${f(50000+paidB(y))}</small></td></tr>`;}).join('');
@@ -696,5 +747,12 @@ document.querySelectorAll('.scen button').forEach(b=>b.addEventListener('click',
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120);});
 render();
 }
+</script>
+<script>
+{const MAX=242346,f=v=>'$'+Math.round(v).toLocaleString('en-US');
+document.querySelectorAll('.stk').forEach(r=>{const g=+r.dataset.g,n=+r.dataset.n,b=+r.dataset.b,t=g+n+b;
+ const seg=(v,c,lab)=>v?`<i style="width:${v/MAX*100}%;background:${c}" title="${lab} ${f(v)}">${'$'+Math.round(v/1000)+'k'}</i>`:'';
+ r.insertAdjacentHTML('beforeend',`<span class="bar2">${seg(g,'#2E4FA8','A 保证')}${seg(n,'#7B93D6','A 红利')}${seg(b,'#B8862B','B 账户')}<span class="paid" style="left:${100000/MAX*100}%"></span></span><b>${f(t)}</b>`);});
+function fit(){document.querySelectorAll('.stk .bar2 i').forEach(i=>{i.style.color=i.scrollWidth>i.clientWidth+1?'transparent':'';});}fit();addEventListener('resize',fit);}
 </script>
 </body></html>
