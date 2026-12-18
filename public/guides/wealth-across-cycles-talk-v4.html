@@ -2054,6 +2054,26 @@ html.light .ixn b{color:var(--l-ink)}
 html.light .ixn p{color:var(--l-sub)}
 html.deck .ixn b{font-size:16px}
 html.deck .ixn p{font-size:15px}
+
+/* v4：MAS 三档演示回报（0% / 4% / 8%） */
+.plan-body.ex2{position:relative}
+.mas-row{position:absolute;right:0;top:-4px;display:flex;align-items:center;gap:10px}
+.mas-row .toggle,.mas-th .toggle{margin:0}
+.mas-lab{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:#C3D3E0}
+.mas-tg button{padding:6px 12px;font-size:.8rem}
+.mas-th{text-align:left;vertical-align:bottom}
+.mas-th .mas-lab{display:block;margin-bottom:6px;font-size:.7rem}
+.mas-th .mas-tg button{padding:5px 10px}
+.mc .na{font-size:.95rem;color:#8FA3B6}
+.mas3{margin-top:10px;display:grid;gap:4px;font-size:.84rem;font-variant-numeric:tabular-nums}
+.mas3>div{display:grid;grid-template-columns:4.2em 1fr 1fr;gap:8px;align-items:baseline}
+.mas3 .mh span{font-size:.72rem;color:#8A6416;font-weight:700}
+.mas3 b{color:#8A6416}
+.story li:not(.on) .mas3{display:none}
+html.light .mas-lab{color:var(--l-sub)}
+html.deck .mas-lab{font-size:14px}
+html.deck .mas-tg button{font-size:14px}
+html.deck .mas3{font-size:15px}
 </style>
 <style>.deckbar a{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:999px;color:var(--paper);text-decoration:none;font-weight:600}.deckbar a:hover{background:rgba(244,238,225,.1)}html.light .deckbar a{color:inherit}</style>
 </head>
@@ -2682,7 +2702,7 @@ body.locked #pwGate{display:flex}
     <h2 class="h-sec rise" style="--d:.06s">指数型策略 INDEX：不挑个股，用 ETF 买下全球主要市场</h2>
     <div class="rule rise" style="--d:.1s"></div>
     <div class="gkpi ikpi rise" style="--d:.12s">
-      <div class="gk main"><span>年度管理费</span><b>1.00%</b><small>本场三只里最低 · ELITE 1.45% · GAIF 1.50%</small></div>
+      <div class="gk main"><span>年度管理费</span><b>1.00%</b><small>三只里最低 · ELITE 1.45% · GAIF 1.50%</small></div>
       <div class="gk"><span>近 1 年</span><b>+16.62%</b></div>
       <div class="gk"><span>2025 全年</span><b>+13.42%</b></div>
       <div class="gk"><span>2026 年至今</span><b>+10.72%</b></div>
@@ -2694,18 +2714,18 @@ body.locked #pwGate{display:flex}
         <svg id="ch-index-mix" viewBox="0 0 320 320" role="img" aria-label="AIA Adventurous Index Fund 按地区分布：美国约 61.7%、欧洲约 14.4%、亚洲约 14.7%、其他市场与现金约 9.1%"></svg>
       </div>
       <div class="gfunds">
-        <div class="gf ix" data-i="0"><div class="gf__top"><i style="background:#8DB9E2"></i><b>美国</b><span class="gf__rg">标普 500</span><em>61.7%</em></div><h4>四只标普 500 ETF + 纳斯达克 100</h4><p>Vanguard、iShares、SPDR、Xtrackers 四家的标普 500 ETF 合计约 60%。同一个指数分给不同发行商，方便大额资金进出。</p></div>
-        <div class="gf ix" data-i="1"><div class="gf__top"><i style="background:#5F93C6"></i><b>欧洲</b><span class="gf__rg">Stoxx 600</span><em>14.4%</em></div><h4>欧洲 600 家公司 + 工业板块</h4><p>Amundi Stoxx Europe 600 约 12.9%，覆盖欧洲大中小型公司；另配欧洲工业板块 ETF 约 1.5%。</p></div>
-        <div class="gf ix" data-i="2"><div class="gf__top"><i style="background:#C9DCEE"></i><b>亚洲</b><span class="gf__rg">含日本</span><em>14.7%</em></div><h4>亚洲（除日本）+ 日本</h4><p>MSCI 亚洲除日本约 8.3%、新兴亚洲约 1.6%；日本 MSCI Japan 约 4.2%、东证银行指数约 0.6%。</p></div>
-        <div class="gf ix" data-i="3"><div class="gf__top"><i style="background:#D6A94C"></i><b>其他</b><span class="gf__rg">多市场</span><em>9.1%</em></div><h4>加拿大、全球、澳洲、新加坡、现金</h4><p>加拿大约 2.9%、全球 ACWI 约 2.7%、澳洲约 1.4%、海峡时报指数约 1.1%，现金约 1%。</p></div>
+        <div class="gf ix" data-i="0"><div class="gf__top"><i style="background:#8DB9E2"></i><b>美国</b><span class="gf__rg">标普 500</span><em>61.7%</em></div><h4>四只标普 500 ETF + 纳斯达克 100</h4><p>Vanguard、iShares、SPDR、Xtrackers 四只标普 500 ETF 合计约 60%。</p></div>
+        <div class="gf ix" data-i="1"><div class="gf__top"><i style="background:#5F93C6"></i><b>欧洲</b><span class="gf__rg">Stoxx 600</span><em>14.4%</em></div><h4>欧洲 600 家公司 + 工业板块</h4><p>Stoxx Europe 600 约 12.9%，欧洲工业板块约 1.5%。</p></div>
+        <div class="gf ix" data-i="2"><div class="gf__top"><i style="background:#C9DCEE"></i><b>亚洲</b><span class="gf__rg">含日本</span><em>14.7%</em></div><h4>亚洲（除日本）+ 日本</h4><p>亚洲除日本约 9.9%，日本约 4.8%。</p></div>
+        <div class="gf ix" data-i="3"><div class="gf__top"><i style="background:#D6A94C"></i><b>其他</b><span class="gf__rg">多市场</span><em>9.1%</em></div><h4>加拿大、全球、澳洲、新加坡</h4><p>各约 1–3%，另有现金约 1%。</p></div>
       </div>
     </div>
     <div class="ixnotes rise" style="--d:.2s">
-      <div class="ixn"><b>指数是工具，不是只买一个指数</b><p>章程允许股票 45–100%、债券 0–40%、商品与黄金 0–10%、现金 0–5%，由 AIA 投资团队按宏观判断调整；目前几乎全部放在股票 ETF。</p></div>
-      <div class="ixn"><b>记录还短，也跌过</b><p>2024 年底才成立。2025 年 2 月到 4 月回撤约 15.7%，约 5 个月收复；成立以来的年化数字赶上的是一段上涨，不宜直接和 ELITE 的七年记录比大小。</p></div>
-      <div class="ixn"><b>和 ELITE 有重叠</b><p>标普 500 前排的科技龙头，ELITE 也重仓。两只一起配置时，美国大型科技股的比重会叠加。</p></div>
+      <div class="ixn"><b>指数是工具</b><p>可配股票 45–100%、债券 0–40%、商品黄金 0–10%，目前几乎全在股票。</p></div>
+      <div class="ixn"><b>记录还短，也跌过</b><p>2024 年底成立；2025 年初回撤约 15.7%，约 5 个月收复。</p></div>
+      <div class="ixn"><b>和 ELITE 有重叠</b><p>两只都重仓美国科技龙头，一起配置时比重会叠加。</p></div>
     </div>
-    <p class="src rise">表现取自 AIA 官网买入价（2026 年 9 月 14 日，新币、买入价对买入价），2025 全年与 AIA Investment Fund Summary（2026 年 4 月版，截至 2025 年 12 月 31 日）一致。地区分布与底层 ETF 权重取自基金 2026 年 7 月月报（截至 7 月 31 日），按 ETF 跟踪市场归类、四舍五入；基金规模同出自该月报。配置范围取自 Investment Fund Summary；该基金不以任何基准为管理参照。最大回撤由本页按官网每日买入价计算，非官方披露数字。ELITE、GAIF 管理费为各自基金资料所列年度管理费。基金只接受现金，不接受 SRS。风险分级 Higher Risk；过往表现不代表未来，基金价值可升可跌，可能损失本金。</p>
+    <p class="src rise">表现：AIA 官网买入价，截至 2026.09.14，新币、买入价对买入价。地区与 ETF 权重、基金规模：基金 2026 年 7 月月报，按跟踪市场归类、四舍五入。配置范围：Investment Fund Summary（2026 年 4 月版），基金不以基准为管理参照。回撤由本页按官网每日价格计算。只接受现金，不接受 SRS。风险分级 Higher Risk；过往表现不代表未来，可能损失本金。</p>
   </div>
 </section>
 
@@ -2752,6 +2772,7 @@ body.locked #pwGate{display:flex}
       </div>
     </div>
     <div class="plan-body ex2 rise" style="--d:.08s">
+      <div class="mas-row"><span class="mas-lab">演示回报</span><span class="toggle tg-dark mas-tg" id="ex2Tg" role="group" aria-label="切换演示回报"><button type="button" data-r="d" class="on">7% 分红领取</button><button type="button" data-r="8">8%</button><button type="button" data-r="4">4%</button><button type="button" data-r="0">0%</button></span></div>
       <p class="plan-prem">年保费 <b>S$150,000</b> × 2年 = <b>S$300,000</b><small>身故赔付已缴保费与保单价值两者较高者*</small></p>
       <div class="plan-info card card--dark">
         <div>
@@ -2791,7 +2812,7 @@ body.locked #pwGate{display:flex}
       </div>
       <div class="plan-free-row" data-k="5"><div></div><div class="plan-free">第 8 年起没有补充费和退保费，随时可以按需提取现金价值（保单 100 岁到期）</div></div>
     </div>
-    <p class="src rise" style="margin-top:12px">* 示意，非保证：时间轴上方的金额 = 当时的保单价值 + 累计已领的分红，只用来看累计结果，不是账户里还有的钱。以上为演示：假设除了分红，没有其他现金价值提取；基金 0 增长、分红率 7% 不变，分红按已缴保费的 7% 估算，保单价值按已缴保费 S$30 万计，未计入迎新红利、投资红利、表现奖金和前 7 年补充费的影响。分红非保证；Welcome Bonus 按 2026 Q4 促销档位。身故赔付为已缴保费（扣除提取）与保单价值两者较高者。具体以 AIA 正式产品资料及 BI 为准。</p>
+    <p class="src rise" style="margin-top:12px">* 示意，非保证：时间轴上方的金额 = 当时的保单价值 + 累计已领的分红，只用来看累计结果，不是账户里还有的钱。以上为演示：假设除了分红，没有其他现金价值提取；基金 0 增长、分红率 7% 不变，分红按已缴保费的 7% 估算，保单价值按已缴保费 S$30 万计，未计入迎新红利、投资红利、表现奖金和前 7 年补充费的影响。分红非保证；Welcome Bonus 按 2026 Q4 促销档位。身故赔付为已缴保费（扣除提取）与保单价值两者较高者。具体以 AIA 正式产品资料及 BI 为准。<span id="ex2Pi"> 切到 8% / 4% / 0%：按 MAS / LIA 计划书演示要求的三档投资回报（扣基金管理费 1.5% 之前），按 AIA 计划书（PI）口径估算，分红再投资、不领取，已计补充费、各项红利和保障费用，不含 Q4 限时加送；与 PWV 方案生成器同一算法，实际以客户本人的 PI 为准。0% 时保单价值约 84 岁降至 0、保单终止。如每年领取分红，保单价值会更低。</span></p>
   </div>
 </section>
 
@@ -2812,19 +2833,19 @@ body.locked #pwGate{display:flex}
       <div class="exa-side">
         <div class="card card--dark exa-card rise" style="--d:.2s">
           <table class="exa-tab" id="exaTab">
-            <thead><tr><th></th><th class="a">现在开始领<small>需要这笔收入</small></th><th class="b">退休再领<small>目前不需要，先累积</small></th></tr></thead>
+            <thead><tr><th class="mas-th"><span class="mas-lab">退休再领 · 演示回报</span><span class="toggle tg-dark mas-tg" id="ex5Tg" role="group" aria-label="切换退休再领的演示回报"><button type="button" data-r="8" class="on">8%</button><button type="button" data-r="4">4%</button><button type="button" data-r="0">0%</button></span></th><th class="a">现在开始领<small>需要这笔收入</small></th><th class="b">退休再领<small>目前不需要，先累积</small></th></tr></thead>
             <tbody>
               <tr><td>65 岁前每年派息</td><td class="a">S$21,000<small>第 5 年起</small></td><td class="b" data-k="1">不领<small>先滚存</small></td></tr>
-              <tr><td>65 岁时保单价值</td><td class="a">S$300,000</td><td class="b" data-k="1">S$1,211,700</td></tr>
+              <tr><td>65 岁时保单价值</td><td class="a">S$300,000</td><td class="b" data-k="1" id="ex5V">S$1,211,700</td></tr>
               <tr><td>65 岁前已领派息</td><td class="a">S$504,000<small>26 年</small></td><td class="b" data-k="1">S$0</td></tr>
-              <tr class="hi"><td>65 岁起每年派息</td><td class="a">S$21,000</td><td class="b" data-k="2">S$84,819<small>S$7,068 / 月</small></td></tr>
+              <tr class="hi"><td>65 岁起每年派息</td><td class="a">S$21,000</td><td class="b" data-k="2" id="ex5D">S$84,819<small>S$7,068 / 月</small></td></tr>
             </tbody>
           </table>
         </div>
         <p class="exa-say rise" id="exaSay" style="--d:.26s"></p>
       </div>
     </div>
-    <p class="src rise">示意，非保证。现在开始领：GAIF 假设基金 0 增长、分红率 7%，分红按已缴保费的 7% 估算，保单价值按已缴保费 S$30 万计，未计入迎新红利、投资红利和前 7 年补充费的影响。退休再领：40–65 岁 ELITE 按 PWV 3.0 BI 8% 假设回报（已扣所有费用，含基本迎新红利；Q4 加送只加本金、不计增值），65 岁转 GAIF 后假设基金 0 增长、分红率 7%。两条路都未计第 8 年起每年 0.4% 表现奖金（BI 期间除外），偏保守。具体以 AIA 正式产品资料及 BI 为准。</p>
+    <p class="src rise">示意，非保证。现在开始领：GAIF 假设基金 0 增长、分红率 7%，分红按已缴保费的 7% 估算，保单价值按已缴保费 S$30 万计，未计入迎新红利、投资红利和前 7 年补充费的影响。退休再领：40–65 岁 ELITE 按 PWV 3.0 BI 8% 假设回报（已扣所有费用，含基本迎新红利；Q4 加送只加本金、不计增值），65 岁转 GAIF 后假设基金 0 增长、分红率 7%。两条路都未计第 8 年起每年 0.4% 表现奖金（BI 期间除外），偏保守。退休再领切到 4% / 0%：按 MAS / LIA 三档演示回报，用 PWV 方案生成器同一算法按计划书（PI）口径估算（扣基金管理费之前，已计补充费、红利和保障费用），左图仍为 8%；回报低于 7% 派息率时，转 GAIF 后保单价值会逐年减少，派息随之下降。具体以 AIA 正式产品资料及 BI 为准。</p>
   </div>
 </section>
 
@@ -2869,7 +2890,7 @@ body.locked #pwGate{display:flex}
         <div class="scroller scroller--wide"><svg id="ch-case1" viewBox="0 0 720 520" role="img" aria-label="陈先生 40 到 70 岁，GAIF 派息第 2 年起折合每月约 1,750，高于每月 1,500 的生活费；第一年派息约 875，差额由应急金补；假设 45 岁被裁"></svg></div>
       </div>
     </div>
-    <p class="src rise">示意，非保证；家庭情境示例，人物与情节为虚构并已简化。金额为每月到手金额，未按通胀折算；生活费不含房贷（房贷由国内租金支付）。PWV 3.0（2 年缴，年缴 S$150,000 以上档位：迎新红利 2% + 3%，2026 Q4 第 1 年另送 4%）；GAIF 假设基金 0 增长、分红率 7%，分红按已缴保费的 7% 估算（未计入迎新红利、投资红利和前 7 年补充费的影响），按季派发，图中为月均。前 7 年提前退出有成本。具体以 AIA 正式产品资料及 BI 为准。</p>
+    <p class="src rise">示意，非保证；家庭情境示例，人物与情节为虚构并已简化。金额为每月到手金额，未按通胀折算；生活费不含房贷（房贷由国内租金支付）。PWV 3.0（2 年缴，年缴 S$150,000 以上档位：迎新红利 2% + 3%，2026 Q4 第 1 年另送 4%）；GAIF 假设基金 0 增长、分红率 7%，分红按已缴保费的 7% 估算（未计入迎新红利、投资红利和前 7 年补充费的影响），按季派发，图中为月均。同一方案按 MAS / LIA 三档演示回报（分红再投资、不领取，PI 口径估算）：65 岁时保单价值 8% 约 S$138 万、4% 约 S$52 万、0% 约 S$18 万（约 84 岁降至 0），详见前面 2 年缴示例。前 7 年提前退出有成本。具体以 AIA 正式产品资料及 BI 为准。</p>
   </div>
 </section>
 
@@ -2904,7 +2925,7 @@ body.locked #pwGate{display:flex}
     <div class="split story-split">
       <ol class="story rise" style="--d:.14s">
         <li data-k="0"><span class="st-age">35–39 岁</span><h4>每月留 S$3,500，留 5 年</h4><p>共 S$21 万，放进 PWV 3.0 5 年缴，先投增长型 ELITE。五年交完就不用再交，继续持有，每年一起检查进度。</p></li>
-        <li data-k="1"><span class="st-age">55 岁</span><h4>转成分红，补上这十年</h4><p>按 BI 8% 假设，55 岁时保单价值约 S$60 万；转到分红型 GAIF，按 7% 假设派息率，每月约 S$3,500，正好接上生活费。</p></li>
+        <li data-k="1"><span class="st-age">55 岁</span><h4>转成分红，补上这十年</h4><p>按 BI 8% 假设，55 岁时保单价值约 S$60 万；转到分红型 GAIF，按 7% 假设派息率，每月约 S$3,500，正好接上生活费。</p><div class="mas3" aria-label="三档演示回报"><div class="mh"><span>演示回报</span><span>55 岁保单价值</span><span>每月分红 · 7%</span></div><div><b>8%</b><span>约 S$60.2 万</span><span>约 S$3,514</span></div><div><b>4%</b><span>约 S$30.1 万</span><span>约 S$1,757</span></div><div><b>0%</b><span>约 S$14.7 万</span><span>约 S$858</span></div></div></li>
         <li data-k="2"><span class="st-age">65 岁</span><h4>两份 CPF LIFE 接上</h4><p>两人各领约 S$1,600。到时再结合实际开支、物价和 CPF 收入，检查是否足够。</p></li>
       </ol>
       <div class="chartbox chartbox--dark dark-chart rise" data-live style="--d:.18s">
@@ -2912,7 +2933,7 @@ body.locked #pwGate{display:flex}
         <div class="scroller scroller--wide"><svg id="ch-case2" viewBox="0 0 720 520" role="img" aria-label="林先生和林太太 35 到 90 岁每月现金流：35 到 39 岁每月存 3,500，55 岁保单价值约 60 万，55 岁起每月分红约 3,500，65 岁起加两份 CPF LIFE 约 3,200，合计约 6,700"></svg></div>
       </div>
     </div>
-    <p class="src rise">示意，非保证；家庭情境示例，人物与情节为虚构并已简化。金额为每月到手金额，未按通胀折算。PWV 3.0（5 年缴，年缴 S$42,000 档位：迎新红利 3% + 4% + 5%）。35–55 岁 ELITE 保单价值按 PWV 3.0 BI 8% 假设回报推算（已扣所有费用）；按 BI 4% 假设回报，55 岁时约 S$30.1 万，每月分红约 S$1,757。55 岁转 GAIF 后假设基金价格 0 增长、分红率 7%，分红按季派发，图中为月均。CPF LIFE：假设两人 55 岁时各自存够全额退休存款（FRS），标准计划 65 岁起领取；CPF 官网估算 2026 年满 55 岁者 FRS 约 S$1,780 / 月，这里取保守值每人 S$1,600。</p>
+    <p class="src rise">示意，非保证；家庭情境示例，人物与情节为虚构并已简化。金额为每月到手金额，未按通胀折算。PWV 3.0（5 年缴，年缴 S$42,000 档位：迎新红利 3% + 4% + 5%）。35–55 岁 ELITE 保单价值按 PWV 3.0 BI 8% 假设回报推算（已扣所有费用）；按 MAS / LIA 三档演示回报：8%、4% 为 BI 数字，0% 用 PWV 方案生成器同一算法按计划书（PI）口径估算（约 S$14.7 万，每月分红约 S$858）；回报低于 7% 派息率时，保单价值会逐年减少。55 岁转 GAIF 后假设基金价格 0 增长、分红率 7%，分红按季派发，图中为月均。CPF LIFE：假设两人 55 岁时各自存够全额退休存款（FRS），标准计划 65 岁起领取；CPF 官网估算 2026 年满 55 岁者 FRS 约 S$1,780 / 月，这里取保守值每人 S$1,600。</p>
   </div>
 </section>
 
@@ -4205,6 +4226,40 @@ document.addEventListener("click",e=>{
   show(5);
 })();
 
+/* v4：MAS 三档演示回报切换（与 PWV 方案生成器同一算法估算，见页脚注） */
+(function(){
+  const sc=document.getElementById("s-ex2"), tg=document.getElementById("ex2Tg"); if(!sc||!tg) return;
+  const fm=v=>"S$"+v.toLocaleString("en-US");
+  const tots=[...sc.querySelectorAll(".tm .tot")], cards=[...sc.querySelectorAll(".mc")];
+  const keep=cards.map(c=>c.innerHTML), keepT=tots.map(t=>[t.textContent,t.dataset.to]);
+  const PV={8:[410500,1384500,5283900,14427900],4:[308400,524200,930300,1430500],0:[228700,179400,0,0]};
+  const pi=document.getElementById("ex2Pi"); if(pi) pi.hidden=true;
+  function go(r){
+    [...tg.children].forEach(b=>b.classList.toggle("on",b.dataset.r===r));
+    if(pi) pi.hidden=r==="d";
+    tots.forEach((t,k)=>{ if(r==="d"){ t.textContent=keepT[k][0]; t.dataset.to=keepT[k][1]; return; }
+      const v=PV[r][k]; if(v){ t.textContent=fm(v); t.dataset.to=v; } else { t.textContent="已终止"; delete t.dataset.to; } });
+    cards.forEach((c,k)=>{ if(r==="d"){ c.innerHTML=keep[k]; return; }
+      const v=PV[r][k], end=!v;
+      const pv=k===3?'<div class="pv death"><span style="color:var(--gold);font-weight:800;font-size:.95rem">身故利益</span><b>'+(end?"保单已终止":"保单价值与已缴保费较高者")+'</b></div>'
+        :'<div class="pv"><span>保单价值</span><b>'+(end?'<span class="na">约 84 岁降至 0</span>':fm(v))+'</b></div>';
+      c.innerHTML=pv+'<div class="dv"><span>'+(k===3?"保单价值":"到手分红")+'</span><b>'+(k===3?(end?"—":fm(v)):'<span class="na">再投资，不领取</span>')+'</b></div><small>（'+r+'% 演示 · PI 口径估算）</small>';
+    });
+  }
+  tg.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) go(b.dataset.r); });
+})();
+(function(){
+  const tg=document.getElementById("ex5Tg"), V=document.getElementById("ex5V"), D=document.getElementById("ex5D"); if(!tg||!V||!D) return;
+  const fm=v=>"S$"+Math.round(v).toLocaleString("en-US");
+  const R={8:[1211700,"BI"],4:[500000,"PI 口径估算"],0:[192200,"PI 口径估算"]};
+  function go(r){
+    [...tg.children].forEach(b=>b.classList.toggle("on",b.dataset.r===r));
+    const [v,src]=R[r], d=v*0.07;
+    V.innerHTML=fm(v)+(r==="8"?"":"<small>"+r+"% · "+src+"</small>");
+    D.innerHTML=fm(d)+"<small>"+fm(d/12)+" / 月"+(r==="8"?"":" · 按 7% 派息率")+"</small>";
+  }
+  tg.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) go(b.dataset.r); });
+})();
 /* 配置的优势：五张卡逐张出现 */
 (function(){
   const sc=document.getElementById("s-adv"); if(!sc) return;
@@ -4382,7 +4437,7 @@ function storySteps(sc,n,apply){
   const K=[
     {n:"保证型 · 直线上涨",shape:"写进合同的保证回报，每年一点点，直线往上。",sgd:"约 1.5%–2.5%",usd:"约 3%–4%",note:"参考：新加坡储蓄债券 10 年平均 2.45%（2026 年 11 月期）",risk:"保险公司",bag:"需要确定性的钱，例如养老的基本开销"},
     {n:"分红型 · 稳定上涨",shape:"保证部分 + 非保证红利。好年份留一部分补给差的年份，曲线平滑往上。",sgd:"计划书按 3.00% / 4.25% 演示",usd:"约 3.5%–5%",note:"新币上下限为 LIA 规定（2021 年 7 月起）；红利不保证",risk:"保单持有人与公司共同分担",bag:"10 年以上：教育金、养老、传承"},
-    {n:"投资相连型 · 波动中上涨",shape:"跟着子基金走，有涨有跌，长期往上，但每年起伏大。",sgd:"计划书按 4% / 8% 演示",usd:"计划书按 4% / 8% 演示",note:"实际每年波动大：ELITE 2022 年 −22.7%，2024 年 +15.7%",risk:"保单持有人",bag:"10 年以上、拿得住波动的钱"}
+    {n:"投资相连型 · 波动中上涨",shape:"跟着子基金走，有涨有跌，长期往上，但每年起伏大。",sgd:"计划书按 0% / 4% / 8% 演示",usd:"计划书按 0% / 4% / 8% 演示",note:"实际每年波动大：ELITE 2022 年 −22.7%，2024 年 +15.7%",risk:"保单持有人",bag:"10 年以上、拿得住波动的钱"}
   ];
   const tg=document.getElementById("kindTg2"); let cur=0;
   function go(k){
