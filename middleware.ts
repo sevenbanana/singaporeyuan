@@ -1,18 +1,77 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AUTH_COOKIE, sha256 } from '@/lib/auth';
+import { BOARD_COOKIE, BOARD_HOST, boardToken, isBoardPublicPath } from '@/lib/board-auth';
+
+// 主站需要站点密码的路径（原 matcher 的规则，搬到代码里判断）：
+// 排除密码页本身、验证接口(含 gaobufan 的进度同步接口)、Next 内部资源
+// 和带扩展名的静态文件;
+// 脱敏案例页虽是静态 .html,但需要站点密码,故单独列入
+//
+// gaobufan:儿子的英语学习工具,故意不设密码 —— 他每天要用,
+// 站点密码 cookie 只有 7 天,而且「添加到主屏幕」后独立容器可能读不到,
+// 孩子会被锁在外面。页面里只有英语课,没有任何客户或业务信息
+//
+// clients:客户专属页(/clients/vip/xxx)。这类页面自带一层独立访问密码,
+// 直接把干净地址发给客户即可;再叠一层站点密码只会让客户输两次
+//
+// birthday:给老公的生日惊喜页,页面自带暗号门,不叠站点密码
+const SITE_PROTECTED = /^\/(?!password|api\/password|api\/gaobufan|api\/nourra|_next|gaobufan|clients|birthday|.*\..*).*$/;
+const SITE_PROTECTED_EXTRA = new Set(['/proposals/piw-vs-platg-case.html']);
+
+// 客户展示台：board.singaporeyuan.com 整个域名、以及任何域名下的 /board/（方便在 Vercel 预览地址验收）
+// 都要先用 BOARD_PASSWORD 登录。和主站不同，这里连静态 .html 也拦，否则页面可以绕过登录直接打开
+async function boardGate(request: NextRequest): Promise<NextResponse> {
+  const { pathname } = request.nextUrl;
+  if (isBoardPublicPath(pathname)) return noindex(NextResponse.next());
+
+  const password = process.env.BOARD_PASSWORD;
+  if (!password) {
+    // 没配密码时一律拒绝，避免展示台意外公开
+    return new NextResponse('展示台尚未配置访问密码（BOARD_PASSWORD）。', {
+      status: 503,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' },
+    });
+  }
+
+  const cookie = request.cookies.get(BOARD_COOKIE)?.value;
+  if (cookie && cookie === (await boardToken(password))) return noindex(NextResponse.next());
+
+  if (pathname.startsWith('/api/')) {
+    return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 });
+  }
+  const url = request.nextUrl.clone();
+  url.pathname = '/board/login.html';
+  url.search = `?from=${encodeURIComponent(pathname + request.nextUrl.search)}`;
+  return NextResponse.redirect(url);
+}
+
+function noindex(res: NextResponse): NextResponse {
+  res.headers.set('x-robots-tag', 'noindex, nofollow');
+  return res;
+}
 
 export async function middleware(request: NextRequest) {
-  const sitePassword = process.env.SITE_PASSWORD;
+  const { pathname } = request.nextUrl;
+  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase();
 
-  // 未配置 SITE_PASSWORD 时不启用保护,避免误锁站点
-  if (!sitePassword) {
-    return NextResponse.next();
+  if (host === BOARD_HOST || pathname === '/board' || pathname.startsWith('/board/') || pathname.startsWith('/api/board/')) {
+    return boardGate(request);
   }
 
   // Nourra 站点(nourra.ai / nourra.singaporeyuan.com):对外公开,不叠站点密码
   // (页面在 public/nourra/,由 next.config.mjs 按域名分流)
-  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase();
   if (host === 'nourra.singaporeyuan.com' || host === 'nourra.ai' || host === 'www.nourra.ai') {
+    return NextResponse.next();
+  }
+
+  if (!SITE_PROTECTED.test(pathname) && !SITE_PROTECTED_EXTRA.has(pathname)) {
+    return NextResponse.next();
+  }
+
+  const sitePassword = process.env.SITE_PASSWORD;
+
+  // 未配置 SITE_PASSWORD 时不启用保护,避免误锁站点
+  if (!sitePassword) {
     return NextResponse.next();
   }
 
@@ -30,20 +89,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // 排除密码页本身、验证接口(含 gaobufan 的进度同步接口)、Next 内部资源
-  // 和带扩展名的静态文件;
-  // 脱敏案例页虽是静态 .html,但需要站点密码,故单独列入
-  //
-  // gaobufan:儿子的英语学习工具,故意不设密码 —— 他每天要用,
-  // 站点密码 cookie 只有 7 天,而且「添加到主屏幕」后独立容器可能读不到,
-  // 孩子会被锁在外面。页面里只有英语课,没有任何客户或业务信息
-  //
-  // clients:客户专属页(/clients/vip/xxx)。这类页面自带一层独立访问密码,
-  // 直接把干净地址发给客户即可;再叠一层站点密码只会让客户输两次
-  //
-  // birthday:给老公的生日惊喜页,页面自带暗号门,不叠站点密码
-  matcher: [
-    '/((?!password|api/password|api/gaobufan|api/nourra|_next|gaobufan|clients|birthday|.*\\..*).*)',
-    '/proposals/piw-vs-platg-case.html',
-  ],
+  // 展示台要连静态文件一起拦，所以 matcher 放宽到几乎所有路径，
+  // 主站该不该要密码在上面的 SITE_PROTECTED 里判断（规则和原来一致）
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 };
