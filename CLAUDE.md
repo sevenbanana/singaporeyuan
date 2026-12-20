@@ -27,3 +27,22 @@
   名为「客户保单页访问密码」的表格(按页面文件名一行一条)。
   要改某页资料时,先从那张表读对应密码,再 decrypt → 改 → encrypt。
 - 新建同类页面时,密码也只填进那张表,不要出现在代码、提交信息或 PR 里。
+
+## 客户展示台 board.singaporeyuan.com (`public/board/`)
+
+- 给客户当面讲解用的私人展示台(iPad 横屏、可装到主屏幕),整站要登录:
+  密码只放 Vercel 环境变量 `BOARD_PASSWORD`,不进仓库。`middleware.ts` 对 board 域名和
+  任何域名下的 `/board/` 都拦截(连静态 `.html` 也拦),公开的只有登录页、扫码留资页 `lead.html`、
+  `assets/` 下的 css/js 和 PWA 图标(见 `lib/board-auth.ts`)。
+- 首页是 House of Protection 房子:地基 住院 / 意外,四面墙 人寿 / 重疾 / 重残 / 残疾护理,
+  理财层 储蓄 / 投资 / 退休,屋顶 传承,地下 政府基础保障,配楼 企业。
+  企业板块里工伤、商务差旅、关键人物与股东保障写明「由集团旗下 iCare General Insurance 提供方案」。
+- 每个板块是一份**横向翻页**的演示稿(和讲座 PPT 一样,不用指南页的竖向滚动),固定结构:
+  封面 → 为什么需要 → 你已经有什么 → 怎么赔 / 什么不赔 → 配置原则 → 方案对比 → 算一算 → 配置案例 → 今日小结 + 留资。
+  视觉沿用深海军蓝 + 冰蓝白卡片 + 金色手绘线稿;价格类数字加 `class="num"`,配合「隐藏数字」按钮。
+- **讲解内容和产品数据分开**:讲解写成通用内容;具体产品名、费率、案例数字只放
+  `public/board/assets/products.js`,换保险公司或年度调价只改这个文件。案例只用已脱敏、真实做过的方案,
+  不替客户编造决定理由。
+- 报价 / 测算工具不复制,统一在 `assets/board.js` 的 `TOOLS` 里登记,用全屏窗口打开 `/proposals/` 下的原页面。
+- 留资:客户扫码在 `lead.html` 填表 → `/api/board/lead` → 环境变量 `BOARD_LEAD_ENDPOINT`(Formspree,收件邮箱在
+  Formspree 后台设置,不写进仓库)→ 邮件标题固定以 `[Board 留资]` 开头,desk 工作台用 Gmail 搜索这个标题收进来。
