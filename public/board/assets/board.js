@@ -29,7 +29,7 @@
     ]},
     { grp: '储蓄 · 投资', items: [
       { id: 'pwv', name: 'PWV 方案生成器', sub: '分红 / 增值演示 · 0% / 4% / 8%', url: '/proposals/pwv-plan-builder.html', gate: { key: 'sy_pwv_plan_auth', hash: QUOTE_GATE.hash } },
-      { id: 'pwvfee', name: 'PWV 费用对比', sub: '扣在前面几年，还是扣一辈子', url: '/proposals/pwv-charge-calculator.html', gate: { key: 'sy_pwv_charge_auth', hash: QUOTE_GATE.hash } }
+      { id: 'pwvfee', name: 'PWV 费用对比', sub: '不同收费方式，长期下来差多少', url: '/proposals/pwv-charge-calculator.html', gate: { key: 'sy_pwv_charge_auth', hash: QUOTE_GATE.hash } }
     ]},
     { grp: '企业', items: [
       { id: 'gb', name: '团险预算快速测算', sub: '5 人起 · 员工医疗福利', url: '/proposals/flexi-vital-quote.html' }

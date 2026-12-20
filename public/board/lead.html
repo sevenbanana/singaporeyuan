@@ -106,7 +106,7 @@ body{min-height:100%;padding:calc(22px + var(--safe-t)) 18px calc(28px + var(--s
       .then(function (res) {
         if (res.ok && res.j.ok) { f.style.display = 'none'; document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0); return; }
         btn.disabled = false; btn.textContent = '提交';
-        if (res.j.error === 'rate_limited') say('提交太频繁了，请稍后再试。');
+        if (res.j.error === 'rate_limited') say('提交次数有点多，请稍等几分钟再试。');
         else say('暂时没提交成功。请直接加小圆姐微信 singaporeyuan，或者把信息告诉她。');
       })
       .catch(function () { btn.disabled = false; btn.textContent = '提交'; say('网络好像不太稳，请再试一次，或直接加微信 singaporeyuan。'); });

@@ -139,12 +139,12 @@ body{overflow:hidden}
       <g class="room live" data-room="hospital" tabindex="0" role="button" aria-label="住院" filter="url(#rough-s)">
         <rect x="180" y="474" width="320" height="110"/><use href="#i-hospital" class="ic" x="206" y="500" width="58" height="58"/>
         <text x="350" y="530" font-size="26">住院</text><text class="sub" x="350" y="554">生病住院，钱从哪里来</text>
-        <rect x="430" y="484" width="58" height="24" rx="12" class="pill"/><text class="badge" x="459" y="501">可讲</text>
+        
       </g>
       <g class="room live" data-room="accident" tabindex="0" role="button" aria-label="意外" filter="url(#rough-s)">
         <rect x="500" y="474" width="320" height="110"/><use href="#i-accident" class="ic" x="526" y="500" width="58" height="58"/>
         <text x="670" y="530" font-size="26">意外</text><text class="sub" x="670" y="554">磕碰受伤、意外伤残</text>
-        <rect x="750" y="484" width="58" height="24" rx="12" class="pill"/><text class="badge" x="779" y="501">可讲</text>
+        
       </g>
 
       <!-- 地下：政府基础保障 -->
@@ -166,7 +166,7 @@ body{overflow:hidden}
 
   <aside class="side">
     <div>
-      <h2>从客户的情况开始</h2>
+      <h2>你现在处在哪个阶段？</h2>
       <div class="scenes mt-s" id="scenes"></div>
     </div>
 
@@ -217,7 +217,7 @@ body{overflow:hidden}
   var SCENES = [
     { name: '刚来新加坡', rooms: ['hospital', 'accident', 'life'], tip: '先确认身份：外国人没有 MediShield Life，看雇主保险和全球医疗险' },
     { name: '刚有孩子', rooms: ['hospital', 'accident', 'life', 'ci', 'savings'], tip: '孩子先配住院 + 意外；父母补足家庭责任，再规划教育金' },
-    { name: '买了房', rooms: ['life', 'ci', 'disability'], tip: '房贷期间，重点是收入断了以后房贷谁来供' },
+    { name: '买了房', rooms: ['life', 'ci', 'disability'], tip: '房贷要供很多年，先确保万一收入中断，房贷和家用还能继续' },
     { name: '家庭支柱 40+', rooms: ['ci', 'life', 'care', 'retire'], tip: '保障查漏补缺，同时开始算退休现金流' },
     { name: '快退休', rooms: ['retire', 'hospital', 'care', 'legacy'], tip: '现金流、医疗保费上涨、长期护理和传承' },
     { name: '公司团险', rooms: ['corporate'], tip: '员工福利预算、团体医疗，以及工伤和关键人物保障' }
@@ -235,18 +235,18 @@ body{overflow:hidden}
     var html = '<span class="tag">' + r.name + '</span><div class="q">' + r.q + '</div>';
     if (r.pts) html += li(r.pts);
     if (r.extra) html += '<p>' + r.extra + '</p>';
-    if (r.url) html += '<a class="go" href="' + r.url + '">开始讲解 →</a>';
-    else if (r.phase) html += '<span class="soon">这一层的讲解在第 ' + r.phase + ' 期上线</span>';
+    if (r.url) html += '<a class="go" href="' + r.url + '">点开看看 →</a>';
+    else if (r.phase) html += '<span class="soon">这部分的图文资料还在整理，今天可以先面对面聊</span>';
     info.innerHTML = html;
   }
 
   function showScene(s, btn) {
     scenesEl.querySelectorAll('.scene').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
     house.querySelectorAll('.room').forEach(function (g) { g.classList.remove('sel'); g.classList.toggle('pick', s.rooms.indexOf(g.getAttribute('data-room')) > -1); });
-    var html = '<span class="tag">' + s.name + '</span><div class="q">建议按这个顺序聊</div><ol>';
+    var html = '<span class="tag">' + s.name + '</span><div class="q">可以按这个顺序看</div><ol>';
     s.rooms.forEach(function (k) {
       var r = ROOMS[k];
-      html += '<li>' + (r.url ? '<a href="' + r.url + '">' + r.name + '</a>' : r.name) + ' <small>' + (r.url ? '· 可讲' : '· 第 ' + r.phase + ' 期') + '</small></li>';
+      html += '<li>' + (r.url ? '<a href="' + r.url + '">' + r.name + '</a>' : r.name) + (r.url ? '' : ' <small>· 当面聊</small>') + '</li>';
     });
     html += '</ol><p class="mt-s">' + s.tip + '</p>';
     var first = s.rooms.map(function (k) { return ROOMS[k]; }).filter(function (r) { return r.url; })[0];
@@ -271,9 +271,9 @@ body{overflow:hidden}
     if (e.key === 'Enter' || e.key === ' ') { var g = e.target.closest('.room'); if (g) { e.preventDefault(); showRoom(g.getAttribute('data-room')); } }
   });
 
-  info.innerHTML = '<span class="tag">怎么用</span><div class="q">点房子的一层，或者先选客户的情况</div>' +
-    '<p>地基是住院和意外，每个人都该有；四面墙保护家庭收入；上面是理财，屋顶是传承。</p>' +
-    '<p class="mt-s">讲解中随时可以打开右上角的<b>工具箱</b>现场报价，或者点<b>留资</b>让客户扫码领资料。</p>';
+  info.innerHTML = '<span class="tag">保障之家</span><div class="q">一个家的保障，就像盖一栋房子</div>' +
+    '<p>地基是住院和意外，每个人都该有；四面墙守护家庭收入；再往上是理财，屋顶是传承。</p>' +
+    '<p class="mt-s">点房子的任何一层，或者先在上面选一个最像你的情况，看看从哪里开始。</p>';
 })();
 </script>
 </body>
