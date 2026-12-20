@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0A1C2E">
+<meta name="theme-color" content="#FBF6EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="小圆姐展示台">
 <link rel="manifest" href="/board/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/board/icon-180.png">
@@ -25,32 +25,33 @@ body{overflow:hidden}
 .home__house .lede{font-size:16px;margin-top:4px}
 .house{flex:1;min-height:0;width:100%;margin-top:6px}
 .house .room{cursor:pointer}
-.house .room rect,.house .room path.shape{fill:rgba(147,169,190,.07);stroke:var(--sail);stroke-width:2.2;transition:fill .3s}
-.house .room.live rect,.house .room.live path.shape{fill:rgba(214,169,76,.20)}
-.house .room:active rect,.house .room:active path.shape{fill:rgba(214,169,76,.35)}
-.house .room.sel rect,.house .room.sel path.shape{fill:rgba(214,169,76,.42);stroke:var(--gold)}
+.house .room rect,.house .room path.shape{fill:var(--card);stroke:var(--navy);stroke-width:2.2;transition:fill .3s}
+.house .room.live rect,.house .room.live path.shape{fill:#FBF0DA}
+.house .room:active rect,.house .room:active path.shape{fill:#F3DFB5}
+.house .room.sel rect,.house .room.sel path.shape{fill:#F0D7A6;stroke:var(--gold)}
 .house .room.pick rect,.house .room.pick path.shape{stroke:var(--gold);stroke-width:4;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{stroke-opacity:.35}}
-.house text{fill:var(--sail);font-family:var(--sans);font-weight:800;text-anchor:middle;pointer-events:none}
-.house text.sub{fill:var(--mist);font-weight:600;font-size:14px}
-.house text.badge{fill:var(--ink);font-size:12px;font-weight:800}
+.house text{fill:var(--navy);font-family:var(--sans);font-weight:800;text-anchor:middle;pointer-events:none}
+.house text.sub{fill:var(--sub);font-weight:600;font-size:14px}
+.house .room rect.pill,.house .room.live rect.pill,.house .room.sel rect.pill{fill:var(--gold);stroke:none;animation:none}
+.house text.badge{fill:#fff;font-size:12px;font-weight:800}
 .house .ic{color:var(--gold);pointer-events:none}
 .house .floorlab{fill:var(--mist);font-size:12px;font-weight:700;letter-spacing:.2em;text-anchor:end}
 .side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
 .side h2{font-size:15px;letter-spacing:.16em;color:var(--gold);font-weight:800}
 .scenes{display:flex;flex-wrap:wrap;gap:8px}
-.scene{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(147,169,190,.4);background:rgba(15,42,68,.6);font-size:15px;font-weight:700}
-.scene[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.scene{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:700}
+.scene[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .info{flex:0 0 auto}
 .info .q{font-size:23px;font-weight:900;color:var(--card-ink);line-height:1.35;margin:4px 0 10px}
 .info ol{margin:8px 0 0;padding-left:20px}
 .info ol li{margin:6px 0;color:var(--card-ink);font-weight:700}
 .info ol li small{font-weight:500;color:var(--card-sub)}
-.info .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--card-ink);color:var(--ice-1);
+.info .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--navy);color:#fff;
   text-decoration:none;font-weight:800;font-size:16px;margin-top:14px;border:0}
 .info .soon{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--gold-2)}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quick button{min-height:60px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid rgba(147,169,190,.3);background:rgba(15,42,68,.55);font-size:14.5px;font-weight:700;line-height:1.35}
+.quick button{min-height:60px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:14.5px;font-weight:700;line-height:1.35}
 .quick button small{display:block;font-weight:500;color:var(--mist);font-size:12px}
 .foot{font-size:12px;color:var(--mist);margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .foot button{background:none;border:0;color:var(--mist);text-decoration:underline;font-size:12px;min-height:44px}
@@ -138,17 +139,17 @@ body{overflow:hidden}
       <g class="room live" data-room="hospital" tabindex="0" role="button" aria-label="住院" filter="url(#rough-s)">
         <rect x="180" y="474" width="320" height="110"/><use href="#i-hospital" class="ic" x="206" y="500" width="58" height="58"/>
         <text x="350" y="530" font-size="26">住院</text><text class="sub" x="350" y="554">生病住院，钱从哪里来</text>
-        <rect x="430" y="484" width="58" height="24" rx="12" fill="var(--gold)" stroke="none"/><text class="badge" x="459" y="501">可讲</text>
+        <rect x="430" y="484" width="58" height="24" rx="12" class="pill"/><text class="badge" x="459" y="501">可讲</text>
       </g>
       <g class="room live" data-room="accident" tabindex="0" role="button" aria-label="意外" filter="url(#rough-s)">
         <rect x="500" y="474" width="320" height="110"/><use href="#i-accident" class="ic" x="526" y="500" width="58" height="58"/>
         <text x="670" y="530" font-size="26">意外</text><text class="sub" x="670" y="554">磕碰受伤、意外伤残</text>
-        <rect x="750" y="484" width="58" height="24" rx="12" fill="var(--gold)" stroke="none"/><text class="badge" x="779" y="501">可讲</text>
+        <rect x="750" y="484" width="58" height="24" rx="12" class="pill"/><text class="badge" x="779" y="501">可讲</text>
       </g>
 
       <!-- 地下：政府基础保障 -->
       <g class="room gov" data-room="gov" tabindex="0" role="button" aria-label="政府基础保障" filter="url(#rough-s)">
-        <rect x="180" y="584" width="640" height="48" style="fill:rgba(147,169,190,.16);stroke-dasharray:7 6"/>
+        <rect x="180" y="584" width="640" height="48" style="fill:var(--blue-tint);stroke-dasharray:7 6"/>
         <use href="#i-gov" class="ic" x="200" y="590" width="34" height="34"/>
         <text x="520" y="614" font-size="16">政府基础保障 · MediShield Life · CareShield Life · DPS</text>
       </g>
