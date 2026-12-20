@@ -26,10 +26,18 @@ async function boardGate(request: NextRequest): Promise<NextResponse> {
 
   const password = process.env.BOARD_PASSWORD;
   if (!password) {
-    // 没配密码时一律拒绝，避免展示台意外公开
-    return new NextResponse('展示台尚未配置访问密码（BOARD_PASSWORD）。', {
+    // 没配密码时一律拒绝，避免展示台意外公开；页面上写明这次部署属于哪个环境，方便排查变量加在了哪里
+    const env = process.env.VERCEL_ENV || 'local';
+    const sha = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || '-';
+    const branch = process.env.VERCEL_GIT_COMMIT_REF || '-';
+    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>展示台未配置密码</title></head>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0A1C2E;color:#FCF9F2;font:17px/1.7 -apple-system,'PingFang SC',sans-serif;padding:24px">
+<div style="max-width:560px"><h1 style="font-size:24px;margin:0 0 12px">展示台还读不到访问密码</h1>
+<p>这次部署没有读到环境变量 <b>BOARD_PASSWORD</b>。请在 Vercel 项目的 Settings → Environment Variables 里确认：变量名完全一致、勾选了下面这个环境，然后重新部署。</p>
+<p style="background:#0F2A44;border-radius:12px;padding:12px 16px;color:#93A9BE">环境：<b style="color:#D6A94C">${env}</b><br>分支：${branch}<br>提交：${sha}</p></div></body></html>`;
+    return new NextResponse(html, {
       status: 503,
-      headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' },
+      headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex' },
     });
   }
 
