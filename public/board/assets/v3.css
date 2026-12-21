@@ -247,3 +247,10 @@ body.v3 .cd h4{color:var(--warm)}
   .scn button .s{display:inline;font-size:14px;font-weight:600}
   .scn button{min-height:40px;padding:0 14px}
 }
+
+/* 正式渲染图：背景和图片底色一致，图片边缘柔化 */
+.st--photo{background:#08182D}
+.world{aspect-ratio:auto;max-height:none}
+.world .photo{object-fit:contain;-webkit-user-select:none;user-select:none;
+  -webkit-mask-image:radial-gradient(130% 120% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(130% 120% at 50% 50%,#000 70%,transparent 100%)}
+.st--photo .ov .z.is-hover{fill:rgba(255,226,170,.12)}

@@ -26,32 +26,32 @@
   // zone：多边形顶点（画面坐标）；lab：标签位置（房间左上角，天花板下）；cap：占位蓝图里的画面说明
   var SCENES = {
     family: {
-      eb: 'Family House', title: '家庭财富与保障',
+      eb: 'Family House', img: '/board/assets/v3-family.webp', w: 1464, h: 1074, title: '家庭财富与保障',
       rooms: {
-        legacy: { name: '传承', layer: '屋顶', zone: [[430, 220], [800, 52], [1170, 220]], lab: [705, 150], cap: '祖孙翻看家族相册' },
-        savings: { name: '储蓄', layer: '财富规划层', zone: [[300, 220], [633, 220], [633, 460], [300, 460]], lab: [314, 234], cap: '孩子在书桌前写作业' },
-        invest: { name: '投资', layer: '财富规划层', zone: [[633, 220], [966, 220], [966, 460], [633, 460]], lab: [647, 234], cap: '夫妻一起看投资组合' },
-        retire: { name: '退休', layer: '财富规划层', zone: [[966, 220], [1300, 220], [1300, 460], [966, 460]], lab: [980, 234], cap: '长辈在露台喝茶' },
-        life: { name: '人寿', layer: '家庭保障层', zone: [[300, 460], [550, 460], [550, 700], [300, 700]], lab: [314, 474], cap: '三代人的晚餐' },
-        ci: { name: '重疾', layer: '家庭保障层', zone: [[550, 460], [800, 460], [800, 700], [550, 700]], lab: [564, 474], cap: '家人在卧室休养' },
-        disability: { name: '重残', layer: '家庭保障层', zone: [[800, 460], [1050, 460], [1050, 700], [800, 700]], lab: [814, 474], cap: '轮椅上专注工作' },
-        care: { name: '长期护理', short: '护理', layer: '家庭保障层', zone: [[1050, 460], [1300, 460], [1300, 700], [1050, 700]], lab: [1064, 474], cap: '看护陪伴长辈' },
-        hospital: { name: '住院', layer: '底层', zone: [[300, 700], [800, 700], [800, 940], [300, 940]], lab: [314, 714], cap: '孩子发烧，父母守在床边' },
-        accident: { name: '意外', layer: '底层', zone: [[800, 700], [1300, 700], [1300, 940], [800, 940]], lab: [814, 714], cap: '玄关：单车、运动包、贴创可贴的膝盖' },
-        gov: { name: '政府基础保障', short: '政府', layer: '地基', zone: [[220, 955], [1380, 955], [1380, 1060], [220, 1060]], lab: [236, 968], cap: '石材地基' }
+        legacy: { name: '传承', layer: '屋顶', zone: [[175, 318], [735, 48], [1295, 318]], lab: [950, 248], cap: '祖孙翻看家族相册' },
+        savings: { name: '储蓄', layer: '财富规划层', zone: [[165, 335], [535, 335], [535, 527], [165, 527]], lab: [179, 349], cap: '孩子在书桌前写作业' },
+        invest: { name: '投资', layer: '财富规划层', zone: [[548, 335], [898, 335], [898, 527], [548, 527]], lab: [562, 349], cap: '夫妻一起看投资组合' },
+        retire: { name: '退休', layer: '财富规划层', zone: [[911, 335], [1278, 335], [1278, 527], [911, 527]], lab: [925, 349], cap: '长辈在露台喝茶' },
+        life: { name: '人寿', layer: '家庭保障层', zone: [[165, 545], [440, 545], [440, 730], [165, 730]], lab: [179, 559], cap: '三代人的晚餐' },
+        ci: { name: '重疾', layer: '家庭保障层', zone: [[455, 545], [721, 545], [721, 730], [455, 730]], lab: [469, 559], cap: '家人在卧室休养' },
+        disability: { name: '重残', layer: '家庭保障层', zone: [[735, 545], [1000, 545], [1000, 730], [735, 730]], lab: [749, 559], cap: '轮椅上专注工作' },
+        care: { name: '长期护理', short: '护理', layer: '家庭保障层', zone: [[1013, 545], [1278, 545], [1278, 730], [1013, 730]], lab: [1027, 559], cap: '看护陪伴长辈' },
+        hospital: { name: '住院', layer: '底层', zone: [[165, 745], [721, 745], [721, 955], [165, 955]], lab: [179, 759], cap: '孩子发烧，父母守在床边' },
+        accident: { name: '意外', layer: '底层', zone: [[735, 745], [1278, 745], [1278, 955], [735, 955]], lab: [749, 759], cap: '玄关：单车、运动包、贴创可贴的膝盖' },
+        gov: { name: '政府基础保障', short: '政府', layer: '地基', zone: [[120, 962], [1340, 962], [1340, 1050], [120, 1050]], lab: [140, 978], cap: '石材地基' }
       },
       layers: [['屋顶', ['legacy']], ['财富规划层', ['savings', 'invest', 'retire']], ['家庭保障层', ['life', 'ci', 'disability', 'care']], ['底层', ['hospital', 'accident']], ['地基', ['gov']]]
     },
     business: {
-      eb: 'Business House', title: '企业风险与保障',
+      eb: 'Business House', img: '/board/assets/v3-business.webp', w: 1464, h: 1075, title: '企业风险与保障',
       rooms: {
-        keyman: { name: '关键人物与股东', short: '关键人物', layer: '管理层', zone: [[300, 110], [1300, 110], [1300, 290], [300, 290]], lab: [314, 124], cap: '董事长办公室 · 董事会议室', prov: 'icare' },
-        travel: { name: '商务差旅', short: '差旅', layer: '会议层', zone: [[300, 290], [900, 290], [900, 475], [300, 475]], lab: [314, 304], cap: '会议室 · 拉着行李箱出发', prov: 'icare' },
-        cyber: { name: '网络风险', short: '网络', layer: '会议层', zone: [[900, 290], [1300, 290], [1300, 475], [900, 475]], lab: [914, 304], cap: '机房', soon: true },
-        glife: { name: '团体寿险与重疾', short: '团体寿险', layer: '办公层', zone: [[300, 475], [1300, 475], [1300, 660], [300, 660]], lab: [314, 489], cap: '开放办公区，同事协作', prov: 'me' },
-        gmed: { name: '团体医疗', layer: '员工层', zone: [[300, 660], [1300, 660], [1300, 845], [300, 845]], lab: [314, 674], cap: '员工休息区 · 健康角', prov: 'me' },
-        property: { name: '财产与营业中断', short: '财产', layer: '地面层', zone: [[300, 845], [760, 845], [760, 1030], [300, 1030]], lab: [314, 859], cap: '大堂前台', soon: true },
-        wica: { name: '工伤', layer: '地面层', zone: [[760, 845], [1300, 845], [1300, 1030], [760, 1030]], lab: [774, 859], cap: '仓储 · 戴安全帽搬运', prov: 'icare' }
+        keyman: { name: '关键人物与股东', short: '关键人物', layer: '管理层', zone: [[175, 90], [1282, 90], [1282, 287], [175, 287]], lab: [189, 104], cap: '董事长办公室 · 董事会议室', prov: 'icare' },
+        travel: { name: '商务差旅', short: '差旅', layer: '会议层', zone: [[175, 302], [733, 302], [733, 475], [175, 475]], lab: [189, 316], cap: '会议室 · 拉着行李箱出发', prov: 'icare' },
+        cyber: { name: '网络风险', short: '网络', layer: '会议层', zone: [[748, 302], [1282, 302], [1282, 475], [748, 475]], lab: [762, 316], cap: '机房', soon: true },
+        glife: { name: '团体寿险与重疾', short: '团体寿险', layer: '办公层', zone: [[175, 490], [1282, 490], [1282, 647], [175, 647]], lab: [189, 504], cap: '开放办公区，同事协作', prov: 'me' },
+        gmed: { name: '团体医疗', layer: '员工层', zone: [[175, 662], [1282, 662], [1282, 800], [175, 800]], lab: [189, 676], cap: '员工休息区 · 健康角', prov: 'me' },
+        property: { name: '财产与营业中断', short: '财产', layer: '地面层', zone: [[175, 815], [728, 815], [728, 980], [175, 980]], lab: [189, 829], cap: '大堂前台', soon: true },
+        wica: { name: '工伤', layer: '地面层', zone: [[743, 815], [1282, 815], [1282, 980], [743, 980]], lab: [757, 829], cap: '仓储 · 戴安全帽搬运', prov: 'icare' }
       },
       order: ['gmed', 'glife', 'wica', 'travel', 'keyman', 'property', 'cyber']
     }
@@ -205,7 +205,7 @@
     return { x: x0, y: y0, w: Math.max.apply(0, xs) - x0, h: Math.max.apply(0, ys) - y0 };
   }
   function blueprint(key) {
-    var S = SCENES[key], o = '<svg class="art bp" viewBox="0 0 ' + W + ' ' + Hh + '" aria-hidden="true"><g class="grid">';
+    var S = SCENES[key], W = S.w, Hh = S.h, o = '<svg class="art bp" viewBox="0 0 ' + W + ' ' + Hh + '" aria-hidden="true"><g class="grid">';
     for (var x = 0; x <= W; x += 50) o += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + Hh + '"/>';
     for (var y = 0; y <= Hh; y += 50) o += '<line x1="0" y1="' + y + '" x2="' + W + '" y2="' + y + '"/>';
     o += '</g>';
@@ -219,7 +219,7 @@
     return o + '</svg>';
   }
   function overlay(key) {
-    var S = SCENES[key], ks = Object.keys(S.rooms);
+    var S = SCENES[key], ks = Object.keys(S.rooms), W = S.w, Hh = S.h;
     var o = '<svg class="ov" viewBox="0 0 ' + W + ' ' + Hh + '"><defs><filter id="glow-' + key + '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '<mask id="m-' + key + '" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="' + (W + 6000) + '" height="' + (Hh + 6000) + '"><rect x="-3000" y="-3000" width="' + (W + 6000) + '" height="' + (Hh + 6000) + '" fill="#fff"/>' +
       ks.map(function (k) { return '<polygon data-mask="' + k + '" points="' + S.rooms[k].zone.join(' ') + '" fill="#000" opacity="0"/>'; }).join('') +
@@ -228,7 +228,7 @@
     return o + '</svg>';
   }
   function labels(key) {
-    var S = SCENES[key];
+    var S = SCENES[key], W = S.w, Hh = S.h;
     return Object.keys(S.rooms).map(function (k) {
       var r = S.rooms[k];
       return '<button class="lb' + (r.soon ? ' lb--soon' : '') + '" data-room="' + k + '"' + (r.short ? ' data-short="' + esc(r.short) + '"' : '') +
@@ -237,8 +237,17 @@
   }
   function buildScenes() {
     frame.innerHTML = Object.keys(SCENES).map(function (k) {
-      return '<div class="scene' + (k === cur ? ' is-on' : '') + '" data-scene="' + k + '"><div class="world">' + blueprint(k) + overlay(k) + labels(k) + '</div></div>';
-    }).join('') + '<span class="st-ph">建筑渲染图位 · 生图后替换</span>';
+      return '<div class="scene' + (k === cur ? ' is-on' : '') + '" data-scene="' + k + '"><div class="world" style="aspect-ratio:' + SCENES[k].w + '/' + SCENES[k].h + '">' +
+        (SCENES[k].img ? '<img class="art photo" src="' + SCENES[k].img + '" alt="" draggable="false">' : blueprint(k)) + overlay(k) + labels(k) + '</div></div>';
+    }).join('') + '<span class="st-ph">概念图 · 正式图分辨率待提高</span>';
+  }
+  function sizeWorlds() {
+    var fw = frame.clientWidth, fh = frame.clientHeight;
+    $$('.scene', frame).forEach(function (sc) {
+      var S = SCENES[sc.getAttribute('data-scene')], r = S.w / S.h, w = $('.world', sc);
+      var ww = fw / fh > r ? fh * r : fw;
+      w.style.width = ww + 'px'; w.style.height = (ww / r) + 'px';
+    });
   }
   function world() { return $('.scene[data-scene="' + cur + '"] .world'); }
   function sceneEl() { return $('.scene[data-scene="' + cur + '"]'); }
@@ -259,7 +268,7 @@
     stage.classList.remove('is-focus', 'is-seq');
   }
   function focus(k) {
-    var w = world(), r = SCENES[cur].rooms[k];
+    var w = world(), r = SCENES[cur].rooms[k], W = SCENES[cur].w, Hh = SCENES[cur].h;
     if (!r) { w.style.transform = ''; $$('.lb', w).forEach(function (l) { l.style.setProperty('--inv', 1); }); return; }
     var b = bbox(r.zone), ww = w.offsetWidth, wh = w.offsetHeight;
     var rw = b.w / W * ww, rh = b.h / Hh * wh, cx = (b.x + b.w / 2) / W * ww, cy = (b.y + b.h / 2) / Hh * wh;
@@ -296,6 +305,7 @@
     if (k === cur) return;
     clearMarks(); focus(null);
     cur = k; sel = null;
+    stage.classList.toggle('st--photo', !!SCENES[k].img);
     $$('.scene').forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-scene') === k); });
     $$('.scn button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-scn') === k ? 'true' : 'false'); });
     $('.st-head p').textContent = SCENES[k].eb; $('.st-head h1').textContent = SCENES[k].title;
@@ -394,7 +404,7 @@
     $$('.z,.lb', sceneEl()).forEach(function (x) { x.classList.toggle('is-hover', !!k && (x.getAttribute('data-z') || x.getAttribute('data-room')) === k); });
   });
   frame.addEventListener('pointerleave', function () { $$('.is-hover', frame).forEach(function (x) { x.classList.remove('is-hover'); }); });
-  window.addEventListener('resize', function () { if (sel) focus(sel); });
+  window.addEventListener('resize', function () { sizeWorlds(); if (sel) focus(sel); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (sel || stage.classList.contains('is-seq'))) home(); });
 
   /* ---------- 启动 ---------- */
@@ -404,7 +414,7 @@
   sw.innerHTML = '<button data-scn="family" aria-pressed="true"><small>Family House</small><b>家庭财富与保障</b><span class="s">家庭</span></button>' +
     '<button data-scn="business" aria-pressed="false"><small>Business House</small><b>企业风险与保障</b><span class="s">企业</span></button>';
   var sp = $('.topbar__sp', bar); bar.insertBefore(sw, sp);
-  buildScenes(); viewHome();
+  buildScenes(); sizeWorlds(); stage.classList.toggle('st--photo', !!SCENES[cur].img); viewHome();
   var saved = null; try { saved = sessionStorage.getItem('board_scene'); } catch (e) {}
   if (/[?&]scene=business/.test(location.search) || saved === 'business') switchScene('business');
   window.V3 = { select: select, home: home, sequence: viewStage, scene: switchScene };
