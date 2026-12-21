@@ -239,7 +239,7 @@
     frame.innerHTML = Object.keys(SCENES).map(function (k) {
       return '<div class="scene' + (k === cur ? ' is-on' : '') + '" data-scene="' + k + '"><div class="world" style="aspect-ratio:' + SCENES[k].w + '/' + SCENES[k].h + '">' +
         (SCENES[k].img ? '<img class="art photo" src="' + SCENES[k].img + '" alt="" draggable="false">' : blueprint(k)) + overlay(k) + labels(k) + '</div></div>';
-    }).join('') + '<span class="st-ph">概念图 · 正式图分辨率待提高</span>';
+    }).join('');
   }
   function sizeWorlds() {
     var fw = frame.clientWidth, fh = frame.clientHeight;

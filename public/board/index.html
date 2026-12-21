@@ -6,195 +6,31 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0B1A30">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小圆姐展示台">
 <link rel="manifest" href="/board/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/board/icon-180.png">
 <title>保障之家 · 小圆姐展示台</title>
 <link rel="stylesheet" href="/board/assets/board.css">
-<link rel="stylesheet" href="/board/assets/home.css">
+<link rel="stylesheet" href="/board/assets/v3.css">
 </head>
-<body class="theme-dark home-page">
-
-<main class="hp">
-  <!-- 左：建筑模型（约 60%） -->
-  <section class="hp-stage" id="stage" aria-label="保障之家建筑模型">
-    <header class="hp-title">
-      <p class="hp-eyebrow">House of Protection</p>
-      <h1>保障之家</h1>
-      <p class="hp-sub">从地基到屋顶，一层层看清家里的每一份保障</p>
-    </header>
-    <div class="hp-canvas" data-canvas></div>
-    <div class="hp-labels" data-labels></div>
-    <img class="hp-fallback" data-src="/board/assets/house-model.webp" alt="保障之家建筑模型" hidden>
-    <p class="hp-hint" id="hint">点任意房间查看 · 点空白处返回</p>
+<body class="v3">
+<main class="v3m">
+  <section class="st" aria-label="建筑展厅">
+    <div class="st-head">
+      <div><p>Family House</p><h1>家庭财富与保障</h1></div>
+      <button class="st-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>整体视图</button>
+    </div>
+    <div class="st-frame"></div>
   </section>
-
-  <!-- 右：咨询面板（约 40%） -->
-  <aside class="hp-panel" aria-live="polite">
-    <div class="hp-panel__body" id="panel"></div>
-    <footer class="hp-legal">仅供讲解参考，不构成保险建议；保费、承保和赔付以保险公司正式文件为准。</footer>
+  <aside class="pn" aria-label="咨询面板">
+    <div class="pn-body"></div>
+    <p class="pn-legal">仅供讲解参考，不构成保险建议；保费、承保和赔付以保险公司正式文件为准。</p>
   </aside>
 </main>
-
 <script src="/board/assets/qrcode.js"></script>
 <script src="/board/assets/board.js"></script>
-<script src="/board/assets/house3d.js"></script>
-<script>
-(function () {
-  'use strict';
-  Board.init({ home: true });
-
-  /* ---------- 数据：房间 / 专题 ---------- */
-  // floor：所在楼层；url：已有完整演示稿；tools：相关测算工具（在 board.js 的 TOOLS 里登记）
-  var ROOMS = {
-    hospital: { name: '住院', tag: '地基', floor: '地基', q: '生病住院，钱从哪里来？', url: '/board/hospital.html',
-      pts: ['政府医保保了什么、缺了什么', '公立、私立医院怎么选级别', '加附加险，让一年的自付有上限', '一张账单，自己付多少'],
-      scene: '孩子发烧住院、父母做手术——一张住院账单，通常由政府、保险和自己三方来付。',
-      tools: ['family', 'quote', 'global', 'hsg61'] },
-    accident: { name: '意外', tag: '地基', floor: '地基', q: '磕碰受伤、意外伤残，谁来兜底？', url: '/board/accident.html',
-      pts: ['工伤、住院险、意外险各管什么', '什么算意外、什么情况不赔', '医疗报销、伤残身故、住院现金三项怎么看'],
-      scene: '周末运动扭伤、孩子在学校摔断手——门诊、拍片、复诊都要花钱，住院险一般不管。',
-      tools: ['family', 'quote'] },
-    life: { name: '人寿', tag: '家庭收入', floor: '家庭收入', q: '如果我不在了，家人的生活怎么办？',
-      pts: ['定期寿险：保费低、保额高，适合覆盖房贷和孩子成长的那些年', '终身寿险：保障一辈子，同时有现金价值', '保额常参考：房贷余额 + 孩子教育 + 若干年家用', 'CPF 的家属保障计划（DPS）额度有限，60 岁前最高 S$70,000'],
-      scene: '房贷还剩二十年、孩子还小——这段时间，家里最需要一份足额的寿险。' },
-    ci: { name: '重疾', tag: '家庭收入', floor: '家庭收入', q: '确诊大病，收入中断的几年怎么过？',
-      pts: ['确诊合同约定的重大疾病，一次性给一笔钱，怎么用自己决定', '和住院险不同：住院险报销医疗账单，重疾险补的是收入和生活开支', '有的产品早期、中期也赔，多次赔付的设计各不相同'],
-      scene: '治疗加康复常常要一两年，这段时间的房贷、家用和照顾家人的开销，都要有钱接上。' },
-    disability: { name: '重残', tag: '家庭收入', floor: '家庭收入', q: '失去工作能力，收入怎么补上？',
-      pts: ['完全永久残疾（TPD）：常和寿险一起，失去工作能力时提前给付', '残疾收入保障：不能工作时按月给付，补上收入', '看清定义：「任何工作」还是「本职工作」，差别很大'],
-      scene: '一次意外或疾病之后不能回到原来的工作，收入停了，家里的开支还在。' },
-    care: { name: '残疾护理', short: '护理', tag: '家庭收入', floor: '家庭收入', q: '失能或年老，需要长期照护怎么办？',
-      pts: ['CareShield Life：1980 年及以后出生的公民和 PR，30 岁起自动参加', '6 项日常活动中有 3 项无法独立完成，属于严重残疾，按月赔付', '可以加配补充计划，提高每月赔付'],
-      scene: '父母年纪大了，或家人意外后需要长期照顾：请看护、住疗养院，每个月都是固定开销。' },
-    savings: { name: '储蓄', tag: '理财', floor: '理财', q: '教育金、备用金，怎么稳稳地攒？',
-      pts: ['有固定用途、固定时间的钱，适合放在稳健的地方', '储蓄型保险：保证部分加非保证分红，适合中长期', '提前取出通常会有损失，要按用钱的时间来规划'],
-      scene: '孩子 18 岁上大学要用的那笔钱，现在开始每年存一点，到时不用动投资或备用金。',
-      tools: ['pwv'] },
-    invest: { name: '投资', tag: '理财', floor: '理财', q: '长期投资，跌的时候怎么拿得住？',
-      pts: ['长期投资靠时间和纪律，不靠猜高低点', '分散配置，按自己能承受的风险决定比例', '投资型保单要看清各项费用和保障成本'],
-      scene: '市场下跌时最难的是拿得住；提前定好比例和定投计划，比临时做决定更稳。',
-      tools: ['pwv', 'pwvfee'] },
-    retire: { name: '退休', tag: '理财', floor: '理财', q: '不工作以后，每个月有多少钱可以花？',
-      pts: ['CPF LIFE 提供终身每月领取，是退休收入的底', 'SRS 有税务优惠，可以补充退休储蓄', '先算每月想花多少，再看缺口有多大'],
-      scene: '想退休后每月有固定的钱可用：CPF LIFE 给一部分，剩下的缺口要提前准备。' },
-    legacy: { name: '传承', tag: '屋顶', floor: '屋顶', q: '怎么把财富稳妥地留给下一代？',
-      pts: ['保单指定受益人，理赔款可以较快给到家人', 'CPF 存款不受遗嘱约束，要另外做 CPF 提名', '遗嘱、保单提名和 CPF 提名，三样一起安排'],
-      scene: '希望财富按自己的意愿、尽快、少争议地交给下一代，提名和遗嘱都要提前做好。' },
-    gov: { name: '政府基础保障', short: '政府保障', tag: '地下', floor: '地下', q: '政府已经给了什么？', info: true,
-      pts: ['MediShield Life：公民和 PR 自动参加、终身、既往病症也保；按项目限额赔，主要针对公立 B2 / C 级病房的账单', 'CareShield Life：1980 年及以后出生的公民和 PR 从 30 岁起自动参加；严重残疾时每月赔付，2026 年起约 S$689 / 月', 'DPS 家属保障计划：CPF 会员的定期寿险，身故、末期疾病、完全永久残疾赔付，60 岁前最高 S$70,000，60–65 岁 S$55,000'],
-      scene: '这是每个公民和 PR 都有的底层保障，私人保险在它上面往上加。' },
-    corporate: { name: '企业', tag: '配楼', floor: '配楼', q: '员工福利怎么配，公司风险怎么管？',
-      pts: ['员工医疗福利、团体寿险和重疾，由小圆姐规划', '工伤、商务差旅、关键人物与股东保障，由集团旗下 iCare General Insurance 提供方案'],
-      scene: '团险帮公司留住人才，也让老板和股东在意外发生时有安排。',
-      tools: ['gb'] }
-  };
-  var FLOOR_ORDER = ['legacy', 'savings', 'invest', 'retire', 'life', 'ci', 'disability', 'care', 'hospital', 'accident', 'gov', 'corporate'];
-
-  // 人生阶段：选中后，相关房间按顺序点亮
-  var SCENES = [
-    { name: '刚来新加坡', sub: '先弄清身份能享受哪些保障', rooms: ['hospital', 'accident', 'life'], tip: '先确认身份：外国人没有 MediShield Life，看雇主保险和全球医疗险。' },
-    { name: '刚有孩子', sub: '孩子的地基，父母的责任', rooms: ['hospital', 'accident', 'life', 'ci', 'savings'], tip: '孩子先配住院 + 意外；父母补足家庭责任，再规划教育金。' },
-    { name: '买了房', sub: '房贷很长，收入要稳', rooms: ['life', 'ci', 'disability'], tip: '房贷要供很多年，先确保万一收入中断，房贷和家用还能继续。' },
-    { name: '家庭支柱 40+', sub: '查漏补缺，开始算退休', rooms: ['ci', 'life', 'care', 'retire'], tip: '保障查漏补缺，同时开始算退休现金流。' },
-    { name: '快退休', sub: '现金流、医疗和传承', rooms: ['retire', 'hospital', 'care', 'legacy'], tip: '现金流、医疗保费上涨、长期护理和传承。' },
-    { name: '企业主', sub: '员工福利与公司风险', rooms: ['corporate'], tip: '员工福利预算、团体医疗，以及工伤和关键人物保障。' }
-  ];
-
-  /* ---------- 面板 ---------- */
-  var panel = document.getElementById('panel');
-  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
-  var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
-  function swap(html) {
-    panel.classList.remove('is-in');
-    void panel.offsetWidth;
-    panel.innerHTML = html;
-    panel.scrollTop = 0;
-    requestAnimationFrame(function () { panel.classList.add('is-in'); });
-  }
-
-  function viewHome() {
-    var h = '<p class="pn-eyebrow">开始咨询</p><h2 class="pn-h">你现在处在哪个阶段？</h2>' +
-      '<p class="pn-lede">选一个最接近的，建筑里相关的房间会依次亮起。</p><ol class="pn-stages">';
-    SCENES.forEach(function (s, i) {
-      h += '<li><button type="button" data-scene="' + i + '"><span class="pn-num">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="pn-txt"><b>' + esc(s.name) + '</b><small>' + esc(s.sub) + '</small></span><span class="pn-go">' + ARROW + '</span></button></li>';
-    });
-    h += '</ol><p class="pn-or">或者直接看某一项</p><div class="pn-topics">';
-    FLOOR_ORDER.forEach(function (k) {
-      var r = ROOMS[k];
-      h += '<button type="button" data-room="' + k + '"><small>' + esc(r.floor) + '</small>' + esc(r.name) + '</button>';
-    });
-    swap(h + '</div>');
-  }
-
-  function viewScene(i) {
-    var s = SCENES[i];
-    var h = '<button type="button" class="pn-back" data-home>' + BACK + '人生阶段</button>' +
-      '<p class="pn-eyebrow">人生阶段</p><h2 class="pn-h">' + esc(s.name) + '</h2><p class="pn-lede">' + esc(s.tip) + '</p>' +
-      '<p class="pn-label">建议按这个顺序看</p><ol class="pn-seq">';
-    s.rooms.forEach(function (k, n) {
-      var r = ROOMS[k];
-      h += '<li><button type="button" data-room="' + k + '"><span class="pn-dot">' + (n + 1) + '</span><span class="pn-txt"><b>' + esc(r.name) + '</b><small>' + esc(r.q) + '</small></span><span class="pn-go">' + ARROW + '</span></button></li>';
-    });
-    h += '</ol>';
-    var first = s.rooms.map(function (k) { return ROOMS[k]; }).filter(function (r) { return r.url; })[0];
-    if (first) h += '<a class="pn-cta" href="' + first.url + '">从「' + esc(first.name) + '」开始讲解' + ARROW + '</a>';
-    swap(h);
-  }
-
-  function viewRoom(k) {
-    var r = ROOMS[k]; if (!r) return viewHome();
-    var h = '<button type="button" class="pn-back" data-home>' + BACK + '返回</button>' +
-      '<p class="pn-eyebrow">' + esc(r.floor) + '</p><h2 class="pn-h">' + esc(r.name) + '</h2><p class="pn-q">' + esc(r.q) + '</p>';
-    if (r.scene) h += '<figure class="pn-scene"><figcaption>实际场景</figcaption><p>' + esc(r.scene) + '</p></figure>';
-    if (r.pts) {
-      h += '<p class="pn-label">' + (r.info ? '已有的基础保障' : '要点') + '</p><ul class="pn-pts">';
-      r.pts.forEach(function (p) { h += '<li>' + esc(p) + '</li>'; });
-      h += '</ul>';
-    }
-    var tools = (r.tools || []).map(Board.findTool).filter(Boolean);
-    if (tools.length) {
-      h += '<p class="pn-label">相关工具</p><div class="pn-tools">';
-      tools.forEach(function (t) { h += '<button type="button" data-open-tool="' + t.id + '"><span class="pn-txt"><b>' + esc(t.name) + '</b><small>' + esc(t.sub) + '</small></span><span class="pn-go">' + ARROW + '</span></button>'; });
-      h += '</div>';
-    }
-    if (r.url) h += '<a class="pn-cta" href="' + r.url + '">进入专题讲解' + ARROW + '</a>';
-    else if (!r.info) h += '<p class="pn-soon">这一项的图文讲解还在整理，今天可以先面对面聊。</p>';
-    swap(h);
-  }
-
-  /* ---------- 3D 建筑 ---------- */
-  var stage = document.getElementById('stage');
-  var house = null;
-  try {
-    house = window.BoardHouse && window.BoardHouse.mount(stage, {
-      rooms: ROOMS,
-      onSelect: function (k) { if (k) viewRoom(k); else viewHome(); }
-    });
-  } catch (e) { house = null; }
-  if (!house) { // 没有 WebGL：显示静态渲染图，房间从右侧面板进入
-    stage.classList.add('no-webgl');
-    var fb = stage.querySelector('.hp-fallback'); fb.src = fb.getAttribute('data-src'); fb.hidden = false;
-    document.getElementById('hint').textContent = '在右侧选择阶段或专题';
-  }
-
-  panel.addEventListener('click', function (e) {
-    var b;
-    if ((b = e.target.closest('[data-scene]'))) { var i = +b.getAttribute('data-scene'); viewScene(i); house && house.sequence(SCENES[i].rooms); return; }
-    if ((b = e.target.closest('[data-room]'))) { var k = b.getAttribute('data-room'); viewRoom(k); house && house.select(k); return; }
-    if (e.target.closest('[data-home]')) { viewHome(); house && house.clear(); }
-  });
-  panel.addEventListener('mouseover', function (e) {
-    var b = e.target.closest('[data-room]'); house && house.hover(b ? b.getAttribute('data-room') : null);
-  });
-
-  viewHome();
-})();
-</script>
+<script src="/board/assets/v3.js"></script>
 </body>
 </html>

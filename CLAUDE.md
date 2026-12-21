@@ -38,11 +38,12 @@
   理财层 储蓄 / 投资 / 退休,屋顶 传承,地下 政府基础保障,配楼 企业。
   企业板块里工伤、商务差旅、关键人物与股东保障写明「由集团旗下 iCare General Insurance 提供方案」。
 - 视觉(2026-12 首页重设计后):
-  - **首页**是深海军蓝底(`#0B1A30` 径向渐变)上的 3D 建筑剖面模型(暖白石材、浅木、玻璃、香槟金),
-    左约 60% 模型、右约 40% 咨询面板(默认选客户阶段,点房间后切成该专题:知识点、真实场景、相关工具)。
-    模型源码 `scripts/board/house3d.js`(three.js),改完跑 `npm i` 后 `node scripts/build-board-3d.mjs`,
-    打包结果 `public/board/assets/house3d.js` 提交进仓库(Vercel 不另外构建)。房间标签是真实 HTML 按钮,
-    房间数据(ROOMS / SCENES)写在 `index.html`。WebGL 不可用时退回静态图 `assets/house-model.webp`。
+  - **首页**(v3)是深海军蓝底上的 2.5D 建筑渲染图,顶部切换 Family House 家庭 / Business House 企业两个场景,
+    左约 60% 主图、右约 40% 咨询面板(默认选人生阶段 / 企业议题,点房间后高亮 + 其余变暗 + 平移缩放聚焦,
+    面板按「风险 → 已有保障 → 缺口 → 方案 → 预算 → 注意」六步组织)。主图是 AI 生成的渲染图
+    `assets/v3-family.webp`、`assets/v3-business.webp`,图里不能有文字;房间热区、标签位置、场景和专题内容
+    都在 `assets/v3.js`(坐标用图片像素),换图后要重新标定热区。生图需求和提示词见 `docs/board/visual-brief.md`。
+    旧的 three.js 3D 首页留在 `house-3d.html`(源码 `scripts/board/house3d.js`)。
   - **专题页**:顶栏、封面页和章节开篇页用深海军蓝底,封面图是模型对应房间的透明渲染
     (`assets/cover-*.webp`,页面加 `?capture` 可去掉地面阴影后截图);正文内容页保持浅色
     (米白 `#FBF6EC`、卡片 `#FFFDF8` + 细边 `#E6D9C2`、海军蓝字 `#1E2A5E`、金色 `#B07A26`)方便阅读。
