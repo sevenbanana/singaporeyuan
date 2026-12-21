@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0A1C2E">
+<meta name="theme-color" content="#FBF6EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/board/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/board/icon-180.png">
 <title>意外 · 小圆姐展示台</title>
@@ -18,7 +18,7 @@
 <style>
 .cover-art{right:4%;bottom:12%;width:42%;max-width:540px;color:var(--sail);opacity:.85}
 .agenda{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.agenda button{text-align:left;min-height:110px;border-radius:16px;border:1px solid rgba(147,169,190,.3);background:rgba(15,42,68,.55);padding:16px}
+.agenda button{text-align:left;min-height:110px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);padding:16px}
 .agenda b{display:block;font-size:30px;color:var(--gold);font-weight:900;line-height:1}
 .agenda span{display:block;font-size:16px;font-weight:700;margin-top:8px}
 .ch-art{right:6%;top:50%;transform:translateY(-50%);width:30%;max-width:380px;color:var(--gold);opacity:.22}
@@ -27,10 +27,10 @@
 .two ul{margin:8px 0 0;padding-left:20px}
 .scen{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:18px;align-items:start}
 .scen__list{display:flex;flex-direction:column;gap:8px}
-.scen__list button{text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:1px solid rgba(147,169,190,.3);background:rgba(15,42,68,.55);font-weight:700;font-size:15px;line-height:1.4}
-.scen__list button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.scen__list button{text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:15px;line-height:1.4}
+.scen__list button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .cov{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.cov>div{border-radius:14px;padding:14px;background:rgba(15,42,68,.06)}
+.cov>div{border-radius:14px;padding:14px;background:var(--paper);border:1px solid var(--line)}
 .cov b{display:block;color:var(--card-ink);font-size:16px}
 .cov .mk{font-size:28px;font-weight:900;line-height:1.2}
 .cov .y{color:#2F8A6E}.cov .n{color:var(--ember)}.cov .p{color:var(--gold-2)}
@@ -56,15 +56,8 @@
 <div class="deck"><div class="track">
 
 <!-- ============ 开场 ============ -->
-<section class="slide" data-ch="开场" data-title="封面" data-bg="#0A1C2E">
-  <svg class="slide__art cover-art" viewBox="0 0 540 400" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
-      <path d="M30 340h480"/>
-      <circle cx="150" cy="120" r="22"/><path d="M150 142v80l-30 70M150 222l34 66M150 170l-40 30M150 170l46 18"/>
-      <circle cx="330" cy="290" r="42"/><path d="M300 262l60 56M360 262l-60 56" opacity=".5"/>
-      <g stroke="var(--gold)"><rect x="380" y="90" width="120" height="44" rx="22" transform="rotate(-30 440 112)"/><path d="M425 100l26 26M425 126l26-26"/></g>
-    </g>
-  </svg>
+<section class="slide" data-ch="开场" data-title="封面" data-bg="#FBF6EC">
+  <img class="cover-model" src="/board/assets/cover-accident.webp" alt="" aria-hidden="true">
   <div class="slide__in">
     <p class="eyebrow rise">House of Protection · 地基</p>
     <h1 class="h-cover rise" style="--d:.08s">磕碰受伤、意外伤残，<br>谁来兜底？</h1>
@@ -72,7 +65,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="今天聊什么" data-bg="#0A1C2E">
+<section class="slide" data-title="今天聊什么" data-bg="#FBF6EC">
   <div class="slide__in">
     <p class="eyebrow rise">今天聊什么</p>
     <h2 class="h-sec rise" style="--d:.06s">从一个个场景开始</h2>
@@ -90,7 +83,7 @@
 </section>
 
 <!-- ============ 01 为什么需要 ============ -->
-<section class="slide chapter" data-ch="01 为什么需要" data-title="章节：为什么需要" data-bg="#0F2A44">
+<section class="slide chapter" data-ch="01 为什么需要" data-title="章节：为什么需要" data-bg="#F7EFDF">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><rect x="8" y="22" width="48" height="20" rx="10" transform="rotate(-35 32 32)"/><path d="M27 27l10 10M27 37l10-10"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">01</div>
@@ -99,7 +92,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="意外的两种代价" data-bg="#0F2A44">
+<section class="slide" data-title="意外的两种代价" data-bg="#F7EFDF">
   <div class="slide__in">
     <p class="eyebrow rise">两种代价</p>
     <h2 class="h-sec rise" style="--d:.06s">意外，分小的和大的</h2>
@@ -114,7 +107,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="五个场景，谁来赔" data-bg="#0F2A44">
+<section class="slide" data-title="五个场景，谁来赔" data-bg="#F7EFDF">
   <div class="slide__in">
     <p class="eyebrow rise">点一个场景</p>
     <h2 class="h-sec rise" style="--d:.06s">同一件事，工伤、住院险、意外险各管什么？</h2>
@@ -127,7 +120,7 @@
 </section>
 
 <!-- ============ 02 你已经有什么 ============ -->
-<section class="slide chapter" data-ch="02 你已经有什么" data-title="章节：你已经有什么" data-bg="#12324F">
+<section class="slide chapter" data-ch="02 你已经有什么" data-title="章节：你已经有什么" data-bg="#FFFBF3">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M10 56V14l22-6v48M32 22h22v34M6 56h52"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">02</div>
@@ -136,7 +129,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="已有保障各有边界" data-bg="#12324F">
+<section class="slide" data-title="已有保障各有边界" data-bg="#FFFBF3">
   <div class="slide__in">
     <p class="eyebrow rise">已有保障</p>
     <h2 class="h-sec rise" style="--d:.06s">四种常见的保障，各管一段</h2>
@@ -155,7 +148,7 @@
 </section>
 
 <!-- ============ 03 什么算意外 ============ -->
-<section class="slide chapter" data-ch="03 什么算意外、什么不赔" data-title="章节：什么算意外" data-bg="#0D2438">
+<section class="slide chapter" data-ch="03 什么算意外、什么不赔" data-title="章节：什么算意外" data-bg="#F1F5FB">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><circle cx="32" cy="32" r="24"/><path d="M26 24a6 6 0 1 1 8 6c-2 1-2 3-2 5M32 42v1"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">03</div>
@@ -164,9 +157,9 @@
   </div>
 </section>
 
-<section class="slide" data-title="考考你：这算不算意外" data-bg="#0D2438">
+<section class="slide" data-title="猜一猜：这算不算意外" data-bg="#F1F5FB">
   <div class="slide__in">
-    <p class="eyebrow rise">考考你</p>
+    <p class="eyebrow rise">一起猜一猜</p>
     <h2 class="h-sec rise" style="--d:.06s">意外 = 突然、非故意、外来的事件造成的伤害</h2>
     <p class="lede rise" style="--d:.1s">先猜一猜，再点开看答案。</p>
     <div class="grid g3 mt quiz">
@@ -180,13 +173,13 @@
   </div>
 </section>
 
-<section class="slide" data-title="常见的除外情况" data-bg="#0D2438">
+<section class="slide" data-title="常见的除外情况" data-bg="#F1F5FB">
   <div class="slide__in">
     <p class="eyebrow rise">提前知道</p>
     <h2 class="h-sec rise" style="--d:.06s">这些情况，意外险一般不赔</h2>
     <div class="grid g3 mt">
       <div class="card rise" style="--d:.1s"><h3>疾病引起的</h3><p>中风、心脏病发作导致的摔伤，原因是疾病。</p></div>
-      <div class="card rise" style="--d:.14s"><h3>故意自伤</h3><p>自残、自杀或企图自杀。</p></div>
+      <div class="card rise" style="--d:.14s"><h3>故意伤害自己</h3><p>包括自杀或企图自杀。</p></div>
       <div class="card rise" style="--d:.18s"><h3>酒精或药物影响</h3><p>醉酒、吸毒、未按医嘱用药下发生的意外。</p></div>
       <div class="card rise" style="--d:.22s"><h3>高风险职业或运动</h3><p>视条款而定；职业等级要如实告知。</p></div>
       <div class="card rise" style="--d:.26s"><h3>战争和违法行为</h3><p>战争、参与犯罪活动等。</p></div>
@@ -197,7 +190,7 @@
 </section>
 
 <!-- ============ 04 配置原则 ============ -->
-<section class="slide chapter" data-ch="04 配置原则" data-title="章节：配置原则" data-bg="#0F2A44">
+<section class="slide chapter" data-ch="04 配置原则" data-title="章节：配置原则" data-bg="#F7EFDF">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M4 30 32 8l28 22"/><path d="M10 26v30h44V26"/><path d="M4 56h56"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">04</div>
@@ -206,7 +199,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="四条配置原则" data-bg="#0F2A44">
+<section class="slide" data-title="四条配置原则" data-bg="#F7EFDF">
   <div class="slide__in">
     <p class="eyebrow rise">原则</p>
     <h2 class="h-sec rise" style="--d:.06s">意外险怎么配</h2>
@@ -220,7 +213,7 @@
 </section>
 
 <!-- ============ 05 档位对比 ============ -->
-<section class="slide chapter" data-ch="05 档位对比" data-title="章节：档位对比" data-bg="#12324F">
+<section class="slide chapter" data-ch="05 档位对比" data-title="章节：档位对比" data-bg="#FFFBF3">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><rect x="6" y="14" width="22" height="40" rx="3"/><rect x="36" y="6" width="22" height="48" rx="3"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">05</div>
@@ -229,7 +222,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="两个档位对比" data-bg="#12324F">
+<section class="slide" data-title="两个档位对比" data-bg="#FFFBF3">
   <div class="slide__in">
     <div class="kv rise"><div><p class="eyebrow">示例产品 · <span id="paName"></span></p><h2 class="h-sec">预算更轻，还是额度更高？</h2></div>
       <div class="seg" id="paSeg" data-noswipe><button data-v="1" aria-pressed="false">Plan 2</button><button data-v="2" aria-pressed="true">Plan 3</button></div></div>
@@ -241,7 +234,7 @@
 </section>
 
 <!-- ============ 06 算一算 ============ -->
-<section class="slide chapter" data-ch="06 算一算" data-title="章节：算一算" data-bg="#0D2438">
+<section class="slide chapter" data-ch="06 算一算" data-title="章节：算一算" data-bg="#F1F5FB">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><rect x="12" y="6" width="40" height="52" rx="4"/><path d="M20 16h24v10H20zM20 36h4M30 36h4M40 36h4M20 46h4M30 46h4M40 46h4"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">06</div>
@@ -250,7 +243,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="一次意外，能报多少" data-bg="#0D2438">
+<section class="slide" data-title="一次意外，能报多少" data-bg="#F1F5FB">
   <div class="slide__in">
     <p class="eyebrow rise">报销模拟</p>
     <h2 class="h-sec rise" style="--d:.06s">一次意外看门诊，能报多少？</h2>
@@ -265,7 +258,7 @@
       <div class="card rise" style="--d:.16s">
         <h3>结果</h3>
         <div class="bar mt-s"><span class="b-rider" id="sPa"></span><span class="b-self" id="sSelf"></span></div>
-        <div class="legend"><span><i style="background:#5FB3A8"></i>意外险报销</span><span><i style="background:var(--ember)"></i>自己付</span></div>
+        <div class="legend"><span><i style="background:#2E7D6F"></i>意外险报销</span><span><i style="background:var(--ember)"></i>自己付</span></div>
         <table class="brk" id="brk"></table>
       </div>
     </div>
@@ -273,7 +266,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="现场报价" data-bg="#0D2438">
+<section class="slide" data-title="现场报价" data-bg="#F1F5FB">
   <div class="slide__in">
     <p class="eyebrow rise">现场报价</p>
     <h2 class="h-sec rise" style="--d:.06s">意外险和住院险一起算，全家一页看完</h2>
@@ -285,7 +278,7 @@
 </section>
 
 <!-- ============ 07 案例 ============ -->
-<section class="slide chapter" data-ch="07 配置案例" data-title="章节：配置案例" data-bg="#12324F">
+<section class="slide chapter" data-ch="07 配置案例" data-title="章节：配置案例" data-bg="#FFFBF3">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="24" r="6"/><path d="M8 54c0-10 6-18 14-18s14 8 14 18M34 54c0-8 4-14 10-14s10 6 10 14"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">07</div>
@@ -294,7 +287,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="案例：5 岁孩子选哪一档" data-bg="#12324F">
+<section class="slide" data-title="案例：5 岁孩子选哪一档" data-bg="#FFFBF3">
   <div class="slide__in">
     <p class="eyebrow rise">案例 · <span id="cWho"></span></p>
     <h2 class="h-sec rise" style="--d:.06s">5 岁孩子的意外险：Plan 2 还是 Plan 3？</h2>
@@ -308,7 +301,7 @@
 </section>
 
 <!-- ============ 08 小结 ============ -->
-<section class="slide slide--scroll" data-ch="08 今日小结" data-title="今日小结" data-bg="#0A1C2E">
+<section class="slide slide--scroll" data-ch="08 今日小结" data-title="今日小结" data-bg="#FBF6EC">
   <div class="slide__in" style="margin-top:auto;margin-bottom:auto">
     <p class="eyebrow rise">今日小结</p>
     <h2 class="h-sec rise" style="--d:.06s">记住这四句话</h2>

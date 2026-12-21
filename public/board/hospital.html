@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0A1C2E">
+<meta name="theme-color" content="#FBF6EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/board/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/board/icon-180.png">
 <title>住院 · 小圆姐展示台</title>
@@ -18,7 +18,7 @@
 <style>
 .cover-art{right:4%;bottom:12%;width:44%;max-width:560px;color:var(--sail);opacity:.85}
 .agenda{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-.agenda button{text-align:left;min-height:110px;border-radius:16px;border:1px solid rgba(147,169,190,.3);background:rgba(15,42,68,.55);padding:16px}
+.agenda button{text-align:left;min-height:110px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);padding:16px}
 .agenda b{display:block;font-size:30px;color:var(--gold);font-weight:900;line-height:1}
 .agenda span{display:block;font-size:16px;font-weight:700;margin-top:8px}
 .ch-art{right:6%;top:50%;transform:translateY(-50%);width:30%;max-width:380px;color:var(--gold);opacity:.22}
@@ -26,8 +26,8 @@
 .stack{display:flex;flex-direction:column-reverse;gap:8px}
 .stack button{border:0;border-radius:14px;padding:16px 18px;text-align:left;color:#fff;font-weight:800;font-size:17px;min-height:64px;position:relative;transition:transform .2s, box-shadow .2s}
 .stack button small{display:block;font-weight:500;font-size:13px;opacity:.85}
-.stack button[aria-pressed="true"]{transform:translateX(10px);box-shadow:0 0 0 3px var(--gold)}
-.stack .l1{background:#7E97AF}.stack .l2{background:#2F6E9E}.stack .l3{background:#3F978C}.stack .l4{background:var(--ember)}
+.stack button[aria-pressed="true"]{transform:translateX(10px);box-shadow:0 0 0 3px var(--gold),0 10px 24px -12px rgba(30,42,94,.5)}
+.stack .l1{background:#8C97AE}.stack .l2{background:#2F55B8}.stack .l3{background:#2E7D6F}.stack .l4{background:var(--ember)}
 .sim{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:18px;align-items:start}
 .sim .ctrl>div{margin-bottom:16px}
 .sim .ctrl label{display:block;font-weight:800;color:var(--card-ink);font-size:15px;margin-bottom:6px}
@@ -38,8 +38,8 @@
 .idcards .card{min-height:0}
 .idcards ul{margin:6px 0 0;padding-left:18px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.chips button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px dashed rgba(147,169,190,.6);background:transparent;font-weight:700;font-size:15px}
-.chips button[aria-pressed="true"]{border-style:solid;border-color:var(--gold);background:rgba(214,169,76,.18)}
+.chips button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px dashed var(--line-2);background:var(--card);font-weight:700;font-size:15px}
+.chips button[aria-pressed="true"]{border-style:solid;border-color:var(--gold);background:var(--gold-tint);color:var(--gold-2)}
 .tools4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
 .tools4 button{text-align:left;min-height:110px}
 .tools4 b{font-size:21px;color:var(--card-ink);display:block}
@@ -55,18 +55,8 @@
 <div class="deck"><div class="track">
 
 <!-- ============ 开场 ============ -->
-<section class="slide" data-ch="开场" data-title="封面" data-bg="#0A1C2E">
-  <svg class="slide__art cover-art" viewBox="0 0 560 400" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
-      <path d="M40 330h480"/>
-      <path d="M90 330V200M90 270h300v60M390 330V250a30 30 0 0 0-30-30H200v50"/>
-      <circle cx="140" cy="235" r="26"/>
-      <path d="M440 330V120M440 120h60v60h-60"/>
-      <path d="M470 135v30M455 150h30" stroke="var(--gold)"/>
-      <circle cx="300" cy="90" r="40" stroke="var(--gold)"/>
-      <path d="M300 70v40M280 90h40" stroke="var(--gold)"/>
-    </g>
-  </svg>
+<section class="slide" data-ch="开场" data-title="封面" data-bg="#FBF6EC">
+  <img class="cover-model" src="/board/assets/cover-hospital.webp" alt="" aria-hidden="true">
   <svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rough-s"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <div class="slide__in">
     <p class="eyebrow rise">House of Protection · 地基</p>
@@ -75,7 +65,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="今天聊什么" data-bg="#0A1C2E">
+<section class="slide" data-title="今天聊什么" data-bg="#FBF6EC">
   <div class="slide__in">
     <p class="eyebrow rise">今天聊什么</p>
     <h2 class="h-sec rise" style="--d:.06s">今天按这个顺序聊</h2>
@@ -93,7 +83,7 @@
 </section>
 
 <!-- ============ 01 为什么需要 ============ -->
-<section class="slide chapter" data-ch="01 为什么需要" data-title="章节：为什么需要" data-bg="#0F2A44">
+<section class="slide chapter" data-ch="01 为什么需要" data-title="章节：为什么需要" data-bg="#F7EFDF">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M8 46V22M8 38h48v8M56 46V34a6 6 0 0 0-6-6H28v10"/><circle cx="18" cy="31" r="5"/><path d="M40 10v12M34 16h12"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">01</div>
@@ -102,7 +92,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="新加坡看病的三个特点" data-bg="#0F2A44">
+<section class="slide" data-title="新加坡看病的三个特点" data-bg="#F7EFDF">
   <div class="slide__in">
     <p class="eyebrow rise">先了解规则</p>
     <h2 class="h-sec rise" style="--d:.06s">新加坡看病，有三个特点</h2>
@@ -128,7 +118,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="去私立医院，只有政府医保会怎样" data-bg="#0F2A44">
+<section class="slide" data-title="去私立医院，只有政府医保会怎样" data-bg="#F7EFDF">
   <div class="slide__in">
     <p class="eyebrow rise">动手试一下</p>
     <h2 class="h-sec rise" style="--d:.06s">去私立医院，只靠 MediShield Life 够吗？</h2>
@@ -142,7 +132,7 @@
       <div class="card rise" style="--d:.16s">
         <h3>MediShield Life 最多赔多少</h3>
         <div class="bar mt-s"><span class="b-msl" id="mslIns"></span><span class="b-self" id="mslSelf"></span></div>
-        <div class="legend"><span><i style="background:#7E97AF"></i>MediShield Life</span><span><i style="background:var(--ember)"></i>自己付</span></div>
+        <div class="legend"><span><i style="background:#8C97AE"></i>MediShield Life</span><span><i style="background:var(--ember)"></i>自己付</span></div>
         <table class="brk">
           <tr><td>账单先按比例折算后，可以算进去的部分</td><td class="num" id="mslElig"></td></tr>
           <tr><td>减去免赔额（私立 S$3,500）和共付</td><td class="num" id="mslDed"></td></tr>
@@ -156,7 +146,7 @@
 </section>
 
 <!-- ============ 02 你已经有什么 ============ -->
-<section class="slide chapter" data-ch="02 你已经有什么" data-title="章节：你已经有什么" data-bg="#12324F">
+<section class="slide chapter" data-ch="02 你已经有什么" data-title="章节：你已经有什么" data-bg="#FFFBF3">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M8 24L32 10l24 14M12 24v24M24 24v24M40 24v24M52 24v24M6 54h52"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">02</div>
@@ -165,7 +155,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="按身份看已有保障" data-bg="#12324F">
+<section class="slide" data-title="按身份看已有保障" data-bg="#FFFBF3">
   <div class="slide__in">
     <p class="eyebrow rise">选你的身份</p>
     <div class="seg rise" style="--d:.06s" id="idSeg" data-noswipe>
@@ -179,7 +169,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="已有保障自查" data-bg="#12324F">
+<section class="slide" data-title="已有保障自查" data-bg="#FFFBF3">
   <div class="slide__in">
     <p class="eyebrow rise">一起勾一勾</p>
     <h2 class="h-sec rise" style="--d:.06s">你现在有哪些？</h2>
@@ -196,7 +186,7 @@
 </section>
 
 <!-- ============ 03 怎么赔 ============ -->
-<section class="slide chapter" data-ch="03 怎么赔、什么不赔" data-title="章节：怎么赔、什么不赔" data-bg="#0D2438">
+<section class="slide chapter" data-ch="03 怎么赔、什么不赔" data-title="章节：怎么赔、什么不赔" data-bg="#F1F5FB">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><rect x="10" y="8" width="44" height="48" rx="4"/><path d="M18 20h28M18 30h28M18 40h16"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">03</div>
@@ -205,7 +195,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="住院险的三层结构" data-bg="#0D2438">
+<section class="slide" data-title="住院险的三层结构" data-bg="#F1F5FB">
   <div class="slide__in">
     <p class="eyebrow rise">结构</p>
     <h2 class="h-sec rise" style="--d:.06s">一张账单，从下往上一层层付</h2>
@@ -222,7 +212,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="什么情况不赔或赔得少" data-bg="#0D2438">
+<section class="slide" data-title="什么情况不赔或赔得少" data-bg="#F1F5FB">
   <div class="slide__in">
     <p class="eyebrow rise">提前知道</p>
     <h2 class="h-sec rise" style="--d:.06s">这些情况，不赔或赔得少</h2>
@@ -239,7 +229,7 @@
 </section>
 
 <!-- ============ 04 配置原则 ============ -->
-<section class="slide chapter" data-ch="04 配置原则" data-title="章节：配置原则" data-bg="#0F2A44">
+<section class="slide chapter" data-ch="04 配置原则" data-title="章节：配置原则" data-bg="#F7EFDF">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M4 30 32 8l28 22"/><path d="M10 26v30h44V26"/><path d="M4 56h56"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">04</div>
@@ -248,14 +238,14 @@
   </div>
 </section>
 
-<section class="slide" data-title="四条配置原则" data-bg="#0F2A44">
+<section class="slide" data-title="四条配置原则" data-bg="#F7EFDF">
   <div class="slide__in">
     <p class="eyebrow rise">原则</p>
     <h2 class="h-sec rise" style="--d:.06s">住院险怎么配</h2>
     <div class="grid g4 mt">
-      <div class="card rise" style="--d:.1s"><svg class="ico" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M4 56h56M10 56V40h44v16"/><path d="M18 40V28h28v12"/></g></svg><h3>① 先打地基</h3><p>住院险是全家第一张保单。没有它，其他保障再多，一场大病也可能先掏空储蓄。</p></div>
+      <div class="card rise" style="--d:.1s"><svg class="ico" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M4 56h56M10 56V40h44v16"/><path d="M18 40V28h28v12"/></g></svg><h3>① 先打地基</h3><p>住院险是全家第一张保单。有了它，一场大病的账单才不会直接落到家里的储蓄上。</p></div>
       <div class="card rise" style="--d:.16s"><svg class="ico" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M32 56s18-16 18-30a18 18 0 0 0-36 0c0 14 18 30 18 30z"/><circle cx="32" cy="26" r="6"/></g></svg><h3>② 按想去哪看病选级别</h3><p>能接受公立多人房、或想要单人房、或想看私立专科——这决定配公立 B1、A 级还是私立计划。</p></div>
-      <div class="card rise" style="--d:.22s"><svg class="ico" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M10 44h44M10 44V20M54 44V20"/><path d="M10 20h44" stroke-dasharray="4 5"/><path d="M22 34l6 6 14-14"/></g></svg><h3>③ 让自付有上限</h3><p>只买主险，共付比例不封顶；加上附加险，自付一年有上限，大账单也心里有数。</p></div>
+      <div class="card rise" style="--d:.22s"><svg class="ico" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><path d="M10 44h44M10 44V20M54 44V20"/><path d="M10 20h44" stroke-dasharray="4 5"/><path d="M22 34l6 6 14-14"/></g></svg><h3>③ 让自付有上限</h3><p>只买主险，共付部分没有上限；加上附加险，一年自付有上限，遇到大账单也心里有数。</p></div>
       <div class="card rise" style="--d:.28s"><svg class="ico" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><circle cx="32" cy="32" r="22"/><path d="M32 18v14l9 6"/></g></svg><h3>④ 趁健康、趁早</h3><p>核保看现在的身体；保费随年龄上涨。主险可以用 MediSave 付（每人每年有上限），附加险付现金。</p></div>
     </div>
     <p class="note">MediSave 可付主险的额度：40 岁及以下每年 S$300、41–70 岁 S$600、71 岁以上 S$900（超出的部分付现金）。</p>
@@ -263,7 +253,7 @@
 </section>
 
 <!-- ============ 05 方案对比 ============ -->
-<section class="slide chapter" data-ch="05 方案对比" data-title="章节：方案对比" data-bg="#12324F">
+<section class="slide chapter" data-ch="05 方案对比" data-title="章节：方案对比" data-bg="#FFFBF3">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><rect x="6" y="14" width="22" height="40" rx="3"/><rect x="36" y="6" width="22" height="48" rx="3"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">05</div>
@@ -272,10 +262,10 @@
   </div>
 </section>
 
-<section class="slide" data-title="四个级别对比" data-bg="#12324F">
+<section class="slide" data-title="四个级别对比" data-bg="#FFFBF3">
   <div class="slide__in">
     <div class="kv rise"><div><p class="eyebrow">对比</p><h2 class="h-sec">从只有政府医保，到私立计划</h2></div>
-      <div class="seg" id="tierSeg" data-noswipe><button data-v="0" aria-pressed="false">只有 MSL</button><button data-v="1" aria-pressed="false">公立 B1</button><button data-v="2" aria-pressed="true">公立 A 级</button><button data-v="3" aria-pressed="false">私立</button></div></div>
+      <div class="seg" id="tierSeg" data-noswipe><button data-v="0" aria-pressed="false">只有政府医保</button><button data-v="1" aria-pressed="false">公立 B1</button><button data-v="2" aria-pressed="true">公立 A 级</button><button data-v="3" aria-pressed="false">私立</button></div></div>
     <div class="card mt-s rise" style="--d:.1s;padding:8px 16px">
       <table class="tbl" id="tierTbl">
         <colgroup><col style="width:17%"><col><col><col><col></colgroup>
@@ -291,11 +281,11 @@
         </tbody>
       </table>
     </div>
-    <p class="note">MSL 每年最高赔付按 MOH 2026 年 6 月起额度。各计划的具体额度、免赔额和封顶以产品条款为准。</p>
+    <p class="note">MediShield Life 每年最高赔付按 MOH 2026 年 6 月起额度。各计划的具体额度、免赔额和封顶以产品条款为准。</p>
   </div>
 </section>
 
-<section class="slide" data-title="外籍家庭和常回国看病" data-bg="#12324F">
+<section class="slide" data-title="外籍家庭和常回国看病" data-bg="#FFFBF3">
   <div class="slide__in">
     <p class="eyebrow rise">另一种选择</p>
     <h2 class="h-sec rise" style="--d:.06s">外籍家庭、常回国看病：<br>新加坡计划还是全球医疗险？</h2>
@@ -308,7 +298,7 @@
 </section>
 
 <!-- ============ 06 算一算 ============ -->
-<section class="slide chapter" data-ch="06 算一算" data-title="章节：算一算" data-bg="#0D2438">
+<section class="slide chapter" data-ch="06 算一算" data-title="章节：算一算" data-bg="#F1F5FB">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><rect x="12" y="6" width="40" height="52" rx="4"/><path d="M20 16h24v10H20zM20 36h4M30 36h4M40 36h4M20 46h4M30 46h4M40 46h4"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">06</div>
@@ -317,7 +307,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="一张账单，自己付多少" data-bg="#0D2438">
+<section class="slide" data-title="一张账单，自己付多少" data-bg="#F1F5FB">
   <div class="slide__in">
     <p class="eyebrow rise">账单模拟</p>
     <h2 class="h-sec rise" style="--d:.06s">一张住院账单，自己付多少？</h2>
@@ -331,7 +321,7 @@
       <div class="card rise" style="--d:.16s">
         <h3>结果</h3>
         <div class="bar mt-s"><span class="b-ins" id="sIns"></span><span class="b-self" id="sSelf"></span></div>
-        <div class="legend"><span><i style="background:#2F6E9E"></i>保险赔</span><span><i style="background:var(--ember)"></i>自己付</span></div>
+        <div class="legend"><span><i style="background:#2F55B8"></i>保险赔</span><span><i style="background:var(--ember)"></i>自己付</span></div>
         <table class="brk" id="brk"></table>
       </div>
     </div>
@@ -339,7 +329,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="现场报价" data-bg="#0D2438">
+<section class="slide" data-title="现场报价" data-bg="#F1F5FB">
   <div class="slide__in">
     <p class="eyebrow rise">现场报价</p>
     <h2 class="h-sec rise" style="--d:.06s">按你家的年龄和身份，现场算保费</h2>
@@ -353,7 +343,7 @@
 </section>
 
 <!-- ============ 07 案例 ============ -->
-<section class="slide chapter" data-ch="07 配置案例" data-title="章节：配置案例" data-bg="#12324F">
+<section class="slide chapter" data-ch="07 配置案例" data-title="章节：配置案例" data-bg="#FFFBF3">
   <svg class="slide__art ch-art" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough-s)"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="24" r="6"/><path d="M8 54c0-10 6-18 14-18s14 8 14 18M34 54c0-8 4-14 10-14s10 6 10 14"/></g></svg>
   <div class="slide__in">
     <div class="chapter__num rise">07</div>
@@ -362,7 +352,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="案例：5 岁孩子，公立还是私立" data-bg="#12324F">
+<section class="slide" data-title="案例：5 岁孩子，公立还是私立" data-bg="#FFFBF3">
   <div class="slide__in">
     <p class="eyebrow rise">案例一 · <span id="c1who"></span></p>
     <h2 class="h-sec rise" style="--d:.06s">孩子的住院 + 意外：私立优先，还是公立优先？</h2>
@@ -375,7 +365,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="案例：五口之家要不要升级" data-bg="#12324F">
+<section class="slide" data-title="案例：五口之家要不要升级" data-bg="#FFFBF3">
   <div class="slide__in">
     <p class="eyebrow rise">案例二 · <span id="c2who"></span></p>
     <h2 class="h-sec rise" style="--d:.06s">全家都有 MediShield Life：升不升级，升公立还是私立？</h2>
@@ -389,7 +379,7 @@
 </section>
 
 <!-- ============ 08 小结 ============ -->
-<section class="slide slide--scroll" data-ch="08 今日小结" data-title="今日小结" data-bg="#0A1C2E">
+<section class="slide slide--scroll" data-ch="08 今日小结" data-title="今日小结" data-bg="#FBF6EC">
   <div class="slide__in" style="margin-top:auto;margin-bottom:auto">
     <p class="eyebrow rise">今日小结</p>
     <h2 class="h-sec rise" style="--d:.06s">记住这四句话</h2>
@@ -457,7 +447,7 @@
     ],
     ep: [
       ['已经有', ['没有 MediShield Life，不能用政府津贴', '主要靠公司团体医疗（如果公司有买）']],
-      ['还缺什么', ['团险额度常有每项限额，家属不一定包括', '离职、换工作、退休就没了', '需要自己配私人医疗险，或全球医疗险']]
+      ['还缺什么', ['团险额度常有每项限额，家属不一定包括', '离职、换工作、退休就没了', '可以自己配私人医疗险，或全球医疗险']]
     ],
     wp: [
       ['已经有', ['雇主必须买医疗保险，年度赔付至少 S$60,000', '超过 S$15,000 的部分：保险公司付 75%、雇主付 25%', '主要保住院和日间手术']],
@@ -476,10 +466,10 @@
   function hasOut() {
     var lines = [];
     if (!has.msl && !has.ip) lines.push('先确认身份：公民 / PR 一定有 MediShield Life；外国人需要私人医疗险。');
-    if (has.msl && !has.ip) lines.push('只有政府医保：住单人房、去私立的自付会很多，可以考虑升级。');
-    if (has.ip && !has.rider) lines.push('有主险没有附加险：共付 10% 不封顶，大账单自付可能好几万。');
-    if (has.group && !has.ip) lines.push('依赖公司团险：离职、退休就没了，而且之后再买要重新核保。');
-    if (has.ip && has.rider) lines.push('地基已经打好。可以检查级别是否合适、家人是否都有。');
+    if (has.msl && !has.ip) lines.push('目前只有政府医保：如果想住单人房或去私立医院，自付会比较多，可以看看升级方案。');
+    if (has.ip && !has.rider) lines.push('有主险、还没有附加险：共付 10% 没有上限，遇到大账单，自付可能比较多。');
+    if (has.group && !has.ip) lines.push('主要靠公司团险：离职、退休就没了，而且之后再买要重新核保。');
+    if (has.ip && has.rider) lines.push('地基已经打好了。接下来可以看看级别合不合适、家人是不是都配齐了。');
     if (!has.family) lines.push('家人（孩子、父母）也要一起看，尤其是父母，年纪越大越难投保。');
     $('hasOut').innerHTML = '<h3>初步看下来</h3><ul>' + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>';
   }

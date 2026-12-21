@@ -4,276 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0A1C2E">
+<meta name="theme-color" content="#0B1A30">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小圆姐展示台">
 <link rel="manifest" href="/board/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/board/icon-180.png">
-<title>小圆姐 · 展示台</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>保障之家 · 小圆姐展示台</title>
 <link rel="stylesheet" href="/board/assets/board.css">
-<style>
-body{overflow:hidden}
-.home{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(320px,1fr);gap:26px;
-  padding:calc(var(--bar) + var(--safe-t) + 6px) calc(30px + var(--safe-r)) calc(22px + var(--safe-b)) calc(30px + var(--safe-l))}
-.home__house{position:relative;display:flex;flex-direction:column;min-height:0}
-.home__house h1{font-size:clamp(26px,3vw,36px)}
-.home__house .lede{font-size:16px;margin-top:4px}
-.house{flex:1;min-height:0;width:100%;margin-top:6px}
-.house .room{cursor:pointer}
-.house .room rect,.house .room path.shape{fill:rgba(147,169,190,.07);stroke:var(--sail);stroke-width:2.2;transition:fill .3s}
-.house .room.live rect,.house .room.live path.shape{fill:rgba(214,169,76,.20)}
-.house .room:active rect,.house .room:active path.shape{fill:rgba(214,169,76,.35)}
-.house .room.sel rect,.house .room.sel path.shape{fill:rgba(214,169,76,.42);stroke:var(--gold)}
-.house .room.pick rect,.house .room.pick path.shape{stroke:var(--gold);stroke-width:4;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{stroke-opacity:.35}}
-.house text{fill:var(--sail);font-family:var(--sans);font-weight:800;text-anchor:middle;pointer-events:none}
-.house text.sub{fill:var(--mist);font-weight:600;font-size:14px}
-.house text.badge{fill:var(--ink);font-size:12px;font-weight:800}
-.house .ic{color:var(--gold);pointer-events:none}
-.house .floorlab{fill:var(--mist);font-size:12px;font-weight:700;letter-spacing:.2em;text-anchor:end}
-.side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-.side h2{font-size:15px;letter-spacing:.16em;color:var(--gold);font-weight:800}
-.scenes{display:flex;flex-wrap:wrap;gap:8px}
-.scene{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(147,169,190,.4);background:rgba(15,42,68,.6);font-size:15px;font-weight:700}
-.scene[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.info{flex:0 0 auto}
-.info .q{font-size:23px;font-weight:900;color:var(--card-ink);line-height:1.35;margin:4px 0 10px}
-.info ol{margin:8px 0 0;padding-left:20px}
-.info ol li{margin:6px 0;color:var(--card-ink);font-weight:700}
-.info ol li small{font-weight:500;color:var(--card-sub)}
-.info .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--card-ink);color:var(--ice-1);
-  text-decoration:none;font-weight:800;font-size:16px;margin-top:14px;border:0}
-.info .soon{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--gold-2)}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quick button{min-height:60px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid rgba(147,169,190,.3);background:rgba(15,42,68,.55);font-size:14.5px;font-weight:700;line-height:1.35}
-.quick button small{display:block;font-weight:500;color:var(--mist);font-size:12px}
-.foot{font-size:12px;color:var(--mist);margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.foot button{background:none;border:0;color:var(--mist);text-decoration:underline;font-size:12px;min-height:44px}
-@media (max-width:900px){.home{grid-template-columns:1fr;overflow-y:auto;position:static;height:auto}body{overflow:auto}.house{height:62vw}}
-</style>
+<link rel="stylesheet" href="/board/assets/v3.css">
 </head>
-<body>
-
-<main class="home">
-  <section class="home__house">
-    <h1>先打好地基，再一层层往上搭</h1>
-    <p class="lede">点房子的任何一个部位，看看那一层保护的是什么。</p>
-
-    <svg class="house" viewBox="100 52 890 600" preserveAspectRatio="xMidYMid meet" role="group" aria-label="House of Protection 保障之家">
-      <defs>
-        <filter id="rough-s"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-        <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
-        <!-- 手绘线稿图标 64×64 -->
-        <symbol id="i-hospital" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 46V22M8 38h48v8M56 46V34a6 6 0 0 0-6-6H28v10"/><circle cx="18" cy="31" r="5"/><path d="M40 10v12M34 16h12"/></g></symbol>
-        <symbol id="i-accident" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="22" width="48" height="20" rx="10" transform="rotate(-35 32 32)"/><path d="M27 27l10 10M27 37l10-10"/></g></symbol>
-        <symbol id="i-life" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30a24 24 0 0 1 48 0z"/><path d="M32 30v20a5 5 0 0 1-10 0"/><path d="M32 6v2"/></g></symbol>
-        <symbol id="i-ci" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z"/><path d="M14 32h10l4-8 6 14 4-6h12"/></g></symbol>
-        <symbol id="i-disability" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 44h12l8-16 8 16h16"/><path d="M42 18h12v10M54 18L42 30"/><path d="M10 52h44"/></g></symbol>
-        <symbol id="i-care" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="12" r="5"/><path d="M30 18v16h14l6 14"/><path d="M22 28a14 14 0 1 0 16 20"/></g></symbol>
-        <symbol id="i-savings" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18h28M20 18c-6 6-8 12-8 20 0 10 8 16 20 16s20-6 20-16c0-8-2-14-8-20"/><path d="M24 10h16l-4 8H28z"/><path d="M32 30v14M27 34h8a3 3 0 0 1 0 6h-6"/></g></symbol>
-        <symbol id="i-invest" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 54h48M8 54V10"/><path d="M14 44l12-12 8 7 16-19"/><path d="M42 20h8v8"/></g></symbol>
-        <symbol id="i-retire" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="16" r="7"/><path d="M8 44c8-4 14-4 22 0s14 4 26 0M8 54c8-4 14-4 22 0s14 4 26 0"/><path d="M14 36l6-14 10 4"/></g></symbol>
-        <symbol id="i-legacy" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 56V30M32 40l-9-7M32 36l9-8"/><path d="M20 30a12 12 0 0 1 2-20 12 12 0 0 1 20 0 12 12 0 0 1 2 20z"/><path d="M18 56h28"/></g></symbol>
-        <symbol id="i-corp" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 56V14l22-6v48M32 22h22v34M6 56h52"/><path d="M18 20h6M18 30h6M18 40h6M40 32h6M40 42h6"/></g></symbol>
-        <symbol id="i-gov" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24L32 10l24 14M12 24v24M24 24v24M40 24v24M52 24v24M6 54h52"/></g></symbol>
-      </defs>
-
-      <!-- 地面与草 -->
-      <g filter="url(#rough)" stroke="var(--mist)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7">
-        <path d="M30 640 Q 500 632 975 641"/>
-        <path d="M60 640l6-10M70 640l4-12M880 641l6-11M892 641l3-9M260 638l4-9M700 640l5-10"/>
-      </g>
-
-      <!-- 屋顶：传承 -->
-      <g class="room" data-room="legacy" tabindex="0" role="button" aria-label="传承" filter="url(#rough-s)">
-        <path class="shape" d="M150 222 L500 64 L850 222 Z"/>
-        <use href="#i-legacy" class="ic" x="474" y="104" width="52" height="52"/>
-        <text x="500" y="186" font-size="26">传承</text>
-        <text class="sub" x="500" y="208">把财富稳妥交给下一代</text>
-      </g>
-      <!-- 烟囱 -->
-      <path d="M700 150 V104 H740 V168" fill="none" stroke="var(--sail)" stroke-width="2.2" filter="url(#rough-s)"/>
-
-      <!-- 理财层 -->
-      <text class="floorlab" x="160" y="280">理财</text>
-      <g class="room" data-room="savings" tabindex="0" role="button" aria-label="储蓄" filter="url(#rough-s)">
-        <rect x="180" y="222" width="213" height="120"/><use href="#i-savings" class="ic" x="262" y="236" width="48" height="48"/>
-        <text x="286" y="312" font-size="23">储蓄</text><text class="sub" x="286" y="332">教育金 · 备用金</text>
-      </g>
-      <g class="room" data-room="invest" tabindex="0" role="button" aria-label="投资" filter="url(#rough-s)">
-        <rect x="393" y="222" width="214" height="120"/><use href="#i-invest" class="ic" x="476" y="236" width="48" height="48"/>
-        <text x="500" y="312" font-size="23">投资</text><text class="sub" x="500" y="332">长期增值</text>
-      </g>
-      <g class="room" data-room="retire" tabindex="0" role="button" aria-label="退休" filter="url(#rough-s)">
-        <rect x="607" y="222" width="213" height="120"/><use href="#i-retire" class="ic" x="690" y="236" width="48" height="48"/>
-        <text x="714" y="312" font-size="23">退休</text><text class="sub" x="714" y="332">CPF · SRS · 现金流</text>
-      </g>
-
-      <!-- 四面墙：收入与家庭 -->
-      <text class="floorlab" x="160" y="410">家庭</text>
-      <g class="room" data-room="life" tabindex="0" role="button" aria-label="人寿" filter="url(#rough-s)">
-        <rect x="180" y="342" width="160" height="132"/><use href="#i-life" class="ic" x="236" y="358" width="48" height="48"/>
-        <text x="260" y="436" font-size="22">人寿</text><text class="sub" x="260" y="456">家庭责任</text>
-      </g>
-      <g class="room" data-room="ci" tabindex="0" role="button" aria-label="重疾" filter="url(#rough-s)">
-        <rect x="340" y="342" width="160" height="132"/><use href="#i-ci" class="ic" x="396" y="358" width="48" height="48"/>
-        <text x="420" y="436" font-size="22">重疾</text><text class="sub" x="420" y="456">收入中断</text>
-      </g>
-      <g class="room" data-room="disability" tabindex="0" role="button" aria-label="重残" filter="url(#rough-s)">
-        <rect x="500" y="342" width="160" height="132"/><use href="#i-disability" class="ic" x="556" y="358" width="48" height="48"/>
-        <text x="580" y="436" font-size="22">重残</text><text class="sub" x="580" y="456">失去工作能力</text>
-      </g>
-      <g class="room" data-room="care" tabindex="0" role="button" aria-label="残疾护理" filter="url(#rough-s)">
-        <rect x="660" y="342" width="160" height="132"/><use href="#i-care" class="ic" x="716" y="358" width="48" height="48"/>
-        <text x="740" y="436" font-size="22">残疾护理</text><text class="sub" x="740" y="456">长期照护</text>
-      </g>
-
-      <!-- 地基：住院 + 意外 -->
-      <text class="floorlab" x="160" y="530">地基</text>
-      <g class="room live" data-room="hospital" tabindex="0" role="button" aria-label="住院" filter="url(#rough-s)">
-        <rect x="180" y="474" width="320" height="110"/><use href="#i-hospital" class="ic" x="206" y="500" width="58" height="58"/>
-        <text x="350" y="530" font-size="26">住院</text><text class="sub" x="350" y="554">生病住院，钱从哪里来</text>
-        <rect x="430" y="484" width="58" height="24" rx="12" fill="var(--gold)" stroke="none"/><text class="badge" x="459" y="501">可讲</text>
-      </g>
-      <g class="room live" data-room="accident" tabindex="0" role="button" aria-label="意外" filter="url(#rough-s)">
-        <rect x="500" y="474" width="320" height="110"/><use href="#i-accident" class="ic" x="526" y="500" width="58" height="58"/>
-        <text x="670" y="530" font-size="26">意外</text><text class="sub" x="670" y="554">磕碰受伤、意外伤残</text>
-        <rect x="750" y="484" width="58" height="24" rx="12" fill="var(--gold)" stroke="none"/><text class="badge" x="779" y="501">可讲</text>
-      </g>
-
-      <!-- 地下：政府基础保障 -->
-      <g class="room gov" data-room="gov" tabindex="0" role="button" aria-label="政府基础保障" filter="url(#rough-s)">
-        <rect x="180" y="584" width="640" height="48" style="fill:rgba(147,169,190,.16);stroke-dasharray:7 6"/>
-        <use href="#i-gov" class="ic" x="200" y="590" width="34" height="34"/>
-        <text x="520" y="614" font-size="16">政府基础保障 · MediShield Life · CareShield Life · DPS</text>
-      </g>
-
-      <!-- 配楼：企业 -->
-      <g class="room" data-room="corporate" tabindex="0" role="button" aria-label="企业" filter="url(#rough-s)">
-        <path class="shape" d="M846 632 V430 L912 384 L978 430 V632 Z"/>
-        <use href="#i-corp" class="ic" x="888" y="440" width="48" height="48"/>
-        <text x="912" y="524" font-size="22">企业</text>
-        <text class="sub" x="912" y="546">员工福利</text><text class="sub" x="912" y="564">团险 · 工伤</text>
-      </g>
-    </svg>
+<body class="v3">
+<main class="v3m">
+  <section class="st" aria-label="建筑展厅">
+    <div class="st-head">
+      <div><p>Family House</p><h1>家庭财富与保障</h1></div>
+      <button class="st-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>整体视图</button>
+    </div>
+    <div class="st-frame"></div>
   </section>
-
-  <aside class="side">
-    <div>
-      <h2>从客户的情况开始</h2>
-      <div class="scenes mt-s" id="scenes"></div>
-    </div>
-
-    <div class="card info" id="info" aria-live="polite"></div>
-
-    <div>
-      <h2>工具箱</h2>
-      <div class="quick mt-s">
-        <button data-open-tool="family">家庭保障计算器<small>住院 + 意外</small></button>
-        <button data-open-tool="quote">四步报价向导<small>住院 + 意外</small></button>
-        <button data-open-tool="global">新加坡 vs 全球医疗<small>外籍 / 常回国</small></button>
-        <button data-open-tool="pwv">PWV 方案生成器<small>储蓄 · 投资</small></button>
-      </div>
-    </div>
-
-    <div class="foot">
-      <span>仅供讲解 · 以计划书和条款为准</span>
-      <form method="post" action="/api/board/logout"><button type="submit">退出登录</button></form>
-    </div>
+  <aside class="pn" aria-label="咨询面板">
+    <div class="pn-body"></div>
+    <p class="pn-legal">仅供讲解参考，不构成保险建议；保费、承保和赔付以保险公司正式文件为准。</p>
   </aside>
 </main>
-
 <script src="/board/assets/qrcode.js"></script>
 <script src="/board/assets/board.js"></script>
-<script>
-(function () {
-  Board.init({});
-
-  // 各个房间：客户关心的问题 + 上线状态（第几期）
-  var ROOMS = {
-    hospital:  { name: '住院', q: '生病住院，钱从哪里来？', url: '/board/hospital.html', pts: ['政府医保保了什么、缺了什么', '公立、私立怎么选', '一张账单，自己付多少', '现场报价'] },
-    accident:  { name: '意外', q: '磕碰受伤、意外伤残，谁来兜底？', url: '/board/accident.html', pts: ['工伤、住院险、意外险各管什么', '什么算意外、什么不赔', '档位怎么选', '现场报价'] },
-    life:      { name: '人寿', q: '如果我不在了，家人的生活怎么办？', phase: 2 },
-    ci:        { name: '重疾', q: '确诊大病，收入中断的几年怎么过？', phase: 2 },
-    disability:{ name: '重残', q: '失去工作能力，收入怎么补上？', phase: 3 },
-    care:      { name: '残疾护理', q: '失能或年老，需要长期照护怎么办？', phase: 3 },
-    savings:   { name: '储蓄', q: '教育金、备用金，怎么稳稳地攒？', phase: 2 },
-    invest:    { name: '投资', q: '长期投资，跌的时候怎么拿得住？', phase: 2 },
-    retire:    { name: '退休', q: '不工作以后，每个月有多少钱可以花？', phase: 2 },
-    legacy:    { name: '传承', q: '怎么把财富稳妥地留给下一代？', phase: 3 },
-    corporate: { name: '企业', q: '员工福利怎么配，公司风险怎么管？', phase: 3,
-      extra: '员工医疗福利、团体寿险 / 重疾由小圆姐规划；工伤、商务差旅、关键人物与股东保障，由集团旗下 iCare General Insurance 提供方案。' },
-    gov:       { name: '政府基础保障', q: '政府已经给了什么？', info: true,
-      pts: ['MediShield Life：公民和 PR 自动参加、终身、既往病症也保；按项目限额赔，主要针对公立 B2 / C 级病房的账单', 'CareShield Life：1980 年及以后出生的公民和 PR 从 30 岁起自动参加；严重失能时每月赔付，2026 年起约 S$689 / 月', 'DPS 家属保障计划：CPF 会员的定期寿险，身故、末期疾病、完全永久残疾赔付，60 岁前最高 S$70,000，60–65 岁 S$55,000'] }
-  };
-
-  // 场景入口：按客户的人生阶段，推荐先讲哪几层
-  var SCENES = [
-    { name: '刚来新加坡', rooms: ['hospital', 'accident', 'life'], tip: '先确认身份：外国人没有 MediShield Life，看雇主保险和全球医疗险' },
-    { name: '刚有孩子', rooms: ['hospital', 'accident', 'life', 'ci', 'savings'], tip: '孩子先配住院 + 意外；父母补足家庭责任，再规划教育金' },
-    { name: '买了房', rooms: ['life', 'ci', 'disability'], tip: '房贷期间，重点是收入断了以后房贷谁来供' },
-    { name: '家庭支柱 40+', rooms: ['ci', 'life', 'care', 'retire'], tip: '保障查漏补缺，同时开始算退休现金流' },
-    { name: '快退休', rooms: ['retire', 'hospital', 'care', 'legacy'], tip: '现金流、医疗保费上涨、长期护理和传承' },
-    { name: '公司团险', rooms: ['corporate'], tip: '员工福利预算、团体医疗，以及工伤和关键人物保障' }
-  ];
-
-  var info = document.getElementById('info');
-  var house = document.querySelector('.house');
-  var scenesEl = document.getElementById('scenes');
-
-  function li(arr) { return '<ol>' + arr.map(function (p) { return '<li><small>' + p + '</small></li>'; }).join('') + '</ol>'; }
-
-  function showRoom(key) {
-    var r = ROOMS[key]; if (!r) return;
-    house.querySelectorAll('.room').forEach(function (g) { g.classList.toggle('sel', g.getAttribute('data-room') === key); });
-    var html = '<span class="tag">' + r.name + '</span><div class="q">' + r.q + '</div>';
-    if (r.pts) html += li(r.pts);
-    if (r.extra) html += '<p>' + r.extra + '</p>';
-    if (r.url) html += '<a class="go" href="' + r.url + '">开始讲解 →</a>';
-    else if (r.phase) html += '<span class="soon">这一层的讲解在第 ' + r.phase + ' 期上线</span>';
-    info.innerHTML = html;
-  }
-
-  function showScene(s, btn) {
-    scenesEl.querySelectorAll('.scene').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-    house.querySelectorAll('.room').forEach(function (g) { g.classList.remove('sel'); g.classList.toggle('pick', s.rooms.indexOf(g.getAttribute('data-room')) > -1); });
-    var html = '<span class="tag">' + s.name + '</span><div class="q">建议按这个顺序聊</div><ol>';
-    s.rooms.forEach(function (k) {
-      var r = ROOMS[k];
-      html += '<li>' + (r.url ? '<a href="' + r.url + '">' + r.name + '</a>' : r.name) + ' <small>' + (r.url ? '· 可讲' : '· 第 ' + r.phase + ' 期') + '</small></li>';
-    });
-    html += '</ol><p class="mt-s">' + s.tip + '</p>';
-    var first = s.rooms.map(function (k) { return ROOMS[k]; }).filter(function (r) { return r.url; })[0];
-    if (first) html += '<a class="go" href="' + first.url + '">从「' + first.name + '」开始 →</a>';
-    info.innerHTML = html;
-  }
-
-  SCENES.forEach(function (s) {
-    var b = document.createElement('button');
-    b.className = 'scene'; b.textContent = s.name; b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () { showScene(s, b); });
-    scenesEl.appendChild(b);
-  });
-
-  house.addEventListener('click', function (e) {
-    var g = e.target.closest('.room'); if (!g) return;
-    scenesEl.querySelectorAll('.scene').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-    house.querySelectorAll('.room.pick').forEach(function (x) { x.classList.remove('pick'); });
-    showRoom(g.getAttribute('data-room'));
-  });
-  house.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { var g = e.target.closest('.room'); if (g) { e.preventDefault(); showRoom(g.getAttribute('data-room')); } }
-  });
-
-  info.innerHTML = '<span class="tag">怎么用</span><div class="q">点房子的一层，或者先选客户的情况</div>' +
-    '<p>地基是住院和意外，每个人都该有；四面墙保护家庭收入；上面是理财，屋顶是传承。</p>' +
-    '<p class="mt-s">讲解中随时可以打开右上角的<b>工具箱</b>现场报价，或者点<b>留资</b>让客户扫码领资料。</p>';
-})();
-</script>
+<script src="/board/assets/v3.js"></script>
 </body>
 </html>
