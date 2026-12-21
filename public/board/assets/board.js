@@ -66,15 +66,16 @@
 
   /* ---------- 顶栏 ---------- */
   function buildTopbar() {
-    var bar = el('<header class="topbar">' +
+    var bar = el('<header class="topbar topbar--dark">' +
       '<a class="topbar__home" href="/board/index.html" aria-label="回到首页">' + SVG.house +
       '<span class="topbar__brand">小圆姐 · 展示台<small>HOUSE OF PROTECTION</small></span></a>' +
       (cfg.title ? '<span class="topbar__crumb">/ <b>' + cfg.title + '</b> <span data-crumb></span></span>' : '') +
       '<span class="topbar__sp"></span>' +
       ($('.deck') ? '<button class="tbtn" data-act="toc" aria-label="目录">' + SVG.list + '<span>目录</span></button>' : '') +
       '<button class="tbtn" data-act="tools" aria-label="工具箱">' + SVG.tools + '<span>工具箱</span></button>' +
-      '<button class="tbtn" data-act="hide" aria-pressed="false" aria-label="隐藏数字">' + SVG.eye + '<span>隐藏数字</span></button>' +
+      (cfg.home ? '' : '<button class="tbtn" data-act="hide" aria-pressed="false" aria-label="隐藏数字">' + SVG.eye + '<span>隐藏数字</span></button>') +
       (cfg.leadItems ? '<button class="tbtn tbtn--gold" data-act="lead" aria-label="留资">' + SVG.qr + '<span>留资</span></button>' : '') +
+      (cfg.home ? '<form method="post" action="/api/board/logout" class="topbar__out"><button type="submit" class="tbtn tbtn--ghost">退出</button></form>' : '') +
       '</header>');
     document.body.appendChild(bar);
     bar.addEventListener('click', function (e) {
@@ -172,6 +173,10 @@
     var track = $('.track', deck), slides = $$('.slide', track), n = slides.length, cur = 0, ppt = false;
     var seen = {};
 
+    // 封面和章节开篇用深海军蓝（和首页「保障之家」同一套视觉），内容页保持暖白纸色
+    slides.forEach(function (s, i) {
+      if (i === 0 || s.classList.contains('chapter')) { s.classList.add('slide--dark'); s.setAttribute('data-bg', i === 0 ? '#0B1A30' : '#10223D'); }
+    });
     // 每页自己的底色：网页模式里一段一段地铺开，PPT 模式里换整屏底色
     slides.forEach(function (s) { var bg = s.getAttribute('data-bg'); if (bg) s.style.backgroundColor = bg; });
 
@@ -259,6 +264,7 @@
           if (on) s.removeAttribute('inert'); else s.setAttribute('inert', '');
         });
         var bg = slides[i].getAttribute('data-bg'); document.body.style.backgroundColor = bg || '';
+        document.body.classList.toggle('on-dark', slides[i].classList.contains('slide--dark'));
         mark(i);
       } else {
         var top = slides[i].getBoundingClientRect().top + window.pageYOffset - (i === 0 ? 0 : $('.topbar').offsetHeight);
@@ -275,7 +281,7 @@
       if (ppt) {
         go(at, true);
       } else {
-        track.style.transform = ''; document.body.style.backgroundColor = '';
+        track.style.transform = ''; document.body.style.backgroundColor = ''; document.body.classList.remove('on-dark');
         slides.forEach(function (s) { s.removeAttribute('inert'); s.removeAttribute('aria-hidden'); });
         if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
         requestAnimationFrame(function () { go(at, true); });
@@ -369,6 +375,6 @@
 
   var Board = window.Board = {
     init: function (c) { cfg = c || {}; buildTopbar(); initDeck(); },
-    toast: toast, openTool: openTool, openLead: openLead, fmt: fmt, go: function () {}, setMode: function () {}, openToc: null
+    toast: toast, openTool: openTool, openLead: openLead, fmt: fmt, findTool: findTool, go: function () {}, setMode: function () {}, openToc: null
   };
 })();

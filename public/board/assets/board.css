@@ -231,3 +231,68 @@ body.hide-num .num{filter:blur(9px);user-select:none}
   .topbar__crumb{display:none}
 }
 @media (max-width:600px){ .g2,.g3,.g4{grid-template-columns:1fr} .tbtn span{display:none} .modebtn span{display:none} }
+
+/* ============================================================
+   深色主题（首页「保障之家」；专题页的顶栏、封面和章节页也用这一套）
+   深海军蓝底 + 暖白 + 浅木 + 香槟金
+   ============================================================ */
+:root{
+  --night:#0B1A30; --night-2:#10223D; --night-3:#182E50;
+  --warm:#F3EDE2; --warm-2:#C9C2B4; --haze:#9AA8BD; --champ:#D6B77E; --champ-2:#B8975C;
+  --hair:rgba(232,220,196,.12); --hair-2:rgba(232,220,196,.2);
+}
+body.theme-dark{background:var(--night);color:var(--warm)}
+.theme-dark .topbar,.topbar--dark{background:rgba(11,26,48,.94);border-bottom:1px solid var(--hair)}
+.theme-dark .topbar__brand,.topbar--dark .topbar__brand{color:var(--warm)}
+.theme-dark .topbar__brand small,.topbar--dark .topbar__brand small{color:var(--champ)}
+.theme-dark .topbar__home svg,.topbar--dark .topbar__home svg{color:var(--champ)}
+.theme-dark .topbar__crumb,.topbar--dark .topbar__crumb{color:var(--haze)}
+.theme-dark .topbar__crumb b,.topbar--dark .topbar__crumb b{color:var(--warm)}
+.theme-dark .tbtn,.topbar--dark .tbtn{background:transparent;border-color:transparent;color:var(--warm-2);font-weight:600}
+.theme-dark .tbtn:hover,.topbar--dark .tbtn:hover{color:var(--warm);background:rgba(255,255,255,.05)}
+.theme-dark .tbtn[aria-pressed="true"],.topbar--dark .tbtn[aria-pressed="true"]{background:rgba(214,183,126,.16);color:var(--champ);border-color:transparent}
+.theme-dark .tbtn--gold,.topbar--dark .tbtn--gold{background:var(--champ);color:var(--night);border-color:var(--champ);font-weight:800}
+.topbar__out{margin:0}
+.tbtn--ghost{font-weight:600}
+.theme-dark .drawer{background:var(--night-2);border-left-color:var(--hair);color:var(--warm)}
+.theme-dark .drawer h2{color:var(--warm)}
+.theme-dark .drawer__list b{color:var(--warm)}
+.theme-dark .drawer__list small{color:var(--haze)}
+.theme-dark .drawer__list .grp{color:var(--champ)}
+.theme-dark .drawer__list a:active,.theme-dark .drawer__list button.item:active{background:rgba(255,255,255,.06)}
+.theme-dark .xbtn{background:transparent;border-color:var(--hair-2);color:var(--warm)}
+.theme-dark .scrim{background:rgba(5,12,24,.55)}
+
+/* ---------- 专题页：封面 / 章节开篇的深色场景 ---------- */
+.slide--dark{background-image:radial-gradient(70% 80% at 70% 60%,rgba(40,70,115,.55),rgba(11,26,48,0) 70%);color:var(--warm);border-bottom-color:rgba(232,220,196,.08)}
+.slide--dark h1,.slide--dark h2,.slide--dark h3{color:var(--warm)}
+.slide--dark .h-cover{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-weight:600;letter-spacing:.04em}
+.slide--dark .chapter__title{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-weight:600;letter-spacing:.04em}
+.slide--dark .eyebrow{color:var(--champ);font-weight:600;letter-spacing:.3em}
+.slide--dark .lede,.slide--dark .chapter__sub{color:var(--haze)}
+.slide--dark .chapter__num{-webkit-text-stroke:1.5px var(--champ);opacity:.85;font-weight:700}
+.slide--dark .slide__art{color:var(--champ);opacity:.4}
+.slide--dark .slide__in>.lede,.slide--dark .slide__in>.h-cover{max-width:48%}
+.cover-model{position:absolute;z-index:1;right:calc(2% + var(--safe-r));bottom:8%;width:54%;max-width:680px;height:auto;pointer-events:none;
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+html.ppt .cover-model{bottom:12%}
+@media (max-width:900px){
+  .cover-model{position:relative;right:auto;bottom:auto;width:100%;max-width:520px;margin:20px auto 0;display:block;order:2}
+  .slide--dark .slide__in>.lede,.slide--dark .slide__in>.h-cover{max-width:none}
+}
+/* PPT 模式翻到深色页时，底部翻页条跟着变深 */
+body.on-dark .deckbar{background:linear-gradient(to top,rgba(11,26,48,.95),rgba(11,26,48,.6) 70%,rgba(11,26,48,0))}
+body.on-dark .navbtn,body.on-dark .pillbtn{background:rgba(255,255,255,.06);border-color:var(--hair-2);color:var(--warm)}
+body.on-dark .navbtn--next{background:var(--champ);border-color:var(--champ);color:var(--night)}
+body.on-dark .pager{color:var(--haze)}
+body.on-dark .dots button::after{background:rgba(232,220,196,.18)}
+body.on-dark .dots button.seen::after{background:rgba(214,183,126,.45)}
+body.on-dark .dots button.on::after{background:var(--champ)}
+/* 网页模式：章节点在深色页上 */
+.modebtn{background:var(--night);border-color:var(--night)}
+@media (max-width:600px){
+  .topbar__brand{white-space:nowrap;font-size:14px}
+  .topbar__brand small{display:none}
+  .topbar{gap:4px}
+  .modebtn{display:none}
+}
