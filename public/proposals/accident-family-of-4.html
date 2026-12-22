@@ -62,22 +62,6 @@ button,input{font-family:inherit}
 .notes p{margin-bottom:5px;padding-left:12px;position:relative}
 .notes p::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
 
-/* ---------- 密码门（同 pwv-plan-builder） ---------- */
-body.locked{overflow:hidden}
-body.locked>*:not(#pwGate){visibility:hidden}
-#pwGate{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:var(--paper);padding:20px}
-body.locked #pwGate{display:flex}
-.pw-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 32px;box-shadow:0 20px 60px -30px rgba(19,40,107,.35)}
-.pw-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--gold-tint-2);border-radius:999px;padding:4px 14px 4px 4px;font-size:12.5px;font-weight:700;color:var(--gold-deep)}
-.pw-chip img{width:26px;height:26px;border-radius:50%;object-fit:cover}
-.pw-card h2{margin-top:18px;font-size:24px;font-weight:800;color:var(--navy)}
-.pw-card p{margin-top:6px;font-size:14px;color:var(--muted)}
-#pwInput{margin-top:20px;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 16px;font-size:15px;outline:none}
-#pwInput:focus{border-color:var(--gold)}
-#pwSubmit{margin-top:12px;width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
-.pw-err{display:none;margin-top:10px;font-size:13px;color:#B4433A;font-weight:600}
-.pw-err.show{display:block}
-
 /* ---------- 网站页脚（同样板页） ---------- */
 .site-foot{border-top:1px solid rgba(184,134,43,.2);background:#F4ECDB;margin-top:48px}
 .site-foot .in{max-width:1040px;margin:0 auto;padding:48px 32px 36px}
@@ -151,6 +135,8 @@ body.locked #pwGate{display:flex}
 .cmp table{table-layout:fixed}
 .cmp th:first-child{width:34%}
 .cmp td i{font-style:normal;font-weight:500;color:var(--muted)}
+.cmp tr.mark small{color:var(--red);font-weight:700}
+.cmp .none{display:inline-block;background:var(--red-tint);color:var(--red);font-weight:800;border-radius:999px;padding:2px 11px;white-space:nowrap}
 .cmp .sub{font-weight:500;color:var(--muted);font-size:13.5px;padding-left:12px;display:block}
 .cmp .nw{white-space:nowrap;display:inline-block}
 .cap{margin:-6px 0 12px;font-size:14px;color:var(--muted)}
@@ -175,18 +161,7 @@ body.locked #pwGate{display:flex}
 @media print{body{background:#fff}.site-foot,.cta{display:none}}
 </style>
 </head>
-<body class="locked">
-<div id="pwGate">
-  <form class="pw-card" id="pwForm">
-    <span class="pw-chip"><img src="/avatar-round.png" alt="">新加坡小圆姐 · 专属方案</span>
-    <h2>四口之家意外险对比</h2>
-    <p>请输入访问密码。</p>
-    <input id="pwInput" type="password" autocomplete="off" placeholder="输入密码">
-    <div class="pw-err" id="pwErr">密码不正确，再试一次，或者找小圆姐要密码。</div>
-    <button type="submit" id="pwSubmit">查看方案</button>
-  </form>
-</div>
-
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-adult" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.7"/><path d="M10.6 9.2c.8.6 2 .6 2.8 0"/><path d="M5 20.5c.8-3.9 3.6-6.2 7-6.2s6.2 2.3 7 6.2"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
@@ -231,7 +206,7 @@ body.locked #pwGate{display:flex}
 
   <h2 class="sub-head">孩子保障对比</h2>
   <p class="cap">Star Protector Plus，以下是每个孩子的保额</p>
-  <div class="ctable cmp"><table><thead><tr><th>保障项目</th><th class="p1">Plan 1</th><th class="p2">Plan 2</th><th class="p3">Plan 3</th></tr></thead><tbody><tr class="sec hi"><td colspan="4"><svg class="ic"><use href="#i-steth"/></svg>日常最常用</td></tr><tr><td>医疗费用报销<small>意外和疾病都包括，范围以条款为准</small></td><td class="p1 num"><span class="nw">S$1,500</span></td><td class="p2 num"><span class="nw">S$3,000</span></td><td class="p3 num"><span class="nw">S$5,000</span></td></tr><tr><td>其中：中医 / 脊椎按摩</td><td class="p1 num"><span class="nw">S$150</span></td><td class="p2 num"><span class="nw">S$300</span></td><td class="p3 num"><span class="nw">S$500</span></td></tr><tr><td>登革热 / 手足口康复金</td><td class="p1 num"><span class="nw">S$50</span></td><td class="p2 num"><span class="nw">S$80</span></td><td class="p3 num"><span class="nw">S$100</span></td></tr><tr class="sec lo"><td colspan="4"><svg class="ic"><use href="#i-hospital"/></svg>住院</td></tr><tr><td>住院现金<small>意外和疾病都包括，范围以条款为准，最长 180 天</small></td><td class="p1 num"><span class="nw">S$30 / 天</span></td><td class="p2 num"><span class="nw">S$50 / 天</span></td><td class="p3 num"><span class="nw">S$100 / 天</span></td></tr><tr><td>ICU 住院额外现金<small>最长 30 天</small></td><td class="p1 num"><span class="nw">+S$30 / 天</span></td><td class="p2 num"><span class="nw">+S$50 / 天</span></td><td class="p3 num"><span class="nw">+S$100 / 天</span></td></tr><tr><td>出院家居护理金</td><td class="p1 num"><span class="nw">S$100</span></td><td class="p2 num"><span class="nw">S$150</span></td><td class="p3 num"><span class="nw">S$200</span></td></tr><tr class="sec lo"><td colspan="4"><svg class="ic"><use href="#i-shield"/></svg>大额赔付</td></tr><tr><td>意外身故、伤残及烧伤</td><td class="p1 num"><span class="nw">S$20,000</span></td><td class="p2 num"><span class="nw">S$35,000</span></td><td class="p3 num"><span class="nw">S$100,000</span></td></tr><tr><td>学校活动 / 交通工具 / 行人意外<small>双倍赔付，额外赔</small></td><td class="p1 num"><span class="nw">+S$20,000</span></td><td class="p2 num"><span class="nw">+S$35,000</span></td><td class="p3 num"><span class="nw">+S$100,000</span></td></tr><tr><td>重大灾难性伤残每月现金<small>最长 20 年</small></td><td class="p1 num"><span class="nw">S$750 / 月</span></td><td class="p2 num"><span class="nw">S$1,000 / 月</span></td><td class="p3 num"><span class="nw">S$1,500 / 月</span></td></tr><tr><td>教育保障金</td><td class="p1 num"><span class="nw">S$10,000</span></td><td class="p2 num"><span class="nw">S$17,500</span></td><td class="p3 num"><span class="nw">S$50,000</span></td></tr><tr><td>意外整形或重建手术<small>含美容缝针</small></td><td class="p1 num"><i>没有</i></td><td class="p2 num"><span class="nw">S$5,000</span></td><td class="p3 num"><span class="nw">S$15,000</span></td></tr><tr><td>行动辅助器材</td><td class="p1 num"><i>没有</i></td><td class="p2 num"><span class="nw">S$300</span></td><td class="p3 num"><span class="nw">S$1,000</span></td></tr><tr><td>国民服役保障</td><td class="p1 num"><i>没有</i></td><td class="p2 num"><span class="nw">S$10,000</span></td><td class="p3 num"><span class="nw">S$20,000</span></td></tr><tr><td>海外紧急医疗运送及遗体运返</td><td class="p1 num"><i>没有</i></td><td class="p2 num"><i>没有</i></td><td class="p3 num"><span class="nw">S$50,000 / 年</span></td></tr><tr><td>付款人保障<small>家长身故 / 全残，豁免保费</small></td><td class="p1 num">有</td><td class="p2 num">有</td><td class="p3 num">有</td></tr></tbody></table></div>
+  <div class="ctable cmp"><table><thead><tr><th>保障项目</th><th class="p1">Plan 1</th><th class="p2">Plan 2</th><th class="p3">Plan 3</th></tr></thead><tbody><tr class="sec hi"><td colspan="4"><svg class="ic"><use href="#i-steth"/></svg>日常最常用</td></tr><tr><td>医疗费用报销<small>意外和疾病都包括，范围以条款为准</small></td><td class="p1 num"><span class="nw">S$1,500</span></td><td class="p2 num"><span class="nw">S$3,000</span></td><td class="p3 num"><span class="nw">S$5,000</span></td></tr><tr><td>其中：中医 / 脊椎按摩</td><td class="p1 num"><span class="nw">S$150</span></td><td class="p2 num"><span class="nw">S$300</span></td><td class="p3 num"><span class="nw">S$500</span></td></tr><tr><td>登革热 / 手足口康复金</td><td class="p1 num"><span class="nw">S$50</span></td><td class="p2 num"><span class="nw">S$80</span></td><td class="p3 num"><span class="nw">S$100</span></td></tr><tr class="sec lo"><td colspan="4"><svg class="ic"><use href="#i-hospital"/></svg>住院</td></tr><tr><td>住院现金<small>意外和疾病都包括，范围以条款为准，最长 180 天</small></td><td class="p1 num"><span class="nw">S$30 / 天</span></td><td class="p2 num"><span class="nw">S$50 / 天</span></td><td class="p3 num"><span class="nw">S$100 / 天</span></td></tr><tr><td>ICU 住院额外现金<small>最长 30 天</small></td><td class="p1 num"><span class="nw">+S$30 / 天</span></td><td class="p2 num"><span class="nw">+S$50 / 天</span></td><td class="p3 num"><span class="nw">+S$100 / 天</span></td></tr><tr><td>出院家居护理金</td><td class="p1 num"><span class="nw">S$100</span></td><td class="p2 num"><span class="nw">S$150</span></td><td class="p3 num"><span class="nw">S$200</span></td></tr><tr class="sec lo"><td colspan="4"><svg class="ic"><use href="#i-shield"/></svg>大额赔付</td></tr><tr><td>意外身故、伤残及烧伤</td><td class="p1 num"><span class="nw">S$20,000</span></td><td class="p2 num"><span class="nw">S$35,000</span></td><td class="p3 num"><span class="nw">S$100,000</span></td></tr><tr><td>学校活动 / 交通工具 / 行人意外<small>双倍赔付，额外赔</small></td><td class="p1 num"><span class="nw">+S$20,000</span></td><td class="p2 num"><span class="nw">+S$35,000</span></td><td class="p3 num"><span class="nw">+S$100,000</span></td></tr><tr><td>重大灾难性伤残每月现金<small>最长 20 年</small></td><td class="p1 num"><span class="nw">S$750 / 月</span></td><td class="p2 num"><span class="nw">S$1,000 / 月</span></td><td class="p3 num"><span class="nw">S$1,500 / 月</span></td></tr><tr><td>教育保障金</td><td class="p1 num"><span class="nw">S$10,000</span></td><td class="p2 num"><span class="nw">S$17,500</span></td><td class="p3 num"><span class="nw">S$50,000</span></td></tr><tr class="mark"><td>意外整形或重建手术<small>含美容缝针</small></td><td class="p1 num"><span class="none">没有</span></td><td class="p2 num"><span class="nw">S$5,000</span></td><td class="p3 num"><span class="nw">S$15,000</span></td></tr><tr><td>行动辅助器材</td><td class="p1 num"><i>没有</i></td><td class="p2 num"><span class="nw">S$300</span></td><td class="p3 num"><span class="nw">S$1,000</span></td></tr><tr><td>国民服役保障</td><td class="p1 num"><i>没有</i></td><td class="p2 num"><span class="nw">S$10,000</span></td><td class="p3 num"><span class="nw">S$20,000</span></td></tr><tr><td>海外紧急医疗运送及遗体运返</td><td class="p1 num"><i>没有</i></td><td class="p2 num"><i>没有</i></td><td class="p3 num"><span class="nw">S$50,000</span> / 年</td></tr><tr><td>付款人保障<small>家长身故 / 全残，豁免保费</small></td><td class="p1 num">有</td><td class="p2 num">有</td><td class="p3 num">有</td></tr></tbody></table></div>
 
   <h2 class="sub-head">想再加一点保障</h2>
   <p class="cap">可选附加，没有算进上面的全家合计</p>
@@ -308,19 +283,6 @@ body.locked #pwGate{display:flex}
 </footer>
 
 <script>
-(function(){
-  var HASH="f7d2e8a1491eac9fed03cf9d4f4bfd8af832955adf47ce5d1dabcd31c0a9d6e8", KEY="sy_quote_auth";
-  function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){
-    return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("");})}
-  try{ if(sessionStorage.getItem(KEY)===HASH) document.body.classList.remove("locked"); }catch(e){}
-  document.getElementById("pwForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    sha(document.getElementById("pwInput").value.trim()).then(function(h){
-      if(h===HASH){ try{sessionStorage.setItem(KEY,HASH)}catch(e){} document.body.classList.remove("locked"); window.scrollTo(0,0); }
-      else{ document.getElementById("pwErr").classList.add("show"); document.getElementById("pwInput").select(); }
-    });
-  });
-})();
 (function(){
   var wx=document.getElementById('wxCopy'),t=document.getElementById('wxTxt');
   wx.addEventListener('click',function(){
