@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>宝宝教育金方案对比 · AIA Pro Achiever 3.0 / Wealth Venture vs HSBC Wealth Abundance · Yinan 专属 | 新加坡小圆姐</title>
+<style>
+/* Layout: singaporeyuan.com proposal style (same as hu-savings-vs-ilp.html). Ivory paper, navy + gold, third plan in green. */
+:root{
+  --paper:#FBF6EA; --card:#FFFDF8;
+  --navy:#13286B; --navy-2:#1C3A8F;
+  --gold:#B8862B; --gold-deep:#9A6B17; --gold-light:#C9973A;
+  --gold-tint:#F5EAD2; --gold-tint-2:#FAF2E1; --blue-tint:#EEF3FB;
+  --green:#1E4D3B; --green-tint:#E7F0EA;
+  --red:#B4433A; --red-tint:#FBEAE6;
+  --line:#EADFC8; --ink:#2B2B2B; --muted:#6B6458;
+  --shadow:0 1px 6px rgba(120,90,30,.06);
+  --font:"Helvetica Neue","Avenir Next",Arial,"Hiragino Sans GB","PingFang SC","Microsoft YaHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.page{position:relative;max-width:1000px;margin:0 auto;padding-block:36px 36px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));overflow:hidden}
+.deco{position:absolute;top:0;right:0;width:170px;height:124px;pointer-events:none}
+.ic{width:16px;height:16px;color:var(--gold);flex:0 0 auto}
+.ic-md{width:20px;height:20px}.ic-lg{width:26px;height:26px}
+
+/* 标题 */
+.hero{position:relative;z-index:1}
+.hero h1{font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.3px;color:var(--navy);text-wrap:balance}
+.hero h1 .l2{display:block;color:var(--gold)}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.meta span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--ink)}
+.meta span.who{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.meta .ic{width:14px;height:14px}
+
+/* 小节标题 */
+.sub-head{display:flex;align-items:center;gap:9px;margin:34px 0 14px;font-size:17px;font-weight:800;color:var(--navy)}
+.sub-head::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.4}
+.sec-sub{margin:-6px 0 14px;font-size:12.5px;color:var(--muted);max-width:760px}
+.sec-sub b{color:var(--navy)}
+
+/* 价格对照 */
+.cmp-price{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.cmp-price>div{border-radius:14px;padding:14px 18px;color:#fff;position:relative;overflow:hidden}
+.cmp-price>div::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.cmp-price .a{background:var(--navy)}.cmp-price .b{background:var(--gold)}
+.cmp-price .t{font-size:12.5px;font-weight:700;opacity:.92;display:flex;align-items:center;gap:7px}
+.cmp-price .t .ic{color:#fff;width:15px;height:15px}
+.cmp-price b{display:block;margin-top:2px;font-size:26px;font-weight:800;letter-spacing:.03em;line-height:1.2}
+.cmp-price b small{font-size:12.5px;font-weight:600;opacity:.85;margin-left:4px;letter-spacing:0}
+.cmp-price .s{font-size:12px;opacity:.92;line-height:1.65}
+.cmp-price .s b{display:inline;font-size:12px;margin:0;letter-spacing:.02em}
+
+/* 色带 */
+.bands{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 10px;box-shadow:var(--shadow)}
+.bandrow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+.bandrow .who{font-size:12.5px;font-weight:800}
+.bandrow .who.a{color:var(--navy)}.bandrow .who.b{color:var(--gold-deep)}
+.band{display:flex;gap:4px;min-width:0}
+.band span{display:flex;align-items:center;justify-content:center;border-radius:999px;padding:7px 8px;color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;min-width:0}
+.band .nv{background:var(--navy)}.band .gd{background:var(--gold)}
+.band .gy{background:#E4DACA;color:var(--muted)}
+.scale{position:relative;height:18px;margin-left:66px;font-size:11.5px;color:var(--muted)}
+.scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}
+.scale span:last-child{transform:translateX(-100%)}
+.diffzone{margin-left:66px;position:relative;height:0}
+
+/* 竖版左右对比时间轴 */
+.vwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;box-shadow:var(--shadow)}
+.vtl-head,.vrow{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:12px;align-items:center}
+.vtl-head{margin-bottom:8px}
+.vh{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:800;color:#fff}
+.vh .ic{color:#fff;width:15px;height:15px}
+.vh.a{background:var(--navy)}.vh.b{background:var(--gold)}
+.vh.mid{background:none;color:var(--muted);font-size:12px;font-weight:700}
+.vtl{position:relative}
+.vtl::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,#E2D3B3,#D9C59C)}
+.vrow{position:relative;margin-bottom:9px}
+.vmid{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card);padding:4px 0}
+.vmid .dot{width:14px;height:14px;border-radius:50%;background:var(--gold-tint);border:3px solid var(--card);box-shadow:0 0 0 1px #D9C59C;margin-bottom:3px}
+.vrow.ms .vmid .dot{background:var(--gold);width:16px;height:16px}
+.vmid b{font-size:14px;font-weight:800;color:var(--navy);line-height:1.3}
+.vmid small{font-size:11.5px;color:var(--muted);font-weight:600}
+.vmid .paid{margin-top:3px;font-size:11px;font-weight:700;color:var(--gold-deep);background:var(--gold-tint-2);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.vcard{position:relative;z-index:1;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:1px;box-shadow:var(--shadow)}
+.vcard.a{align-items:flex-end;text-align:right}
+.vcard.b{align-items:flex-start;text-align:left}
+.vcard b{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:.03em;line-height:1.3}
+.vcard small{font-size:11.5px;color:var(--muted)}
+.vcard .ms{display:inline-block;margin-top:2px;font-size:11px;font-weight:800;border-radius:999px;padding:1px 9px;color:#fff}
+.vcard .ms.end{background:var(--red)}
+.vcard .ms.same{background:var(--green)}
+.vcard.hit{border-color:#D9C59C;background:var(--gold-tint-2)}
+.vcard.low b{color:var(--red)}
+.vcard.both{background:transparent;border-style:dashed;box-shadow:none}
+.vtl-note{margin-top:2px;text-align:center;font-size:11.5px;color:var(--muted)}
+
+/* 金底 KPI 条 */
+.strip{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;background:var(--gold-tint);border:1px solid #E3CFA4;border-radius:14px;padding:14px 20px}
+.strip>div{display:flex;align-items:center;gap:12px;min-width:0}
+.strip>div+div{border-left:1px solid #DCC9A2;padding-left:20px;margin-left:20px}
+.strip .ic{width:26px;height:26px;color:var(--gold-deep)}
+.strip .lb{font-size:12.5px;color:var(--ink)}
+.strip b{display:block;font-size:21px;letter-spacing:.04em;font-weight:800;color:var(--gold-deep);line-height:1.2}
+.strip b small{font-size:12px;letter-spacing:.02em;color:var(--muted);font-weight:600;margin-left:6px}
+.tip{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12.5px;color:var(--ink);background:var(--gold-tint-2);border-radius:12px;padding:9px 14px}
+.tip .ic{width:16px;height:16px}
+
+/* 横向比例条 */
+.bars-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 22px 10px;box-shadow:var(--shadow);margin-top:14px}
+.bar-grp{display:grid;grid-template-columns:150px minmax(0,1fr) 88px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.bar-grp:last-child{border-bottom:0}
+.bar-grp .t{font-size:13px;font-weight:800;color:var(--navy);line-height:1.4}
+.bar-grp .t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:10px;align-items:center;margin:4px 0}
+.bar .trk{height:16px}
+.bar i{display:block;height:100%;border-radius:999px;min-width:8px}
+.bar i.a{background:var(--navy)}.bar i.b{background:var(--gold)}
+.bar span{font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.bar span em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-right:6px}
+.bar-grp .x{justify-self:end;font-size:16px;font-weight:800;color:var(--gold-deep);white-space:nowrap}
+.bar-grp .x.g{color:var(--green)}
+
+/* 方案总结概要 */
+.sumgrid{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.sg-row{display:grid;grid-template-columns:205px minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.sg-row.hd{border-top:0}
+.sg-row.hd .sg-v{padding:10px 16px;color:#fff;font-size:13px;font-weight:800;flex-direction:row;justify-content:flex-start;align-items:center;gap:7px}
+.sg-row.hd .sg-v .ic{color:#fff;width:15px;height:15px}
+.sg-row.hd .sg-v.a{background:var(--navy)}.sg-row.hd .sg-v.b{background:var(--gold)}
+.sg-k{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--gold-tint-2);font-size:13px;font-weight:800;color:var(--navy);line-height:1.35}
+.sg-k small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.sg-ic{flex:0 0 34px;height:34px;border-radius:50%;background:var(--card);border:1px solid #E3CFA4;display:grid;place-items:center}
+.sg-ic .ic{width:17px;height:17px;color:var(--gold-deep)}
+.sg-v{position:relative;padding:11px 16px;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+.sg-v.a{background:#F7F9FD}.sg-v.b{background:#FDF8EE}
+.sg-v.same{grid-column:2 / -1;background:#FBF8F1}
+.sg-v b{font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:.02em}
+.sg-v small{font-size:11.5px;color:var(--muted);line-height:1.5}
+.sg-v .eq{display:inline-flex;align-self:flex-start;font-size:10.5px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-bottom:2px}
+.win{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;margin-top:3px;font-size:11px;font-weight:800;color:var(--green);background:var(--green-tint);border-radius:999px;padding:1px 8px 1px 5px}
+.win .ic{width:13px;height:13px;color:var(--green)}
+
+/* 数据条 + 说明卡 */
+.pill-head{display:flex;align-items:center;gap:14px;margin:0 0 12px;background:linear-gradient(90deg,transparent 0,var(--gold-tint-2) 30%);border-radius:999px}
+.pill{flex:0 0 auto;padding:7px 20px 7px 18px;border-radius:999px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.pill.navy{background:var(--navy)}
+.pill-head .formula{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);padding-right:14px}
+.stat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.stat4>div{padding:10px 14px;display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--line)}
+.stat4>div:first-child{border-left:0}
+.stat4 .lb{font-size:12px;color:var(--muted)}
+.stat4 b{font-size:18px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:.02em}
+.stat4 small{font-size:11.5px;color:var(--muted);line-height:1.5}
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.explain{display:flex;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow)}
+.explain .ico{display:flex;padding:2px 14px 0 0;border-right:1px solid var(--line);align-self:stretch}
+.explain b{display:block;font-size:13.5px;color:var(--navy)}
+.explain span{font-size:12.5px;color:var(--muted);line-height:1.65}
+.explain span em{font-style:normal;font-weight:700;color:var(--navy)}
+
+/* 怎么选 */
+.sum-line{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum-line>div{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65}
+.sum-line .a{background:var(--blue-tint);border:1px solid #D9E2F2}
+.sum-line .b{background:var(--gold-tint-2);border:1px solid var(--line)}
+.sum-line b{color:var(--navy)}
+.sum-line .ic{margin-top:3px}
+
+/* 行动区块 */
+.cta{margin-top:36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--navy);border-radius:18px;padding:24px 28px;color:#fff;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(201,151,58,.35);pointer-events:none}
+.cta .who-row{display:flex;align-items:center;gap:12px}
+.cta .who-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-light);background:#fff}
+.cta h3{font-size:20px;font-weight:800;line-height:1.3}
+.cta h3 span{color:var(--gold-light)}
+.cta p.sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.8)}
+.cta .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;border:0}
+.cta .btn .ic{width:16px;height:16px;color:currentColor}
+.cta .btn.wx{background:var(--gold);color:#fff}
+.cta .btn.wx:hover{background:var(--gold-deep)}
+.cta .btn.wx b{letter-spacing:.04em}
+.cta .btn.wa{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.cta .btn.wa:hover{border-color:var(--gold-light);color:var(--gold-light)}
+.cta .btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.cta .qr{position:relative;z-index:1;background:#fff;border-radius:14px;padding:9px 9px 7px;text-align:center}
+.cta .qr img{display:block;width:120px;height:120px;object-fit:contain}
+.cta .qr span{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--navy)}
+
+/* 页尾小字 */
+.notes{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+.notes p{margin-bottom:4px;padding-left:12px;position:relative}
+.notes p::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.notes b{color:var(--ink)}
+
+@media (max-width:760px){
+  .page{padding-block:26px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .hero h1{font-size:23px}
+  .cmp-price,.why-grid,.sum-line{grid-template-columns:1fr}
+  .cmp-price b{font-size:23px}
+  .bands{padding:12px 12px 8px}
+  .bandrow{grid-template-columns:44px minmax(0,1fr);gap:8px}
+  .scale{margin-left:52px}
+  .band span{font-size:11.5px;padding:6px 6px}
+  .vwrap{padding:12px 10px 8px}
+  .vtl-head,.vrow{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:7px}
+  .vh{font-size:12px;padding:6px 7px}
+  .vh .ic{display:none}
+  .vcard{padding:7px 9px}
+  .vcard b{font-size:14px;letter-spacing:.02em}
+  .vmid b{font-size:13px}
+  .vmid small{font-size:10.5px}
+  .vmid .paid{font-size:10px;padding:1px 6px}
+  .vcard .ms{font-size:10.5px;padding:1px 7px}
+  .strip{grid-template-columns:1fr;padding:12px 14px}
+  .strip>div+div{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #DCC9A2;padding-top:10px;margin-top:10px}
+  .strip b{font-size:19px}
+  .tip{justify-content:flex-start;text-align:left}
+  .bars-card{padding:2px 14px 8px}
+  .bar-grp{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .bar-grp .x{grid-row:1;grid-column:2;font-size:15px}
+  .bar-grp>div:nth-child(2){grid-column:1/-1}
+  .bar{grid-template-columns:minmax(0,1fr) 118px;gap:8px}
+  .bar .trk{height:13px}
+  .bar span{font-size:11.5px}
+  .bar span em{font-size:10.5px;margin-right:4px}
+  .sg-row{grid-template-columns:1fr 1fr}
+  .sg-k{grid-column:1/-1;padding:8px 12px}
+  .sg-row.hd .sg-k{display:none}
+  .sg-ic{flex-basis:30px;height:30px}.sg-ic .ic{width:15px;height:15px}
+  .sg-v{padding:9px 12px}
+  .sg-v.same{grid-column:1 / -1}
+  .sg-v b{font-size:13.5px}
+  .sg-row.hd .sg-v{padding:9px 12px;font-size:12.5px}
+  .pill-head{flex-direction:column;align-items:flex-start;gap:6px;background:none}
+  .pill{font-size:14px;padding:6px 16px}
+  .pill-head .formula{padding-left:4px}
+  .stat4{grid-template-columns:1fr 1fr}
+  .stat4>div{padding:9px 12px}
+  .stat4>div:nth-child(3){border-left:0}
+  .stat4>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat4 b{font-size:16px}
+  .explain{padding:11px 12px;gap:11px}.explain .ico{padding-right:11px}
+  .cta{grid-template-columns:1fr;padding:20px 16px;gap:16px}
+  .cta h3{font-size:18px}
+  .cta .qr{justify-self:center}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+}
+.dl{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.dl h4{font-size:15px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dl p.s{font-size:12px;color:var(--muted);margin-bottom:10px}
+.dl-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--ink);text-decoration:none}
+.dl-btn:hover{border-color:var(--gold)}.dl-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dl-btn .tag{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.dl-btn .tag.a{background:var(--navy)}.dl-btn .tag.b{background:var(--gold)}
+.dl-btn b{display:block;font-size:13.5px;color:var(--navy);line-height:1.35}
+.dl-btn small{display:block;font-size:11.5px;color:var(--muted)}
+.dl-btn .go{margin-left:auto;font-size:12px;font-weight:800;color:var(--gold-deep);white-space:nowrap}
+.dl-msg{margin-top:8px;font-size:12px;color:var(--muted);min-height:1em}
+@media (max-width:760px){.dl-list{grid-template-columns:1fr}}
+/* 本页新增：情景切换 / 图表 / 表格 / 提取年期 */
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.scen button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 14px;cursor:pointer;color:var(--ink)}
+.scen button b{font-size:14px;color:var(--navy)}
+.scen button small{font-size:11.5px;color:var(--muted)}
+.scen button.on{background:var(--navy);border-color:var(--navy)}
+.scen button.on b,.scen button.on small{color:#fff}
+.scen button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;box-shadow:var(--shadow)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.legend i.dash{background:repeating-linear-gradient(90deg,#9C9385 0 5px,transparent 5px 9px)}
+.chart-wrap{position:relative}
+#chart{display:block;width:100%;touch-action:pan-y}
+#chart .ax{font-size:11px;fill:#6B6458;font-variant-numeric:tabular-nums}
+#chart .dl{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.tt{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 4px 14px rgba(19,40,107,.12);font-size:12px;display:flex;flex-direction:column;gap:2px;min-width:150px;font-variant-numeric:tabular-nums}
+.tt[hidden]{display:none}
+.tt b{color:var(--navy);font-size:12.5px}
+.tt span{display:flex;align-items:center;gap:6px;font-weight:700}
+.tt i{width:10px;height:3px;border-radius:2px;display:inline-block}
+.tt small{color:var(--muted);font-size:11px}
+.chart-note{margin-top:6px;font-size:11.5px;color:var(--muted)}
+.chart-note b{color:var(--navy)}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.mt{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.mt th{background:var(--gold-tint-2);color:var(--navy);font-weight:800;text-align:right;padding:9px 12px;font-size:12.5px;white-space:nowrap}
+.mt th:first-child,.mt td:first-child{text-align:left}
+.mt th.ca{color:#13286B}.mt th.cb{color:var(--gold-deep)}
+.mt th small,.mt td small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.mt td{padding:8px 12px;border-top:1px solid var(--line);text-align:right;font-weight:700;color:var(--navy);white-space:nowrap}
+.mt td.lo{color:var(--red)}
+.inc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.inc3>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
+.inc3 .r{font-size:12px;font-weight:700;color:var(--muted)}
+.inc3 b{font-size:20px;font-weight:800;color:var(--navy)}
+.inc3 .z b{color:var(--red)}
+.inc3 small{font-size:11.5px;color:var(--muted)}
+.inc3 i{display:block;margin-top:6px;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--w),#EFE6D3 var(--w))}
+.cmp-price .b .s,.cmp-price .a .s{margin-top:4px}
+@media (max-width:760px){.scen{grid-template-columns:1fr}.inc3{gap:6px}.inc3>div{padding:10px}.inc3 b{font-size:17px}.scen button{flex-direction:row;align-items:baseline;gap:8px}}
+/* v2：精简图文 */
+.hero h1 .l2{font-size:.9em}
+.cmp-price .s .chip{display:inline-block;margin:6px 6px 0 0;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:1px 9px}
+.sub-head .hint{font-size:12px;font-weight:600;color:var(--muted)}
+.fine{margin-top:8px;font-size:11.5px;color:var(--muted)}
+.ct{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.cost-card,.stack-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.cbar{display:grid;grid-template-columns:110px minmax(0,1fr) 72px;gap:10px;align-items:center;margin:6px 0;font-size:12.5px}
+.cbar .k{color:var(--ink)}.cbar b{color:var(--navy);text-align:right}
+.trk{position:relative;height:12px;background:#F3ECDD;border-radius:999px}
+.cbar .trk i{display:block;height:100%;border-radius:999px}
+.cbar i.a{background:#2E4FA8}.cbar i.b{background:#B8862B}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--gold-tint-2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.chips small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.fund{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.alloc,.ffacts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.ar{display:grid;grid-template-columns:82px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:7px 0;font-size:12.5px}
+.ar .trk i{position:absolute;top:0;height:100%;border-radius:999px;background:#B8862B}
+.ar b{color:var(--navy);text-align:right}
+.alloc .cap{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.ffacts{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;align-content:center}
+.ffacts span{display:block;font-size:11.5px;color:var(--muted)}
+.ffacts b{font-size:19px;font-weight:800;color:var(--navy)}
+.stack-card{margin-top:12px}
+.stk{display:grid;grid-template-columns:40px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px}
+.stk .bar2{position:relative;display:flex;gap:2px;height:22px}
+.stk .bar2 i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;border-radius:4px;overflow:hidden;white-space:nowrap}
+.stk .bar2 .paid{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #6B6458}
+.stk b{color:var(--navy);text-align:right}
+.stack-card .legend i.dash{background:repeating-linear-gradient(90deg,#6B6458 0 5px,transparent 5px 9px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.duo>div,.risk4>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.duo .ic,.risk4 .ic{grid-row:1/3}
+.duo b,.risk4 b{font-size:13.5px;color:var(--navy)}
+.duo span,.risk4 span{font-size:12px;color:var(--muted)}
+.risk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.q3{display:flex;flex-direction:column;gap:8px}
+.q3>div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.65}
+.q3 b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:13px}
+.q3 em{font-style:normal;font-weight:800;color:var(--navy);margin-right:4px}
+@media (max-width:760px){.fund,.duo{grid-template-columns:1fr}.risk4{grid-template-columns:1fr 1fr}.cbar{grid-template-columns:92px minmax(0,1fr) 64px}.stk{grid-template-columns:34px minmax(0,1fr) 72px}}
+
+/* 本页：三方案 */
+:root{--c-a:#13286B;--c-b:#B8862B;--c-h:#2F7A66;--h-tint:#E7F2EE}
+.cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.cmp3>div{border-radius:14px;padding:14px 16px;color:#fff;position:relative;overflow:hidden}
+.cmp3>div::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.cmp3 .a{background:var(--c-a)}.cmp3 .b{background:var(--c-b)}.cmp3 .h{background:var(--c-h)}
+.cmp3 .t{font-size:12.5px;font-weight:700;opacity:.95;display:flex;align-items:center;gap:7px}
+.cmp3 .t .ic{color:#fff;width:15px;height:15px}
+.cmp3 b{display:block;margin-top:2px;font-size:24px;font-weight:800;letter-spacing:.03em;line-height:1.2}
+.cmp3 b small{font-size:12px;font-weight:600;opacity:.85;margin-left:4px;letter-spacing:0}
+.cmp3 .s{margin-top:4px;font-size:12px;opacity:.95;line-height:1.6}
+.cmp3 .chip{display:inline-block;margin:6px 6px 0 0;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:1px 9px}
+.align{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--gold-tint-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:12.5px;line-height:1.7}
+.align .ic{grid-row:1/3;width:26px;height:26px;color:var(--gold-deep)}
+.align b{color:var(--navy)}
+.align .eq{font-size:13.5px;font-weight:800;color:var(--navy)}
+.align .eq em{font-style:normal;color:var(--c-h)}
+
+/* 关键年份选择 */
+.yrs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.yrs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:var(--navy);cursor:pointer;font-family:inherit}
+.yrs button small{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px}
+.yrs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.yrs button.on small{color:rgba(255,255,255,.8)}
+.yrs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:var(--shadow)}
+.kbar{display:grid;grid-template-columns:150px minmax(0,1fr) 104px;gap:12px;align-items:center;margin:9px 0;font-size:12.5px}
+.kbar .k{font-weight:800;line-height:1.35}
+.kbar .k small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.kbar .trk{height:18px}
+.kbar .trk i{display:block;height:100%;border-radius:999px;min-width:6px;transition:width .35s ease}
+.kbar b{text-align:right;font-size:15px;color:var(--navy)}
+.kbar.a .k{color:var(--c-a)}.kbar.a i{background:var(--c-a)}
+.kbar.b .k{color:var(--gold-deep)}.kbar.b i{background:var(--c-b)}
+.kbar.h .k{color:var(--c-h)}.kbar.h i{background:var(--c-h)}
+.kdiff{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.kdiff span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--gold-tint-2);color:var(--navy)}
+.kdiff span.up{background:var(--h-tint);color:var(--c-h)}
+.kdiff span.dn{background:var(--red-tint);color:var(--red)}
+.mt th.ch{color:var(--c-h)}
+.mt td.best{background:#E7F2EE;color:#2F7A66}
+.mt td.na{color:var(--muted);font-weight:600}
+.sg3 .sg-row{grid-template-columns:150px repeat(3,minmax(0,1fr))}
+.sg3 .sg-row.hd .sg-v.h{background:var(--c-h)}
+.sg3 .sg-v.h{background:#F2F8F5}
+.sg3 .sg-v.ab{grid-column:2 / 4;background:#FBF8F1}
+.eec{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:120px;margin-top:6px}
+.eec div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;font-weight:700;color:var(--navy)}
+.eec i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--c-h);margin-top:2px}
+.eec-cap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;font-size:11px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:3px}
+.sum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sum3>div{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.65}
+.sum3 .a{background:var(--blue-tint);border:1px solid #D9E2F2}
+.sum3 .b{background:var(--gold-tint-2);border:1px solid var(--line)}
+.sum3 .h{background:var(--h-tint);border:1px solid #CFE3DA}
+.sum3 b{color:var(--navy)}
+.sum3 .ic{margin-top:3px}
+.flag{margin-top:10px;display:flex;gap:10px;align-items:flex-start;background:var(--red-tint);border:1px solid #F0CFC8;border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.65}
+.flag .ic{color:var(--red);margin-top:3px}
+.flag b{color:var(--red)}
+@media (max-width:760px){
+  .cmp3,.sum3{grid-template-columns:1fr}
+  .cmp3 b{font-size:21px}
+  .kbar{grid-template-columns:96px minmax(0,1fr) 84px;gap:8px}
+  .kbar b{font-size:13.5px}
+  .sg3 .sg-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sg3 .sg-v.ab{grid-column:1 / 3}
+  .eec{height:96px}.eec div,.eec-cap{font-size:10px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7M12 15v2.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4H9l1.6 4.3L8.5 10a12.5 12.5 0 0 0 5.5 5.5l1.7-2.1L20 15v3.6A1.6 1.6 0 0 1 18.2 20C10.8 19.2 4.8 13.2 4 5.8A1.6 1.6 0 0 1 5.5 4z"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19"/><path d="M12 8.5v6M9 11.5h6"/><path d="M10 21v-3.5h4V21"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V5.5A1.5 1.5 0 0 0 16.5 4H5.5a2.5 2.5 0 0 0 0 5H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5"/><path d="M16.5 14.5h.01"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2.5a5 5 0 0 0 10 0V12"/><circle cx="19" cy="10" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.8C1.6 8 3.6 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.4 3.5 4 6.7-2 4.4-9 8.8-9 8.8z"/></symbol>
+  </defs>
+<div class="page">
+  <svg class="deco" viewBox="0 0 220 160" aria-hidden="true">
+    <polygon points="60,0 220,0 220,150" fill="#EFE3C8" opacity=".7"/>
+    <polygon points="130,0 220,0 220,90" fill="#E4D3AE" opacity=".6"/>
+  </svg>
+  <header class="hero"><h1><span>Yinan · 宝宝教育金方案对比</span><span class="l2">AIA 两个方案 vs HSBC Wealth Abundance</span></h1>
+  <div class="meta"><span class="who"><svg class="ic" style="color:#fff"><use href="#i-user"/></svg>宝宝教育金 · 同样总投入</span><span><svg class="ic"><use href="#i-wallet"/></svg>总保费 $105,600</span><span><svg class="ic"><use href="#i-doc"/></svg>HSBC 计划书 · 2026.12.22</span><span><svg class="ic"><use href="#i-shield"/></svg>AIA Singapore · HSBC Life</span></div></header>
+
+  <div class="cmp3">
+    <div class="a"><div class="t"><svg class="ic"><use href="#i-cal"/></svg>A · AIA Pro Achiever 3.0</div>
+      <b class="num">$800<small>/ 月 × 11 年</small></b>
+      <div class="s">100% Elite Adventurous<br><span class="chip">月供最低</span><span class="chip">投资相连</span></div></div>
+    <div class="b"><div class="t"><svg class="ic"><use href="#i-trend"/></svg>B · AIA Wealth Venture</div>
+      <b class="num">$1,100<small>/ 月 × 8 年</small></b>
+      <div class="s">100% Elite Adventurous<br><span class="chip">最早交完</span><span class="chip">投资相连</span></div></div>
+    <div class="h"><div class="t"><svg class="ic"><use href="#i-swap"/></svg>C · HSBC Life Wealth Abundance</div>
+      <b class="num">$880<small>/ 月 × 10 年</small></b>
+      <div class="s">100% Franklin Income Fund（新币对冲）<br><span class="chip">按同样总投入折算</span><span class="chip">投资相连</span></div></div>
+  </div>
+  <div class="align num"><svg class="ic"><use href="#i-scale"/></svg>
+    <span class="eq">HSBC 计划书 $1,000 / 月 × 10 年 = $120,000 → 按 <em>× 0.88</em> 折算成 $880 / 月 = $105,600</span>
+    <span>这款产品<b>不收保险费用</b>，各项收费都按账户价值的比例扣，$880 和 $1,000 也在同一档开户奖励（8%），所以账户价值可以按比例换算，被保人年龄也不影响账户价值。下文 HSBC 的数字都是折算后的。</span>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-cal"/></svg>宝宝几岁时有多少 <small class="hint">8% 演示 · 点年龄切换</small></div>
+  <div class="yrs" role="group" aria-label="选择宝宝年龄" id="yrs"></div>
+  <div class="kcard num" id="kcard"></div>
+  <div class="flag"><svg class="ic"><use href="#i-bulb"/></svg><span>AIA 两列取自此前的 AIA 方案对比页，按 <b>8% 演示</b>理解，和 HSBC 计划书不是同一份文件、同一口径算出来的。<b>两边的基金不同</b>（见下文），8% 只是演示假设，不是预测，也不是上限或下限。</span></div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-doc"/></svg>关键年龄一览</div>
+  <div class="tbl-wrap"><table class="mt num" id="mt"><thead><tr><th>宝宝年龄<small>保单年度</small></th><th>已交<small>三个方案相同</small></th><th class="ca">A · Pro Achiever<small>8% 演示</small></th><th class="cb">B · Wealth Venture<small>8% 演示</small></th><th class="ch">C · HSBC 折算<small>8% 演示 · 退保价值</small></th></tr></thead><tbody></tbody></table></div>
+  <p class="fine">绿色底 = 该年龄三者中最高。HSBC 保单保到被保人 99 岁；按计划书 32 岁投保，最多演示到第 67 年，所以没有 100 岁的数字。</p>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-chart"/></svg>HSBC 在三种回报下怎么走</div>
+  <div class="scen" role="group" aria-label="演示情景">
+    <button type="button" data-s="h" class="on" aria-pressed="true"><b>8% 演示</b><small>可对照 AIA 两个方案</small></button>
+    <button type="button" data-s="l" aria-pressed="false"><b>4% 演示</b><small>只有 HSBC</small></button>
+    <button type="button" data-s="z" aria-pressed="false"><b>0% 演示</b><small>只看收费的影响</small></button>
+  </div>
+  <div class="chart-card">
+    <div class="legend" id="legend"></div>
+    <div class="chart-wrap" id="chartWrap"><svg id="chart" role="img" aria-label="HSBC 方案退保价值随保单年度变化的折线图，8% 时叠加 AIA 两个方案的关键年龄数字"></svg><div class="tt" id="tt" hidden></div></div>
+    <p class="chart-note" id="cnote"></p>
+  </div>
+  <div class="inc3 num" id="inc3"></div>
+  <p class="fine">0% 时，第 10 年交完后账户每年仍扣 0.6% 管理费和基金费用，价值逐年下降。AIA 两个方案 4% / 0% 的数字要看各自的计划书。</p>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-scale"/></svg>逐项对比</div>
+  <div class="sumgrid sg3 num">
+    <div class="sg-row hd"><div class="sg-k"></div><div class="sg-v a">A · Pro Achiever</div><div class="sg-v b">B · Wealth Venture</div><div class="sg-v h">C · HSBC</div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><span>月供</span></div><div class="sg-v a"><b>$800</b></div><div class="sg-v b"><b>$1,100</b></div><div class="sg-v h"><b>$880</b><small>折算值</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-cal"/></svg></span><span>交几年</span></div><div class="sg-v a"><b>11 年</b></div><div class="sg-v b"><b>8 年</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>最早交完</span></div><div class="sg-v h"><b>10 年后停缴</b><small>保费名义上交到 99 岁，第 10 年后可无限期停缴</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-trend"/></svg></span><span>基金</span></div><div class="sg-v ab"><b>AIA Elite Adventurous</b><small>全球股票为主，目标约 90% 股票 / 10% 债券 · 多家管理人分管</small></div><div class="sg-v h"><b>Franklin Income Fund</b><small>股票 + 债券的收益型基金，每月派息（默认再投资）</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-coins"/></svg></span><span>8% 演示<small>宝宝 18 岁</small></span></div><div class="sg-v a"><b>$204,400</b></div><div class="sg-v b"><b>$228,400</b><span class="win"><svg class="ic"><use href="#i-check"/></svg>最高</span></div><div class="sg-v h"><b>$222,600</b></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-user"/></svg></span><span>被保人</span></div><div class="sg-v ab"><b>宝宝</b></div><div class="sg-v h"><b>妈妈（计划书）</b><small>可申请换被保人，最多 3 次，须核保</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-heart"/></svg></span><span>身故赔付</span></div><div class="sg-v ab"><b>以 AIA 计划书为准</b></div><div class="sg-v h"><b>101% 已交保费或账户价值，取高</b><small>75 岁前意外身故：200% 已交保费（上限 $200 万）或账户价值</small></div></div>
+    <div class="sg-row"><div class="sg-k"><span class="sg-ic"><svg class="ic"><use href="#i-shield"/></svg></span><span>冷静期</span></div><div class="sg-v same"><span class="eq">相同</span><b>14 天</b></div></div>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-wallet"/></svg>HSBC 的收费和规则 <small class="hint">摘自产品说明（2025 年 12 月版）</small></div>
+  <div class="cost-card num">
+    <div class="chips"><span>保费费用 0%<small>常规保费全部买基金</small></span><span>账户管理费 2.10% / 年<small>第 1–10 年 · 不保证</small></span><span>账户管理费 0.60% / 年<small>第 11 年起 · 不保证</small></span><span>基金管理费 1.35% / 年<small>总费用率 1.66%（2025）</small></span><span>开户奖励 8%<small>首年保费</small></span><span>Power-up 0.1% / 年<small>第 5–10 年 · 按账户价值</small></span><span>Loyalty 0.3% / 年<small>第 11 年起 · 按账户价值</small></span></div>
+    <div class="ct" style="margin-top:14px">提前退保费（按当年账户价值扣，费率保证不变）</div>
+    <div class="eec" id="eec"></div>
+    <div class="eec-cap"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+    <p class="fine">保单年度 · 第 11 年起不收。按计划书 $1,000 / 月计算，至第 10 年的分销成本（含顾问佣金，已含在保费里，不另收）为 $10,307。</p>
+  </div>
+  <div class="duo">
+    <div><svg class="ic ic-lg"><use href="#i-cash"/></svg><b>上大学时怎么取钱</b><span>第 10 年后部分提取不收费；也可设定期提取（每年至少 $1,200）。头 10 年有 2 次免费提取，每次最多 6%</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-clock"/></svg><b>中途停缴</b><span>前 36 个月不能停；第 37 个月起头 10 年里累计最多停 60 个月；第 10 年后不限。保费不能调高，第 37 个月起最多调低 25%</span></div>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-trend"/></svg>两只基金的差别</div>
+  <div class="fund">
+    <div class="alloc" aria-label="两只基金的风格">
+      <div class="ar"><span class="k">ELITE</span><span class="trk"><i style="left:0;width:90%"></i></span><b>约 90%</b></div>
+      <div class="ar"><span class="k">Franklin</span><span class="trk"><i style="left:0;width:50%;background:#2F7A66"></i></span><b>股债混合</b></div>
+      <small class="cap">股票占比 · ELITE 为目标配置；Franklin Income 以股票加长短期债券追求收入，比例由基金经理调整</small>
+    </div>
+    <div class="ffacts num">
+      <div><span>Franklin 子基金成立</span><b>2023.07</b></div>
+      <div><span>1 年回报（至 2025 底）</span><b>8.06%</b></div>
+      <div><span>年管理费</span><b>1.35%</b></div>
+      <div><span>派息</span><b>每月</b></div>
+    </div>
+  </div>
+  <p class="fine">Franklin Income 可投资部分低评级债券，也可能从本金派息；HSBC 计划书提示，偏债券的基金长期达到 4%–8% 可能偏高。基金风格不同，同样写 8%，实际能拿到多少差别会很大，过往表现不代表未来。</p>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-lock"/></svg>主要风险</div>
+  <div class="risk4">
+    <div><svg class="ic ic-lg"><use href="#i-clock"/></svg><b>提早退保亏损</b><span>HSBC 前 2 年退保价值为 0</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-chart"/></svg><b>市场波动</b><span>三个方案都不保本</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-coins"/></svg><b>收费可调整</b><span>账户管理费不保证</span></div>
+    <div><svg class="ic ic-lg"><use href="#i-cal"/></svg><b>缴费承诺</b><span>HSBC 前 36 个月不能停</span></div>
+  </div>
+
+  <div class="sub-head"><svg class="ic ic-md"><use href="#i-check"/></svg>定方案前先确认</div>
+  <div class="q3">
+    <div><b>1</b><span><em>被保人放谁？</em>HSBC 计划书是妈妈；如果妈妈身故，保单赔付后就结束。也可以之后申请换成宝宝，须核保。</span></div>
+    <div><b>2</b><span><em>想交几年？</em>HSBC 想更早交完（例如交 5 年再停缴），需要请 HSBC 另出一份演示，本页没有这个情景。</span></div>
+    <div><b>3</b><span><em>能接受多大波动？</em>ELITE 以股票为主，波动大；Franklin Income 股债混合。投资相连保单购买前会按 MAS 规定完成客户评估。</span></div>
+  </div>
+
+  <div class="sum3" style="margin-top:14px">
+    <div class="a"><svg class="ic" style="color:var(--navy)"><use href="#i-cal"/></svg><span><b>A 更看重：</b>月供最低，愿意交 11 年</span></div>
+    <div class="b"><svg class="ic"><use href="#i-trend"/></svg><span><b>B 更看重：</b>8 年交完，长期累积最多（8% 演示）</span></div>
+    <div class="h"><svg class="ic" style="color:#2F7A66"><use href="#i-swap"/></svg><span><b>C 更看重：</b>股债混合的基金、停缴和换被保人的弹性</span></div>
+  </div>
+  <p class="fine">是否合适须结合完整的财务需求分析。</p>
+
+  <div class="cta">
+    <div style="position:relative;z-index:1">
+      <div class="who-row"><img src="/avatar-round.png" alt="小圆姐">
+        <div><h3>有疑问？<br><span>找小圆姐再聊聊</span></h3></div></div>
+      <p class="sub">年龄和回报情景都可以切换看，任何数字有疑问随时问我。</p>
+      <div class="acts">
+        <button type="button" class="btn wx" id="wxCopy"><svg class="ic"><use href="#i-chat"/></svg><span id="wxTxt">微信 <b>singaporeyuan</b> · 点击复制</span></button>
+        <a class="btn wa" href="https://wa.me/6583750190" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-phone"/></svg>WhatsApp +65 8375 0190</a>
+      </div>
+    </div>
+    <div class="qr"><img src="/wechat-qr.png" alt="小圆姐微信二维码"><span>扫码加微信</span></div>
+  </div>
+
+  <div class="dl"><h4><svg class="ic ic-md"><use href="#i-doc"/></svg>原始文件下载</h4><p class="s">HSBC Life Wealth Abundance 产品说明（Product Summary，2025 年 12 月版），一切以原文件和正式计划书为准。</p>
+  <div class="dl-list">
+    <a class="dl-btn" href="/proposals/pdf/hsbc-wealth-abundance-product-summary.pdf" download="HSBC_Wealth_Abundance_产品说明.pdf" target="_blank" rel="noopener"><span class="tag" style="background:#2F7A66">C</span><span><b>C · 产品说明 Product Summary</b><small>HSBC Life Wealth Abundance · PDF · 21 页</small></span><span class="go">下载</span></a>
+  </div></div>
+
+  <div class="notes">
+    <p>本页由持牌顾问袁媛（RNF：YY-300823216）根据此前的 AIA 方案对比页，以及 HSBC Life 于 2026 年 12 月 22 日出具的计划书、产品说明和基金说明整理，仅供理解三个方案的差异，<b>不构成要约、投资或保险建议</b>。保障范围、定义及除外责任以保单条款和核保结果为准。</p>
+    <p><b>方案 A、B</b>：投资相连保单（ILP），数字为此前 AIA 对比页中的演示价值，按 8% 演示投资回报率理解；不保证，可能损失本金，具体以 AIA 正式计划书为准。</p>
+    <p><b>方案 C</b>：投资相连保单（ILP）。计划书为每月 $1,000、第 10 年后停缴的补充演示，本页按 0.88 等比例折算成每月 $880（总保费 $105,600），四舍五入到百位，未另作预测。演示投资回报率 0% / 4% / 8% 为未扣基金管理费前的假设（计划书按 1.30% 管理费计算），不代表回报上下限，也不反映短期波动。账户管理费、部分提取费等可由 HSBC Life 提前 30 天书面通知后调整；提前退保费费率保证不变。</p>
+    <p>三个方案的基金和演示文件不同，不宜只比较同一回报率下的数字。提早退保成本高，退保价值可能为零或低于已交保费。收到保单后有 14 天冷静期。保单受 SDIC 保单持有人保障计划保护，限额以 SDIC 规定为准。可在 <b>compareFIRST</b>（comparefirst.sg）与 <b>MoneySense</b>（moneysense.gov.sg）了解及比较寿险产品。</p>
+  </div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('wxCopy'), txt=document.getElementById('wxTxt');
+  var orig=txt.innerHTML;
+  function reset(){setTimeout(function(){txt.innerHTML=orig;},1800);}
+  btn.addEventListener('click',function(){
+    function ok(){txt.textContent='已复制微信号 singaporeyuan';reset();}
+    function fail(){txt.textContent='微信号：singaporeyuan';reset();}
+    try{navigator.clipboard.writeText('singaporeyuan').then(ok,fail);}catch(e){fail();}
+  });
+})();
+</script>
+<script>
+{
+// HSBC：计划书原值（$1,000/月，第 10 年后停缴），第 1–50 年末退保价值，S$；页面按 0.88 折算
+const HS={z:[0, 0, 6902, 15734, 27553, 34410, 41679, 66059, 77710, 93028, 99511, 97931, 96376, 94845, 93339, 91856, 90398, 88962, 87549, 86159, 84790, 83444, 82119, 80814, 79531, 78268, 77025, 75802, 74598, 73413, 72247, 71100, 69971, 68859, 67766, 66690, 65630, 64588, 63562, 62553, 61559, 60582, 59620, 58673, 57741, 56824, 55922, 55033, 54159, 53299],
+ l:[0, 0, 7470, 17363, 30996, 39459, 48714, 78687, 94330, 115064, 128007, 131013, 134089, 137238, 140461, 143759, 147135, 150591, 154127, 157746, 161451, 165242, 169123, 173094, 177159, 181319, 185577, 189935, 194395, 198960, 203633, 208415, 213309, 218318, 223445, 228692, 234063, 239559, 245185, 250942, 256835, 262867, 269040, 275358, 281824, 288442, 295216, 302148, 309244, 316506],
+ h:[0, 0, 8069, 19124, 34817, 45209, 56935, 93833, 114786, 142900, 165088, 175464, 186491, 198212, 210669, 223909, 237981, 252938, 268835, 285731, 303688, 322774, 343060, 364621, 387536, 411892, 437779, 465292, 494535, 525616, 558650, 593760, 631076, 670738, 712893, 757697, 805316, 855929, 909722, 966897, 1027664, 1092251, 1160897, 1233857, 1311402, 1393821, 1481420, 1574524, 1673480, 1778655]};
+const K=0.88,PAID=105600;
+const hs=(s,y)=>Math.round(HS[s][y-1]*K/100)*100;
+// AIA：此前对比页的关键年龄演示价值（8%）
+const AIA={11:[132000,143100],15:[169500,187100],18:[204400,228400],22:[262400,297900],30:[432500,506900],40:[807700,985000],50:[1508400,1914100],100:[34259600,53050100]};
+const KEY=[11,15,18,22,30,40,50];
+const CA='#13286B',CB='#B8862B',CH='#2F7A66',CP='#9C9385';
+const f=v=>'$'+Math.round(v).toLocaleString('en-US');
+const fk=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':'$'+Math.round(v/1000)+'k';
+
+// 关键年龄选择
+let ky=18;
+const yrs=document.getElementById('yrs');
+yrs.innerHTML=KEY.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===ky}"${y===ky?' class="on"':''}>${y} 岁${y===18?'<small>上大学</small>':y===22?'<small>毕业</small>':''}</button>`).join('');
+function kcard(){
+  const [a,b]=AIA[ky],h=hs('h',ky),mx=Math.max(a,b,h);
+  const row=(c,n,sub,v)=>`<div class="kbar ${c}"><span class="k">${n}<small>${sub}</small></span><span class="trk"><i style="width:${v/mx*100}%"></i></span><b>${f(v)}</b></div>`;
+  const d=(x,n)=>`<span class="${x>=0?'up':'dn'}">HSBC 比 ${n} ${x>=0?'多':'少'} ${f(Math.abs(x))}</span>`;
+  document.getElementById('kcard').innerHTML=
+    row('a','A · Pro Achiever','$800 × 11 年',a)+row('b','B · Wealth Venture','$1,100 × 8 年',b)+row('h','C · HSBC 折算','$880 × 10 年',h)+
+    `<div class="kdiff"><span>宝宝 ${ky} 岁 · 已交 ${f(PAID)}</span>${d(h-a,'A')}${d(h-b,'B')}</div>`;
+  yrs.querySelectorAll('button').forEach(x=>{const on=+x.dataset.y===ky;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+}
+yrs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ky=+b.dataset.y;kcard();});
+kcard();
+
+// 关键年龄表
+document.querySelector('#mt tbody').innerHTML=KEY.concat([100]).map(y=>{
+  const [a,b]=AIA[y],h=y<=50?hs('h',y):null,mx=Math.max(a,b,h||0);
+  const td=v=>v==null?'<td class="na">—</td>':`<td${v===mx?' class="best"':''}>${f(v)}<small>${(v/PAID).toFixed(1)} 倍</small></td>`;
+  return `<tr><td>${y} 岁<small>第 ${y} 年</small></td><td>${f(PAID)}</td>${td(a)}${td(b)}${td(h)}</tr>`;}).join('');
+
+// 折线图
+const LBL={h:'8% 演示',l:'4% 演示',z:'0% 演示'};
+const svg=document.getElementById('chart'),wrap=document.getElementById('chartWrap'),tt=document.getElementById('tt');
+let cur='h';
+function draw(){
+  const s=cur,W=wrap.clientWidth,H=W<560?250:300,m={l:W<560?46:58,r:W<560?64:80,t:14,b:30},X=50;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const ys=[...Array(X).keys()].map(i=>i+1),vs=ys.map(y=>hs(s,y));
+  let max=Math.max(...vs,PAID);if(s==='h')max=Math.max(max,...KEY.map(y=>AIA[y][1]));
+  const step=max>1e6?500000:max>300000?100000:max>120000?50000:25000,top=Math.ceil(max/step)*step;
+  const x=y=>m.l+(y/X)*(W-m.l-m.r),yv=v=>m.t+(1-v/top)*(H-m.t-m.b);
+  let g='';
+  for(let v=0;v<=top;v+=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yv(v)}" y2="${yv(v)}" stroke="#EADFC8"/><text x="${m.l-6}" y="${yv(v)+4}" text-anchor="end" class="ax">${v===0?'0':fk(v)}</text>`;
+  for(const y of [0,10,18,22,30,40,50])g+=`<text x="${x(y)}" y="${H-10}" text-anchor="middle" class="ax">${y===0?'':y+' 岁'}</text>`;
+  g+=`<path d="M${x(0)} ${yv(PAID)} L${x(X)} ${yv(PAID)}" stroke="${CP}" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><text x="${m.l+4}" y="${yv(PAID)-5}" class="ax">已交 $105,600</text>`;
+  g+=`<path d="${ys.map((y,i)=>(i?'L':'M')+x(y).toFixed(1)+' '+yv(vs[i]).toFixed(1)).join(' ')}" stroke="${CH}" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`;
+  if(s==='h')for(const y of KEY){const [a,b]=AIA[y];g+=`<circle cx="${x(y)}" cy="${yv(a)}" r="4" fill="${CA}" stroke="#FFFDF8" stroke-width="1.5"/><circle cx="${x(y)}" cy="${yv(b)}" r="4" fill="${CB}" stroke="#FFFDF8" stroke-width="1.5"/>`;}
+  g+=`<text x="${x(X)+6}" y="${yv(vs[X-1])+4}" class="dl" fill="${CH}">${fk(vs[X-1])}</text>`;
+  g+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="#6B6458" visibility="hidden"/><circle id="ph" r="4.5" fill="${CH}" stroke="#FFFDF8" stroke-width="2" visibility="hidden"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="hit"/>`;
+  svg.innerHTML=g;tt.hidden=true;
+  const hit=svg.querySelector('#hit');
+  function move(e){const r=svg.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const y=Math.max(1,Math.min(X,Math.round((px-m.l)/(W-m.l-m.r)*X))),v=hs(s,y);
+    const xh=svg.querySelector('#xh');xh.setAttribute('x1',x(y));xh.setAttribute('x2',x(y));xh.setAttribute('visibility','visible');
+    const ph=svg.querySelector('#ph');ph.setAttribute('cx',x(y));ph.setAttribute('cy',yv(v));ph.setAttribute('visibility','visible');
+    const ai=s==='h'&&AIA[y]&&y<=50?AIA[y]:null;
+    tt.innerHTML=`<b>宝宝 ${y} 岁 · 第 ${y} 年末</b><span><i style="background:${CH}"></i>HSBC ${f(v)}</span>${ai?`<span><i style="background:${CA}"></i>A ${f(ai[0])}</span><span><i style="background:${CB}"></i>B ${f(ai[1])}</span>`:''}<small>已交 ${f(Math.min(y,10)*10560)}</small>`;
+    tt.hidden=false;const tw=tt.offsetWidth;let left=x(y)+12;if(left+tw>W)left=x(y)-tw-12;tt.style.left=left+'px';tt.style.top=m.t+'px';}
+  function out(){tt.hidden=true;['#xh','#ph'].forEach(q=>svg.querySelector(q).setAttribute('visibility','hidden'));}
+  hit.addEventListener('mousemove',move);hit.addEventListener('touchstart',move,{passive:true});hit.addEventListener('touchmove',move,{passive:true});hit.addEventListener('mouseleave',out);
+}
+function render(){
+  const s=cur;
+  document.getElementById('legend').innerHTML=`<span><i style="background:${CH}"></i>C · HSBC 退保价值（${LBL[s]}，折算）</span>`+(s==='h'?`<span><i style="background:${CA};width:9px;height:9px;border-radius:50%"></i>A · Pro Achiever</span><span><i style="background:${CB};width:9px;height:9px;border-radius:50%"></i>B · Wealth Venture</span>`:'')+`<span><i class="dash"></i>已交保费</span>`;
+  document.getElementById('cnote').innerHTML=s==='h'?'圆点为 AIA 两个方案在关键年龄的演示价值 · 演示数字均不保证':'AIA 两个方案在此情景下的数字不在此前对比页里，未画出 · 演示数字均不保证';
+  document.getElementById('inc3').innerHTML=[18,22,30].map(y=>{const v=hs(s,y),r=v/PAID;return `<div${v<PAID?' class="z"':''}><span class="r">HSBC · 宝宝 ${y} 岁</span><b>${f(v)}</b><small>已交的 ${r.toFixed(2)} 倍 · ${LBL[s]}</small><i style="--w:${Math.min(100,v/hs('h',30)*100)}%"></i></div>`;}).join('');
+  document.querySelectorAll('.scen button').forEach(b=>{const on=b.dataset.s===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  draw();
+}
+document.querySelectorAll('.scen button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.s;render();}));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120);});
+render();
+
+// 提前退保费柱
+document.getElementById('eec').innerHTML=[100,100,80,65,50,47,44,21,16,8].map(r=>`<div>${r}%<i style="height:${r*0.8}%"></i></div>`).join('');
+}
+</script>
+</body></html>
