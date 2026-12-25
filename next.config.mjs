@@ -14,8 +14,9 @@ const BOARD_HOST = [{ type: 'host', value: 'board\\.singaporeyuan\\.com' }];
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
-    // 展示台不被搜索引擎收录
+    // 展示台、卓迅科技官网预览(public/supermart/)不被搜索引擎收录
     return [
+      { source: '/supermart/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/board/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/:path*', has: BOARD_HOST, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];

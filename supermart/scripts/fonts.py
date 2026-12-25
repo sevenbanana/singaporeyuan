@@ -4,7 +4,7 @@ import sys,glob,os,re,tempfile
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools import subset,merge
-src=sys.argv[1]; root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','site')
+src=sys.argv[1]; root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','public','supermart')
 txt=''.join(open(f,encoding='utf8').read() for f in glob.glob(root+'/*.html')+glob.glob(root+'/assets/*.js'))
 need={ord(c) for c in txt if ord(c)>0x2000}|{ord(c) for c in '\uff0c\u3002\u3001\uff1a\uff1b\uff1f\uff01\uff08\uff09\u300c\u300d\u2026\u00b7'}
 tmp=tempfile.mkdtemp(); have=set(); parts=[]

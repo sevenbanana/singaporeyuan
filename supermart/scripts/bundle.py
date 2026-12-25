@@ -1,6 +1,6 @@
-"""把 site/ 打成一个可双击打开的 HTML(仅供审阅): python bundle.py 输出.html"""
+"""把 public/supermart/ 打成一个可双击打开的 HTML(仅供审阅): python bundle.py 输出.html"""
 import base64,glob,mimetypes,os,re,sys,json
-S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','site'); rd=lambda p:open(f'{S}/{p}',encoding='utf8').read()
+S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','public','supermart'); rd=lambda p:open(f'{S}/{p}',encoding='utf8').read()
 def uri(p): m='font/woff2' if p.endswith('woff2') else 'image/webp' if p.endswith('webp') else mimetypes.guess_type(p)[0]; return f'data:{m};base64,'+base64.b64encode(open(f'{S}/{p}','rb').read()).decode()
 css=re.sub(r'url\(([^)]+)\)',lambda m:f'url({uri("assets/"+m[1])})',rd('assets/site.css'))
 js=rd('assets/site.js').replace('`assets/seq/mask-${k}.webp`','SM_A["mask-"+k]').replace("'assets/seq/full.webp'",'SM_A.full').replace('src="assets/products/${p.k}.webp"','src="${SM_A[p.k]}"')
