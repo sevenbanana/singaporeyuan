@@ -24,6 +24,7 @@ tabs.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1
 pick(0);
 
 /* ---- 片源:压缩数据全部常驻,解码后的画面只留当前位置附近,滚动时不解码、不占满显存 ---- */
+if(tall&&F.up)F.u=F.up;
 const N=F.u.length,IX=F.u.map((_,i)=>i),dir=`assets/film/${tall&&F.p?'p':'l'}/`,blob=Array(N),bmp=new Map,busy=new Set,KEY=12;
 const url=i=>dir+String(i).padStart(3,'0')+'.webp?v='+F.v;
 const decode=b=>window.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const m=new Image;m.onload=()=>r(m);m.onerror=x;m.src=URL.createObjectURL(b)});
