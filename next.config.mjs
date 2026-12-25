@@ -18,6 +18,8 @@ const nextConfig = {
     return [
       { source: '/board/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/:path*', has: BOARD_HOST, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // 卓迅科技首页改版设计稿(public/supermart/):只凭链接看,不被搜索引擎收录
+      { source: '/supermart/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];
   },
   async redirects() {
@@ -35,6 +37,8 @@ const nextConfig = {
       to('/compute/en', '/en'),
       to('/compute/privacy', '/privacy'),
       to('/compute/en/privacy', '/en/privacy'),
+      // 卓迅科技设计稿的短地址:页面资源用相对路径,所以跳到文件路径,不用 rewrite
+      { source: '/supermart', destination: '/supermart/index.html', permanent: false },
     ];
   },
   async rewrites() {

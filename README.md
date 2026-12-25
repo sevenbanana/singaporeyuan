@@ -53,6 +53,15 @@ npm run dev
   没配这个变量时接口回 503,页面自动改成「生成邮件草稿 + 用邮件发送」,询价不会丢。
 - 绑定域名:Vercel 项目 → Settings → Domains → 添加 `nourra.ai`(和 `www.nourra.ai`)。DNS 不在 Vercel 的话,按 Vercel 提示到注册商加记录。
 
+## 卓迅科技首页改版设计稿 /supermart
+
+- 给客户看的设计稿,不是官网:`https://www.singaporeyuan.com/supermart`(跳到 `/supermart/index.html`)。
+  没有密码,凭链接看;不进导航,`noindex` 不被收录。
+- 文件在 `public/supermart/`,一套静态文件:`index.html`、`site.css`、`site.js`,`f/`、`h/` 是首屏产品影片的帧图,`img/`、`rk/` 是产品图和机柜图,`font/` 是按页面用字裁剪过的字体。
+  **改文案时**:出现新的汉字要重新裁剪字体,否则那几个字会退回系统字体。
+  **改了 `site.js` 或 `site.css`**:把 `index.html` 里引用它们的 `?v=` 加一,免得打开过旧版的人还在用缓存。
+- 库存数量、机柜配置和图上的容量、型号字样都是示意。下线时删掉 `public/supermart/` 和 `next.config.mjs` 里两行 `/supermart`。
+
 ## 表单说明
 
 咨询表单已接入你的 Formspree(form ID: `xnjkpqrz`)。

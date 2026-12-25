@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卓迅科技首页改版｜设计稿</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="卓迅科技首页改版设计稿，供评审用，并非官网。">
+<meta property="og:title" content="卓迅科技首页改版｜设计稿">
+<meta property="og:description" content="从一台服务器，到一片晶圆。可以拖动、拆开、转动的首页设计稿。">
+<meta property="og:image" content="https://www.singaporeyuan.com/supermart/og.jpg">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="f/a00.webp">
+<link rel="stylesheet" href="site.css?v=2">
+</head>
+<body id="top">
+<header class="hd"><div class="w">
+  <a class="logo" href="#top"><b>卓迅科技</b><span>Supermart Technology</span></a><i class="draft" data-t="draft">设计稿</i>
+  <nav id="nav" aria-label="主导航" data-a="Main"><a href="#products" data-t="n1">产品</a><a href="#stock" data-t="n2">现货</a><a href="#rack" data-t="n3">整柜方案</a><a href="#surplus" data-t="n4">库存处置</a><a href="#brands" data-t="n5">品牌</a><a href="#company" data-t="n6">公司与资质</a></nav>
+  <button id="lang" type="button" lang="en">EN</button>
+  <a class="cart" href="#quote"><span data-t="cart">询价单</span><b id="cn">0</b></a>
+  <details class="menu" id="menu"><summary aria-label="菜单" data-a="Menu"><i></i><i></i></summary><div id="menul"></div></details>
+</div></header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="film" id="film"><img id="poster" src="f/a00.webp" width="1120" height="700" alt="一台 2U 服务器" data-alt="A 2U server"><canvas id="cv" aria-hidden="true"></canvas><div id="pins"></div></div>
+  <div class="copy">
+    <h1 data-t="h1">从一台服务器，<br>到一片晶圆</h1>
+    <div class="sub"><p data-t="lede">服务器整机、存储、算力与网络部件，往下到芯片和晶圆，九条产品线一家供。</p>
+    <div class="row"><a class="btn p" href="#stock" data-t="c1">查现货</a><a class="btn g" href="#quote" data-t="c2">发询价</a></div></div>
+  </div>
+  <div class="base">
+    <dl class="facts"><div><dt data-t="k1">产品线</dt><dd>9</dd></div><div><dt data-t="k2">合作与经营品牌</dt><dd>19</dd></div><div><dt data-t="k3">深圳、香港主体</dt><dd>2</dd></div><div><dt data-t="k4">个工作日内回复</dt><dd>1</dd></div></dl>
+    <div class="scrub"><div class="lv" id="lv"></div><div class="track" id="track"><span id="fill"></span><input id="sl" type="range" min="0" max="3000" value="0" aria-label="拆解深度" data-a="How far the server is taken apart"></div><p id="hint"></p></div>
+  </div>
+</section>
+
+<section class="sec blk" id="products"><div class="w">
+  <div class="top"><h2 data-t="p1">九条产品线</h2><p data-t="p2">点开看细分类型，选好直接放进询价单。</p></div>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<section class="sec" id="stock"><div class="w">
+  <div class="top"><h2 data-t="s1">先看有没有货</h2><p data-t="s2">搜型号、品牌或规格，合适的加进询价单。</p></div>
+  <div class="ctl"><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="find" type="search" autocomplete="off"></label><div class="tabs" id="tabs" role="group" aria-label="按品类筛选" data-a="Filter by type"></div></div>
+  <table><thead><tr><th data-t="t1">型号</th><th data-t="t2">规格</th><th data-t="t3">供货</th><th class="num" data-t="t4">数量</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="none" id="none" hidden></p>
+  <div class="more"><button class="btn l" id="all" type="button"></button><p data-t="upd">数量为示例，上线后接入库存系统。</p></div>
+</div></section>
+
+<section class="sec blk" id="rack"><div class="w">
+  <div class="top"><h2 data-t="r1">按场景配一柜</h2><p data-t="r2">先选场景，再增减设备，机柜跟着变。四套配置为示例。</p></div>
+  <div class="rk"><div class="scn" id="scn" role="group" aria-label="场景" data-a="Scenario"></div>
+    <div class="cabw"><div class="cab" id="cab" role="img" aria-label="机柜立面图" data-a="Rack elevation"></div></div>
+    <ul class="bom" id="bom"></ul>
+    <div class="act"><div class="use" id="use"></div><button class="btn k" id="radd" type="button" data-t="radd">把这一柜加入询价单</button>
+      <p class="after" data-t="after">之后由项目团队做需求梳理、方案设计、集成交付和运维支持。</p></div></div>
+</div></section>
+
+<section class="sur" id="surplus"><img src="img/scatter.webp" width="2000" height="860" alt="" loading="lazy"><div class="w">
+  <div class="top"><h2 data-t="u1">用不上的货，<br>交给我们处理</h2><p data-t="u2">余料、尾货、退役设备和报废电子料，都有对应的去处。先选你手里的是哪一种。</p></div>
+  <div class="kind" id="kind" role="group" aria-label="货的情况" data-a="What you have"></div>
+  <ol class="way" id="way"></ol>
+  <button class="btn k" id="uadd" type="button" data-t="uadd">把这批货加入询价单</button>
+</div></section>
+
+<section class="sec" id="brands"><div class="w">
+  <div class="top"><h2 data-t="b1">19 个品牌，关系写清楚</h2><p data-t="b2">代理与合作、长期经营分开列。点品牌，看它的货。</p></div>
+  <div class="bg"><h3 data-t="b3">代理与合作</h3><ul class="br" id="ba"></ul></div>
+  <div class="bg"><h3 data-t="b4">长期经营</h3><ul class="br" id="bb"></ul></div>
+</div></section>
+
+<section class="sec pap" id="company"><div class="w">
+  <div class="top"><h2 data-t="d1">两个主体，都能核验</h2><p data-t="d2">营业执照、授权书和登记证都有原件扫描，点开就能核对。</p></div>
+  <div class="ent" id="ent"></div>
+</div></section>
+
+<section class="sec blk" id="quote"><div class="w">
+  <div class="top"><h2 data-t="q1">把需求发过来</h2><p data-t="q2">写明型号和数量，业务会在 1 个工作日内回复。</p></div>
+  <div class="qt"><div><ul class="li" id="list"></ul></div>
+    <form id="fm"><div class="fm">
+      <label><span data-t="f1">公司</span><input id="f-co" autocomplete="organization"></label><label><span data-t="f2">联系人</span><input id="f-nm" autocomplete="name"></label>
+      <label><span data-t="f3">邮箱</span><input id="f-em" type="email" autocomplete="email"></label><label><span data-t="f4">电话</span><input id="f-ph" type="tel" autocomplete="tel"></label>
+      <label class="w2"><span data-t="f5">由哪个主体对接</span><select id="f-en"><option value="0" data-t="e0">还不确定，由业务团队安排</option><option value="1" data-t="e1">中国大陆：深圳卓宇迅科技有限公司</option><option value="2" data-t="e2">香港及海外：卓迅科技有限公司</option></select></label>
+      <label class="w2"><span data-t="f6">补充说明</span><textarea id="f-nt"></textarea></label></div>
+      <div class="row"><a class="btn p" id="mail" href="mailto:sales@supermarthk.com" data-t="mail">用邮件发送</a><button class="btn g" type="submit" data-t="copy">复制询价单</button></div>
+      <p class="hint" data-t="f7">邮件会发到 sales@supermarthk.com。用微信联系的话，复制后直接粘贴。</p>
+      <textarea id="out" readonly hidden aria-label="询价单文本" data-a="Quote list text"></textarea></form></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="ft"><div class="f0"><a class="logo" href="#top"><b>卓迅科技</b><span>Supermart Technology</span></a><p data-t="g0">服务器、存储、算力与半导体供应。</p></div>
+    <div><h3 data-t="g1">产品</h3><ul id="fp"></ul></div>
+    <div><h3 data-t="g2">网站</h3><ul id="fn"></ul></div>
+    <div><h3 data-t="g3">联系</h3><ul><li><a href="tel:+8675521631636">0755 2163 1636</a></li><li><a href="tel:+85264274134">+852 6427 4134</a></li><li><a href="mailto:sales@supermarthk.com">sales@supermarthk.com</a></li><li><a href="mailto:business@supermarthk.com">business@supermarthk.com</a></li><li data-t="g4">周一至周五 9:00 至 18:00</li></ul></div></div>
+  <div class="lg"><span data-t="g5">© 2026 卓迅科技有限公司</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026150386号</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018139" target="_blank" rel="noopener">粤公网安备44030002018139号</a><span data-t="g6">本页为改版设计稿，供评审用，并非官网</span><a href="https://www.supermarthk.com/" target="_blank" rel="noopener" data-t="g7">现有官网 supermarthk.com</a></div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dn"><button class="x" type="button" id="dx" aria-label="关闭" data-a="Close">×</button><img id="di" alt="" width="1280" height="960"><div class="db"><h2 id="dn"></h2><p id="dd"></p><h3 data-t="dt">细分类型</h3><div class="chips" id="dc"></div><h3 id="dbh" data-t="dbr">可供品牌</h3><p id="dbn"></p><div class="row"><button class="btn p" type="button" id="da" data-t="add">加入询价单</button><button class="btn l" type="button" id="ds"></button></div></div></dialog>
+<div id="toast" role="status"><span id="tt"></span><a href="#quote" data-t="see">看询价单</a></div>
+<script src="site.js?v=2"></script>
+</body>
+</html>
