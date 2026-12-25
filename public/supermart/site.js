@@ -204,31 +204,31 @@ function ui() {
   $$('.pin').forEach(b => { const on = +b.dataset.l === at; b.classList.toggle('on', on); if (!on) return; const [q, o] = FIT('aabc'[at]), x = (.5 + (b.dataset.x - .5) * q + o) * w, y = (.5 + (b.dataset.y - .5) * q) * h, min = hr.left - fr.left + 22, max = hr.right - fr.left - b.offsetWidth + 2; b.style.transform = `translate(${clamp(x, min, max)}px,${y}px)`; });
 }
 function tick(now) {
-  raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false;
+  raf = 0; const dt = last ? clamp((now - last) / 1000, 0, .12) : .016; last = now; let busy = false; // 按真实时间走，慢机器也不会拖慢或倒退
   if (p !== to) { const d = to - p, m = speed * dt; p = drag ? p + d * Math.min(1, dt * 18) : Math.abs(d) <= m ? to : p + Math.sign(d) * m; if (Math.abs(to - p) < .0008) p = to; busy = true; if (p !== to || lvl !== 3) bigA = 0; }
   if (p === 3) { const d = cto - ci; ci += d * Math.min(1, dt * 9); if (Math.abs(d) < .02) ci = cto; else busy = true; if (ci !== REST) bigA = 0; } else ci = cto = REST;
   if (p === to && !drag && big[p] && (p < 3 || ci === REST) && bigA < 1) { bigA = Math.min(1, bigA + dt * 4); busy = true; }
-  ui(); paint(); if (busy) wake();
+  ui(); paint(); if (busy) wake(); else last = 0;
 }
-const wake = () => { if (!raf && vis) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-function go(t, s) { to = clamp(t, 0, 3); speed = s || .62; if (calm) p = to; loadLevel(Math.round(to)); wake(); }
+const wake = () => { if (!raf && vis) raf = requestAnimationFrame(tick); };
+function go(t, s) { to = clamp(t, 0, 3); speed = s || .5; if (calm) p = to; loadLevel(Math.round(to)); wake(); }
 function size() { const d = Math.min(devicePixelRatio || 1, 3, 1920 / film.clientWidth), w = Math.round(film.clientWidth * d), h = Math.round(film.clientHeight * d); if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; seen = ''; ui(); paint(); } }
 /* 帧图：先稀后密地下载，没到的用最近的一帧顶上 */
 const get = src => new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => r(i)); i.onerror = () => r(null); i.src = src; });
 const order = n => { const o = [], s = new Set(); for (let g = n - 1; g >= 1; g = Math.floor(g / 2)) for (let i = 0; i < n; i += g) if (!s.has(i)) { s.add(i); o.push(i); } for (let i = 0; i < n; i++) if (!s.has(i)) o.push(i); return o; };
 const job = {}; function load(k) { return job[k] || (job[k] = (async () => { const q = k === 'c' ? [...order(OPEN + 1), ...order(25).map(i => i + 22).filter(i => i !== REST)] : order(SEG[k]), run = async () => { while (q.length) { const i = q.shift(), m = await get(`f/${k}${String(i).padStart(2, '0')}.webp`); if (m) im[k][i] = m; if (k === 'a' && i === 0) { size(); paint(); cv.classList.add('on'); } else if (!raf) wake(); } }; await Promise.all(Array.from({ length: 6 }, run)); })()); }
 const HI = ['h/a00.webp', 'h/a47.webp', 'h/b29.webp', 'h/c34.webp']; function loadLevel(n) { if (n >= 2) load('b'); if (n === 3) load('c'); if (!(n in big) && cv.width > 1120) { big[n] = null; get(HI[n]).then(m => { big[n] = m; wake(); }); } }
-function play() { if (played || drag) return; played = true; if (p === 0 && to === 0) go(1, calm ? 9 : .42); }
+function play() { if (played || drag) return; played = true; if (p === 0 && to === 0) go(1, calm ? 9 : .34); }
 
-$('lv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { played = true; go(+b.dataset.i, Math.max(.62, Math.abs(b.dataset.i - p) * .5)); } });
+$('lv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { played = true; go(+b.dataset.i, Math.max(.5, Math.abs(b.dataset.i - p) * .36)); } });
 sl.addEventListener('input', () => { played = true; drag = 'sl'; to = sl.value / 1000; loadLevel(Math.round(to)); if (to > 1) load('b'); if (to > 2) load('c'); wake(); });
-const drop = () => { if (drag !== 'sl') return; drag = null; go(Math.round(sl.value / 1000), 1.1); }; sl.addEventListener('change', drop); sl.addEventListener('pointerup', drop);
+const drop = () => { if (drag !== 'sl') return; drag = null; go(Math.round(sl.value / 1000), .9); }; sl.addEventListener('change', drop); sl.addEventListener('pointerup', drop);
 sl.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); played = true; go(Math.round(to) + d); } });
 /* 在画面上横向拖：前三级是拆开或合上，晶圆级是转动 */
 let pd = null;
 film.addEventListener('pointerdown', e => { if (e.button) return; pd = { x: e.clientX, p, c: ci, m: 0, pin: !!e.target.closest('.pin') }; });
 film.addEventListener('pointermove', e => { if (!pd) return; const dx = e.clientX - pd.x; pd.m = Math.max(pd.m, Math.abs(dx)); if (pd.m < 6) return; if (!film.hasPointerCapture(e.pointerId)) film.setPointerCapture(e.pointerId); played = true; drag = 'cv'; film.classList.add('dg'); if (pd.p === 3) cto = clamp(pd.c + dx / film.clientWidth * 32, 22, 46); else { to = clamp(pd.p + dx / film.clientWidth * 1.9, 0, 3); if (to > 1) load('b'); if (to > 2) load('c'); } wake(); });
-const up = () => { if (!pd) return; const m = pd.m, w = pd.p, onPin = pd.pin; pd = null; film.classList.remove('dg'); drag = null; if (m < 6) { if (p === 0 && !onPin) { played = true; go(1); } return; } if (w === 3) { cto = Math.round(cto); wake(); } else go(Math.round(to), 1.1); };
+const up = () => { if (!pd) return; const m = pd.m, w = pd.p, onPin = pd.pin; pd = null; film.classList.remove('dg'); drag = null; if (m < 6) { if (p === 0 && !onPin) { played = true; go(1); } return; } if (w === 3) { cto = Math.round(cto); wake(); } else go(Math.round(to), .9); };
 film.addEventListener('pointerup', up); film.addEventListener('pointercancel', up);
 $('pins').addEventListener('click', e => { const b = e.target.closest('.pin'); if (b) openCat(b.dataset.c); });
 function drawFilm() {
