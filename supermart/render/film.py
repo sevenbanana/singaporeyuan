@@ -61,7 +61,7 @@ for i in range(X0,X1): rack(i*6.06,0,0,SL if i==0 else None); rack(i*6.06,YB,mat
 e=G('rm'); XE=(X1-.5)*6.06+4
 boxes([(i*6,j*6-1.5,-.05,5.96,5.96,.1) for i in range(-6,19) for j in range(-6,3)],'floor',e,.01); boxes([(36,-13.5,28,150,60,.2),(-34,-13.5,14,.2,60,28)],'wall',e,0)
 boxes([(36,y,23,150,.12,.5) for y in(-6.5,-8,-19,-20.5)]+[(-30+i*3,y,22.8,.12,1.6,.12) for y in(-7.25,-19.75) for i in range(44)],'steel',e,.01)
-mat('gate',(1,1,1),0,.5,emit=(.93,.96,1),power=1); boxes([(XE,-13.5,14,.2,60,28)],'gate',e,0)
+mat('gate',(.02,.026,.036),0,.6,emit=(.93,.96,1),power=1); boxes([(XE,-13.5,14,.2,60,28)],'gate',e,0)
 LA=[]
 for i in range(X0,X1):
     m=mat(f'lamp{i}',(.8,.8,.8),0,.5,emit=(.80,.92,1),power=0); boxes([(i*6.06,y,26.4,5.2,.34,.1) for y in(-10.5,-16.5)],f'lamp{i}',e,.01); LA.append((i,m))
