@@ -37,13 +37,13 @@ scripts/fonts.py      中文字体按用字裁切
     cd supermart/render
     python textures.py TEX && python chiptex.py TEX
 
-首页长镜头(4 核 CPU 约 3 小时;可中断,重跑会跳过已完成的帧):
+首页长镜头(4 核 CPU 约 4 小时;可中断,重跑会跳过已完成的帧):
 
     python film.py --tex TEX --out OUT/film --n 145 --meta
     python film.py --tex TEX --out OUT/F  --n 145 --w 1344 --spp 12
     python film.py --tex TEX --out OUT/HD --us 0  --w 2400 --spp 40
     python film.py --tex TEX --out OUT/V  --n 145 --w 630  --spp 12 --portrait
-    python film.py --tex TEX --out OUT/FM --n 145 --w 1344 --spp 12 --mid 84,130
+    python film.py --tex TEX --out OUT/FM --n 145 --w 1344 --spp 12 --mid 0,143
     python film.py --tex TEX --out OUT/VM --n 145 --w 630  --spp 12 --mid 84,130 --portrait
     python filmpack.py OUT ../../public/supermart-exploded
 
