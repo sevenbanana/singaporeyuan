@@ -1,12 +1,17 @@
 # 卓迅科技 Supermart 官网重构 · 第一阶段
 
-静态首页,不依赖框架。页面在 `public/supermart-exploded/`,供审阅,地址 `/supermart-exploded/index.html`(公开、不被搜索引擎收录);本目录放模型和脚本。
+静态页面,不依赖框架。首页只做品牌展示(少文字、大画面),业务细节和表单在内页。页面在 `public/supermart-exploded/`,供审阅,地址 `/supermart-exploded/index.html`(公开、不被搜索引擎收录);本目录放模型和脚本。
 
 ```
 public/supermart-exploded/     可直接部署的页面
-  assets/content.js   文案、链接、表单设置(改内容只动这里)
+  index.html          首页:首屏 → 部件特写 → 产品 → 方案 → 联系
+  services.html       服务内页(四项业务详情,#source #integrate #optimize #recover)
+  contact.html        需求表单(?w=0–4 预选需求类型)
+  assets/content.js   产品、业务、表单文案和链接、表单设置(改内容只动这里)
   assets/site.css     设计系统(颜色、字体、间距在 :root)
-  assets/site.js      滚动时间线、产品目录、表单
+  assets/site.js      首页:滚动时间线、产品、方案场景
+  assets/inner.js     内页:业务展开、表单
+  assets/scenes/      方案场景图(-m 为手机竖版)
   assets/seq/         服务器拆解序列帧(l 桌面 / s 手机 / full 高清特写 / mask 部件遮罩)
 render/               三维模型与渲染(Blender Python,Cycles)
 scripts/fonts.py      中文字体按用字裁切
@@ -36,6 +41,8 @@ scripts/fonts.py      中文字体按用字裁切
     python supermart/render/hero.py --tex TEX --out OUT/full  --t 1     --w 2400 --spp 48
     python supermart/render/hero.py --tex TEX --out OUT/meta  --t seq41 --w 200 --meta
     python supermart/render/products.py --tex TEX --out OUT/P --w 1400 --spp 64
+    python supermart/render/hall.py --tex TEX --out OUT/H --w 2000 --spp 48
+    python supermart/render/scenes.py OUT/H public/supermart-exploded
     python supermart/render/pack.py OUT public/supermart-exploded
 
-标注线和特写焦点由三维相机投影导出(`meta.json`),改模型或机位后会自动对齐。
+特写焦点由三维相机投影导出(`meta.json`),改模型或机位后会自动对齐。
