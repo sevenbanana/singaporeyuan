@@ -54,19 +54,18 @@ function draw(){
 if(tall&&!F.p)cv.style.objectPosition='64% 50%';
 
 /* ---- 时间线 ---- */
-const film=$('#film'),stage=$('#stage'),hero=$('#hero'),beats=[...$('#beats').children],names=[...$('#sol').children],scale=$('#scale'),sl=[...scale.querySelectorAll('a')],fov=$('#fov'),shade=$('#shade'),dawn=$('#dawn'),glow=$('#glow'),fins=$('#fins');
+const film=$('#film'),stage=$('#stage'),hero=$('#hero'),beats=[...$('#beats').children],names=[...$('#names').children],scale=$('#scale'),sl=[...scale.querySelectorAll('a')],fov=$('#fov'),shade=$('#shade'),dawn=$('#dawn'),glow=$('#glow'),fins=$('#fins');
 const P=[0,.06,.44,.56,.88,.945,1],U=[0,.03,.45,.60,.90,1,1];                      // 滚动 → 镜头进度:机房段给更多行程
 const map=(x,A,B)=>{let i=1;while(i<A.length-1&&x>A[i])i++;return mix(B[i-1],B[i],clamp((x-A[i-1])/(A[i]-A[i-1])))};
 const B=[[.09,.20],[.27,.43],[.47,.56]],Q=[.59,.885],ST=[0,.14,.41,.545,.70];
 const vis=(e,o,y=0,s=1)=>{const v=o>.004;if(e._v!==v){e.style.visibility=v?'visible':'hidden';e._v=v}if(v){e.style.opacity=o.toFixed(3);e.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`}};
 let p=0,tp=0,intro=0,H=1,top=0,len=1,fs=0,live=!calm,on=-1;
-function size(){H=innerHeight;top=film.offsetTop;len=film.offsetHeight-stage.offsetHeight;fs=fins.parentElement.offsetTop;read();dirty=true}
+function size(){H=innerHeight;top=film.offsetTop;len=film.offsetHeight-stage.offsetHeight;fs=fins.parentElement.offsetTop;ringSize();read();dirty=true}
 function read(){root.classList.toggle('past',scrollY>top+len-H*.62);tp=clamp((scrollY-top)/len);wake()}
 function paint(){
   const u=map(p,P,U),q=(p<.03?intro*.05*(1-p/.03):0);pos=map(clamp(u+q),F.u,IX);fill();draw();
   const h=1-seg(p,.035,.085);vis(hero,h,-(1-h)*60);
   beats.forEach((e,i)=>{const[a,b]=B[i],x=(p-a)/(b-a);vis(e,seg(x,0,.2)*(1-seg(x,.8,1)),mix(46,-46,clamp(x)))});
-  const w=(Q[1]-Q[0])/4;names.forEach((e,i)=>{const x=(p-Q[0]-i*w)/w;vis(e,seg(x,-.04,.15)*(1-seg(x,.84,1.0)),0,Math.pow(1.9,x-.5)*.94)});
   shade.style.opacity=(p<.57?1:1-seg(p,.57,.62)).toFixed(3);dawn.style.opacity=seg(p,.922,.945).toFixed(3);
   vis(scale,1-seg(p,.88,.91));const f=map(u,F.x,F.w)*100;fov.textContent=f<1000?`${f<200?Math.round(f):Math.round(f/10)*10} mm`:`${(f/1000).toFixed(1)} m`;
   root.classList.toggle('lit',!!lit&&p<.08);
@@ -74,6 +73,34 @@ function paint(){
   scale.style.setProperty('--p',map(p,ST.concat(1),[0,.25,.5,.75,1,1]).toFixed(4));
   dirty=false;
 }
+/* ---- 方案圆环:216 根刻度在四种结构之间重组;滚动决定形态,时间让它一直转 ---- */
+const sol=$('#sol'),rg=$('#ring'),rx=rg.getContext('2d'),M=216,TAU=Math.PI*2;let RW=0,RH=0,RC=[0,0],RR=0,NX=0;
+const SHAPE=[
+  (i,t)=>{const o=i<144,n=o?i/144:(i-144)/72,a=n*TAU+(o?t*.05:-t*.09),w=Math.pow(.5+.5*Math.cos(a*2-t*1.1),3);return o?[.955-w*.04,a,a,.05+w*.10,.35+w*.65]:[.60+w*.03,a,a,.035+w*.05,.25+w*.5]},   // 算力:负载沿刻度环流动
+  (i,t)=>{const k=i%6,n=(i/6|0)/36,a=n*TAU+t*(k%2?-.10:.08)*(1.3-k*.12),r=.38+k*.116,g=Math.sin(n*TAU*(2+k%3)+k*1.7)>-.35;return[r,a,a+Math.PI/2,r*TAU/36*(g?.86:.12),g?.35+.55*(k%3===0):.3]},      // 数据中心:分层同心存储
+  (i,t)=>{const c=i/18|0,s=(i%18+.5)/18,r0=t*.035,a=c/12*TAU+r0,b=(c+5)/12*TAU+r0,x=mix(Math.cos(a),Math.cos(b),s)*.98,y=mix(Math.sin(a),Math.sin(b),s)*.98,f=((s-t*.16+c*.31)%1+1)%1;return[Math.hypot(x,y),Math.atan2(y,x),Math.atan2(Math.sin(b)-Math.sin(a),Math.cos(b)-Math.cos(a)),.07,.28+.72*Math.pow(f,8)]},  // 信息化:节点互联
+  (i,t)=>{let x,y,d,l=.045,o=.6;if(i<36){const a=i/36*TAU-t*.12;x=Math.cos(a)*.24;y=Math.sin(a)*.24;d=a+Math.PI/2;o=.9}else{const j=(i-36)%9,k=(i-36)/9|0,c=j/9*TAU+t*.03,q=.80+(j%3)*.07-.07;if(k<14){const a=k/14*TAU+t*.3,z=.085+(j%3)*.03;x=Math.cos(c)*q+Math.cos(a)*z;y=Math.sin(c)*q+Math.sin(a)*z;d=a+Math.PI/2;l=z*.3}else{const s=mix(.30,q-.17,(k-14)/5);x=Math.cos(c)*s;y=Math.sin(c)*s;d=c;l=.03;o=.25+.7*Math.pow((((k-14)/6-t*.35+j*.2)%1+1)%1,4)}}return[Math.hypot(x,y),Math.atan2(y,x),d,l,o]}   // 边缘:中心连着多个小节点
+];
+const near=(a,b,P)=>a+((((b-a)%P)+P*1.5)%P-P/2);
+function ringSize(){const r=Math.min(devicePixelRatio||1,2);RW=stage.clientWidth;RH=stage.clientHeight;rg.width=RW*r;rg.height=RH*r;rx.setTransform(r,0,0,r,0,0);
+  if(narrow.matches){const g=names[0].parentElement.offsetLeft;RR=Math.min(RW*.27,RH*.15);RC=[g+RR*1.14,RH*.47]}else{const g=document.querySelector('.brand').getBoundingClientRect().left;RR=Math.min(RH*.172,RW*.125);RC=[g+RR*1.14+1,RH*.5]}NX=RC[0]+RR*1.14+Math.max(44,RR*.42);sol.style.setProperty('--nx',NX+'px')}
+const inRing=()=>p>Q[0]-.04&&p<Q[1]+.02;
+function ring(now){
+  const e=seg(p,Q[0]-.035,Q[0]+.012),z=seg(p,Q[1]-.02,Q[1]+.015),o=e*(1-z);vis(sol,inRing()?o:0);if(!inRing()||o<.004)return;
+  const x=clamp((p-Q[0])/(Q[1]-Q[0]))*4,k=Math.min(3,x|0),m=k<3?seg(x-k,.62,1):0,t=now/1000,A=SHAPE[k],Z=SHAPE[Math.min(3,k+1)],cur=m>.5?k+1:k,R=RR*(1.5-.5*e+z*1.6),[cX,cY]=RC;
+  names.forEach((n,i)=>n.classList.toggle('on',i===cur));
+  rx.clearRect(0,0,RW,RH);rx.lineCap='round';
+  rx.strokeStyle='rgba(190,220,240,.20)';rx.lineWidth=1;rx.beginPath();rx.arc(cX,cY,R*1.14,0,TAU);rx.stroke();
+  rx.strokeStyle='#9fd8f5';rx.lineWidth=1.3;rx.beginPath();rx.arc(cX,cY,R*1.14,-TAU/4,-TAU/4+TAU*clamp(x/4,.004,1));rx.stroke();
+  rx.lineWidth=RR>170?1.5:1.25;rx.strokeStyle='#cfeaf8';
+  for(let i=0;i<M;i++){let[r,a,d,l,b]=A(i,t);
+    if(m>0){const q=Z(i,t),s=clamp(m*1.22-i/M*.22),g=s*s*(3-2*s);a=near(q[1],a,TAU);d=near(q[2],d,Math.PI);r=mix(r,q[0],g)+Math.sin(g*Math.PI)*.05*((i%4)/3-.5);a=mix(a,q[1],g);d=mix(d,q[2],g);l=mix(l,q[3],g);b=mix(b,q[4],g)}
+    const X=cX+Math.cos(a)*r*R,Y=cY+Math.sin(a)*r*R,u=Math.cos(d)*l*R/2,v=Math.sin(d)*l*R/2;rx.globalAlpha=b;rx.beginPath();rx.moveTo(X-u,Y-v);rx.lineTo(X+u,Y+v);rx.stroke()}
+  rx.globalAlpha=1;
+  if(!narrow.matches){const y=cY+(cur-1.5)*46,h=NX-14;ly=ly==null?y:ly+(y-ly)*.14;const q=ly-cY,x0=cX+Math.sqrt(Math.max(0,(R*1.14)**2-q*q));rx.strokeStyle='rgba(159,216,245,.7)';rx.lineWidth=1;rx.beginPath();rx.moveTo(x0,ly);rx.lineTo(h,ly);rx.stroke();rx.fillStyle='#cfeaf8';rx.beginPath();rx.arc(x0,ly,2.4,0,TAU);rx.fill()}
+}
+let ly=null;
+
 let raf=0,last=0;const wake=()=>{if(live&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 let t0=0,mx=0,my=0,gx=0,gy=0,lit=0;
 function loop(now){
@@ -81,9 +108,9 @@ function loop(now){
   if(intro>0&&t0){const x=clamp((now-t0)/2600);intro=1-(1-Math.pow(1-x,4))}
   if(p<.08&&lit){gx+=(mx-gx)*.09;gy+=(my-gy)*.09;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`}
   const r0=rest;rest=clamp(rest+(Math.abs(p-o)*len<1.2&&!(intro>0)?dt/260:-dt/90));
-  if(p!==o||dirty||intro>0||rest!==r0)paint();root.classList.toggle('still',p<.0015&&!(intro>0)&&rest===1);
+  if(p!==o||dirty||intro>0||rest!==r0)paint();ring(now);root.classList.toggle('still',p<.0015&&!(intro>0)&&rest===1);
   const y=scrollY+H-fs;if(y>0&&y<H*2.2)fins.style.transform=`translate3d(0,${Math.min(0,(y-H)*.45)}px,0)`;
-  if(p!==tp||dirty||rest<1||(intro>0&&t0)||(p<.08&&lit&&Math.abs(mx-gx)+Math.abs(my-gy)>.5))raf=requestAnimationFrame(loop);else if(busy.size)setTimeout(wake,60);
+  if(p!==tp||dirty||rest<1||inRing()||(intro>0&&t0)||(p<.08&&lit&&Math.abs(mx-gx)+Math.abs(my-gy)>.5))raf=requestAnimationFrame(loop);else if(busy.size)setTimeout(wake,60);
 }
 if(live){
   root.classList.add('live');size();p=tp;
