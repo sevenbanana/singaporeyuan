@@ -24,7 +24,7 @@ tabs.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1
 pick(0);
 
 /* ---- 片源:压缩数据全部常驻,解码后的画面只留当前位置附近,滚动时不解码、不占满显存 ---- */
-const N=F.n,dir=`assets/film/${tall?'p':'l'}/`,blob=Array(N),bmp=new Map,busy=new Set,KEY=12;
+const N=F.u.length,IX=F.u.map((_,i)=>i),dir=`assets/film/${tall?'p':'l'}/`,blob=Array(N),bmp=new Map,busy=new Set,KEY=12;
 const url=i=>dir+String(i).padStart(3,'0')+'.webp?v='+F.v;
 const decode=b=>window.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const m=new Image;m.onload=()=>r(m);m.onerror=x;m.src=URL.createObjectURL(b)});
 let pos=0,vel=0,dirty=true;
@@ -41,10 +41,10 @@ async function load(){
 }
 
 /* ---- 画面:相邻两帧按小数位置融合,慢速滚动也连续 ---- */
-const cv=$('#cv'),cx=cv.getContext('2d',{alpha:false});let shown=-1;
+const cv=$('#cv'),cx=cv.getContext('2d',{alpha:false});let shown=-1,rest=0;                                      // rest:停下来时收敛到最近的一帧,不留重影
 function draw(){
   const i=Math.floor(pos),t=pos-i,a=bmp.get(i),b=bmp.get(i+1);let m=a,k=0;
-  if(a&&b)k=t;else if(!a){let d=1;for(;d<N&&!m;d++)m=bmp.get(i-d)||bmp.get(i+d)}
+  if(a&&b){k=seg(t,.2,.8);k=mix(k,k<.5?0:1,rest)}else if(!a){let d=1;for(;d<N&&!m;d++)m=bmp.get(i-d)||bmp.get(i+d)}
   if(!m)return;const id=(a?i:-9)+k;if(id===shown&&!dirty)return;shown=id;
   if(cv.width!==m.width){cv.width=m.width;cv.height=m.height}
   cx.globalAlpha=1;cx.drawImage(m,0,0);if(k>.02){cx.globalAlpha=k;cx.drawImage(b,0,0)}
@@ -61,12 +61,12 @@ let p=0,tp=0,intro=0,H=1,top=0,len=1,fs=0,live=!calm,on=-1;
 function size(){H=innerHeight;top=film.offsetTop;len=film.offsetHeight-stage.offsetHeight;fs=fins.parentElement.offsetTop;read();dirty=true}
 function read(){root.classList.toggle('past',scrollY>top+len-H*.62);tp=clamp((scrollY-top)/len);wake()}
 function paint(){
-  const u=map(p,P,U),q=(p<.03?intro*.05*(1-p/.03):0);pos=clamp(u+q)*(N-1);fill();draw();
+  const u=map(p,P,U),q=(p<.03?intro*.05*(1-p/.03):0);pos=map(clamp(u+q),F.u,IX);fill();draw();
   const h=1-seg(p,.035,.085);vis(hero,h,-(1-h)*60);
   beats.forEach((e,i)=>{const[a,b]=B[i],x=(p-a)/(b-a);vis(e,seg(x,0,.2)*(1-seg(x,.8,1)),mix(46,-46,clamp(x)))});
-  const w=(Q[1]-Q[0])/4;names.forEach((e,i)=>{const x=(p-Q[0]-i*w)/w;vis(e,seg(x,-.06,.24)*(1-seg(x,.74,1.02)),0,Math.pow(1.9,x-.5)*.94)});
+  const w=(Q[1]-Q[0])/4;names.forEach((e,i)=>{const x=(p-Q[0]-i*w)/w;vis(e,seg(x,-.04,.15)*(1-seg(x,.84,1.0)),0,Math.pow(1.9,x-.5)*.94)});
   shade.style.opacity=(p<.57?1:1-seg(p,.57,.62)).toFixed(3);dawn.style.opacity=seg(p,.922,.945).toFixed(3);
-  vis(scale,1-seg(p,.88,.91));const f=map(u*(N-1),F.x,F.w)*100;fov.textContent=f<1000?`${f<200?Math.round(f):Math.round(f/10)*10} mm`:`${(f/1000).toFixed(1)} m`;
+  vis(scale,1-seg(p,.88,.91));const f=map(u,F.x,F.w)*100;fov.textContent=f<1000?`${f<200?Math.round(f):Math.round(f/10)*10} mm`:`${(f/1000).toFixed(1)} m`;
   root.classList.toggle('lit',!!lit&&p<.08);
   let k=0;ST.forEach((s,i)=>{if(p>=s-.03)k=i});if(k!==on){on=k;sl.forEach((a,i)=>i===k?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'))}
   scale.style.setProperty('--p',map(p,ST.concat(1),[0,.25,.5,.75,1,1]).toFixed(4));
@@ -78,9 +78,10 @@ function loop(now){
   const dt=Math.min(64,now-last);last=now;raf=0;const d=tp-p,o=p;p=Math.abs(d)<.00004?tp:p+d*(1-Math.exp(-dt/110));vel=p-o||vel;
   if(intro>0&&t0){const x=clamp((now-t0)/2600);intro=1-(1-Math.pow(1-x,4))}
   if(p<.08&&lit){gx+=(mx-gx)*.09;gy+=(my-gy)*.09;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`}
-  if(p!==o||dirty||intro>0)paint();
+  const r0=rest;rest=clamp(rest+(Math.abs(p-o)*len<1.2&&!(intro>0)?dt/260:-dt/90));
+  if(p!==o||dirty||intro>0||rest!==r0)paint();root.classList.toggle('still',p<.0015&&!(intro>0)&&rest===1);
   const y=scrollY+H-fs;if(y>0&&y<H*2.2)fins.style.transform=`translate3d(0,${Math.min(0,(y-H)*.45)}px,0)`;
-  if(p!==tp||dirty||(intro>0&&t0)||(p<.08&&lit&&Math.abs(mx-gx)+Math.abs(my-gy)>.5))raf=requestAnimationFrame(loop);else if(busy.size)setTimeout(wake,60);
+  if(p!==tp||dirty||rest<1||(intro>0&&t0)||(p<.08&&lit&&Math.abs(mx-gx)+Math.abs(my-gy)>.5))raf=requestAnimationFrame(loop);else if(busy.size)setTimeout(wake,60);
 }
 if(live){
   root.classList.add('live');size();p=tp;

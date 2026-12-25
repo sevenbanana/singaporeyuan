@@ -2,7 +2,7 @@
 用法: python film.py --tex TEX --out OUT/f --n 181 [--part 0/2] [--us 0,.1,.5] --w 1600 --spp 32"""
 import sys,os,json,argparse; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lib; from lib import *; import server,studio,bmesh
-p=argparse.ArgumentParser(); p.add_argument('--tex'); p.add_argument('--out'); p.add_argument('--n',type=int,default=181); p.add_argument('--part',default='0/1'); p.add_argument('--us'); p.add_argument('--w',type=int,default=1600); p.add_argument('--spp',type=int,default=32); p.add_argument('--meta',action='store_true'); p.add_argument('--portrait',action='store_true'); a=p.parse_args(); lib.TEX=a.tex
+p=argparse.ArgumentParser(); p.add_argument('--tex'); p.add_argument('--out'); p.add_argument('--n',type=int,default=181); p.add_argument('--part',default='0/1'); p.add_argument('--us'); p.add_argument('--w',type=int,default=1600); p.add_argument('--spp',type=int,default=32); p.add_argument('--meta',action='store_true'); p.add_argument('--mid',help='只渲染 a..b 帧之间的中间帧,如 84,130'); p.add_argument('--portrait',action='store_true'); a=p.parse_args(); lib.TEX=a.tex
 reset(); mats(); C=bpy.context; D=bpy.data
 sm=lambda x:(lambda t:t*t*t*(t*(6*t-15)+10))(min(1,max(0,x))); seg=lambda u,q,r:sm((u-q)/(r-q))
 mat('floor',(.030,.036,.045),0,.14,coat=.5); mat('wall',(.02,.026,.036),0,.6); mat('led',(0,0,0),0,.4,emit=(.30,.72,1),power=4.5); mat('tim',(.02,.024,.03),0,.5,grain=.1); mat('hbm',(.03,.034,.042),0,.22,coat=.6)
@@ -105,8 +105,10 @@ def pose(u):
     return dist*36/cd.lens
 us=[float(x) for x in a.us.split(',')] if a.us else [i/(a.n-1) for i in range(a.n)]; k,n=map(int,a.part.split('/'))
 if a.meta: json.dump([round(pose(u),3) for u in us],open(a.out+'.json','w')); sys.exit()
+if a.mid: lo,hi=map(int,a.mid.split(',')); us=[(i+.5)/(a.n-1) for i in range(a.n-1)]
 order=sorted(range(len(us)),key=lambda i:(-math.gcd(i,16) if i else -99,i))   # 先粗后细
 for i in order:
+    if a.mid and not lo<=i<hi: continue
     u=us[i]
     fn=f'{a.out}_{i:03d}.png'
     if i%n!=k or os.path.exists(fn): continue
