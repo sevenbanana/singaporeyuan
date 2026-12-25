@@ -1,6 +1,6 @@
 from lib import *
 import lib
-def build():
+def build(bare=None):   # bare: 该 x 处的 CPU 不装顶盖,由 film.py 放芯片特写模型
     R=random.Random(4); g={k:G(k) for k in('tray','board','cpu','mem','gpu','switch','fan','ssd','psu','lid')}
     W,D,H=4.40,7.80,1.76; t=.024
     # ---- 机箱 ----
@@ -24,8 +24,8 @@ def build():
     # ---- 主板 ----
     B=g['board']; pcb(0,-.62,.16,W-.18,2.92,.03,'pcb_main',B); cx=(-1.04,1.04); y0=-.72
     for x in cx:
-        boxes([(x,y0,.19,.84,1.16,.06)],'steel',B,.008); boxes([(x,y0,.235,.66,.86,.05)],'silver',B,.012,3); boxes([(x,y0,.205,.74,.98,.05)],'substrate',B,.003)
-        text('CPU',(x,y0,.2605),.12,'mark',B)
+        boxes([(x,y0,.19,.84,1.16,.06)],'steel',B,.008); boxes([(x,y0,.205,.74,.98,.05)],'substrate',B,.003)
+        if x!=bare: boxes([(x,y0,.235,.66,.86,.05)],'silver',B,.012,3); text('CPU',(x,y0,.2605),.12,'mark',B)
         sl=[x+s*(.505+i*.066) for s in(-1,1) for i in range(8)]
         boxes([(a,y0,.195,.040,1.42,.07) for a in sl],'black',B,.005); boxes([(a,y0+s*.72,.24,.034,.05,.16) for a in sl for s in(-1,1)],'label',B,.006)
         boxes([(x-.42+i*.105,y0+.90,.205,.085,.085,.09) for i in range(9)],'chip',B,.010); boxes([(x-.42+i*.105,y0+1.01,.175,.06,.06,.025) for i in range(9)],'chip',B,.003)
