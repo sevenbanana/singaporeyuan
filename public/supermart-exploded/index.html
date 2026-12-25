@@ -85,7 +85,7 @@
 <link rel="icon" href="assets/favicon.png">
 <meta name="theme-color" content="#050A13">
 <link rel="preload" href="assets/fonts/sc-360.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -106,63 +106,48 @@
 </header>
 
 <main id="top">
-<!-- 首屏 → 拆解 → 合拢 → 产品目录，共用一个舞台 -->
-<div class="track" id="track">
+<!-- 一镜到底:芯片 → 组装 → 入柜 → 机房,画面随滚动推进 -->
+<div class="film" id="film">
   <div class="stage" id="stage">
-    <div class="space" aria-hidden="true"></div>
-    <div class="rig" id="rig">
-      <div class="rig-in" id="rigIn">
-        <img class="still" src="assets/hero.webp" width="1500" height="1500" alt="4U 八卡 GPU 服务器拆解图：上盖、GPU 加速卡、双路 CPU 散热器、内存、风扇墙、硬盘与机箱逐层分离" fetchpriority="high">
-        <canvas id="cv" width="1500" height="1500" aria-hidden="true"></canvas>
-        <div class="relit" id="relit" aria-hidden="true"></div>
-        <div class="sweep" aria-hidden="true"></div>
-      </div>
-    </div>
-
-    <section class="hero" id="hero" aria-labelledby="h1">
-      <div class="wrap hero-in">
-        <h1 id="h1"><span><em>从一枚芯片，</em></span><span><em class="ice">到数字基础设施。</em></span></h1>
-        <p class="lead">为算力时代，构建可靠的硬件底座。</p>
-        <p class="acts"><a class="btn" href="#solutions">了解方案 <i aria-hidden="true">→</i></a></p>
-      </div>
-    </section>
-
+    <picture class="poster"><source media="(max-aspect-ratio:4/5)" srcset="assets/film/poster-p.webp"><img src="assets/film/poster.webp" width="2400" height="1350" fetchpriority="high" alt="芯片特写：裸晶、存储堆叠与封装基板"></picture>
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <div class="shade" id="shade" aria-hidden="true"></div>
+    <section class="hero" id="hero" aria-labelledby="h1"><div class="wrap">
+      <h1 id="h1"><span><em>从一枚芯片，</em></span><span><em>到数字基础设施。</em></span></h1>
+      <p class="lead">为算力时代，构建可靠的硬件底座。</p>
+      <p class="acts"><a class="btn" href="#solutions">了解方案 <i aria-hidden="true">→</i></a></p>
+    </div></section>
     <div class="beats" id="beats">
-      <article><h2>算力，<br>由此开始。</h2></article>
-      <article><h2>数据，<br>时刻就绪。</h2></article>
-      <article><h2>每一层，<br>都经得起推敲。</h2></article>
+      <h2>算力，<br>由此开始。</h2>
+      <h2>每一层，<br>都经得起推敲。</h2>
+      <h2>数据，<br>时刻就绪。</h2>
     </div>
-
-    <section class="cat" id="cat" aria-labelledby="cath">
-      <div class="wrap cat-in">
-        <header class="cat-h"><h2 id="cath">产品</h2></header>
-        <div class="cat-l" id="catl" role="tablist" aria-label="产品分类"></div>
-        <div class="cat-v" id="catv" role="tabpanel" aria-live="polite">
-          <div class="shots" id="shots"></div>
-          <a class="lnk" href="https://www.supermarthk.com/products">产品中心 <i aria-hidden="true">→</i></a>
-        </div>
-      </div>
-    </section>
+    <section class="sol" id="sol" aria-label="方案"><h2>AI 算力中心</h2><h2>企业数据中心</h2><h2>政企信息化</h2><h2>智慧园区与边缘节点</h2></section>
+    <nav class="scale" id="scale" aria-label="镜头位置"><div class="wrap"><p class="tag"><span>视野</span><b id="fov">54 mm</b></p><ol><li><a href="#s0">芯片</a></li><li><a href="#s1">主板</a></li><li><a href="#s2">服务器</a></li><li><a href="#s3">机柜</a></li><li><a href="#s4">机房</a></li></ol></div></nav>
+    <div class="dawn" id="dawn" aria-hidden="true"></div>
   </div>
-  <span class="anchor" id="products"></span>
+  <span class="anchor" id="solutions"></span>
 </div>
 
-<section class="sol" id="solutions" aria-labelledby="solh">
-  <div class="sol-s">
-    <div class="sol-v" aria-hidden="true"><picture class="on"><source media="(max-width:860px)" srcset="assets/scenes/ai-m.webp"><img src="assets/scenes/ai.webp" width="2000" height="1125" loading="lazy" decoding="async" alt=""></picture><picture><source media="(max-width:860px)" srcset="assets/scenes/dc-m.webp"><img src="assets/scenes/dc.webp" width="2000" height="1125" loading="lazy" decoding="async" alt=""></picture><picture><source media="(max-width:860px)" srcset="assets/scenes/gov-m.webp"><img src="assets/scenes/gov.webp" width="2000" height="1125" loading="lazy" decoding="async" alt=""></picture><picture><source media="(max-width:860px)" srcset="assets/scenes/edge-m.webp"><img src="assets/scenes/edge.webp" width="2000" height="1125" loading="lazy" decoding="async" alt=""></picture></div>
-    <div class="wrap sol-in">
-      <h2 id="solh">方案</h2>
-      <div class="sol-l" id="soll"><button type="button" aria-current="true">AI 算力中心</button><button type="button">企业数据中心</button><button type="button">政企信息化</button><button type="button">智慧园区与边缘节点</button></div>
+<section class="cat" id="products" aria-labelledby="cath">
+  <div class="wrap cat-in">
+    <header class="cat-h"><h2 id="cath">产品</h2></header>
+    <div class="cat-l" id="catl" role="tablist" aria-label="产品分类"></div>
+    <div class="cat-v" id="catv" role="tabpanel" aria-live="polite">
+      <div class="shots" id="shots"></div>
+      <a class="lnk" href="https://www.supermarthk.com/products">产品中心 <i aria-hidden="true">→</i></a>
     </div>
   </div>
 </section>
 
-<section class="fin" id="contact" aria-labelledby="finh">
+<section class="fin" id="contact" aria-labelledby="finh"><div class="fin-s" id="fins">
+  <img src="assets/film/end.webp" width="1344" height="756" loading="lazy" alt="">
   <div class="wrap">
-    <h2 id="finh"><span>下一座基础设施，</span><span class="ice">从一次对话开始。</span></h2>
+    <h2 id="finh"><span>下一座基础设施，</span><span>从一次对话开始。</span></h2>
     <p class="acts"><a class="btn" href="contact.html">联系我们 <i aria-hidden="true">→</i></a></p>
   </div>
-</section>
+</div></section>
 </main>
 
 <footer class="ft"><div class="wrap">
@@ -174,9 +159,9 @@
   </div>
   <p class="legal"><span>© 2026 卓迅科技</span><a href="https://beian.miit.gov.cn/">粤ICP备2026150386号</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002018139">粤公网安备44030002018139号</a></p>
 </div></footer>
-<script src="assets/content.js?v=2"></script>
-<script src="assets/seq.js?v=2"></script>
-<script src="assets/common.js?v=2"></script>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/content.js?v=3"></script>
+<script src="assets/film/film.js?v=3"></script>
+<script src="assets/common.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>

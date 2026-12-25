@@ -4,15 +4,15 @@
 
 ```
 public/supermart-exploded/     可直接部署的页面
-  index.html          首页:首屏 → 部件特写 → 产品 → 方案 → 联系
+  index.html          首页:一镜到底(芯片 → 组装 → 入柜 → 机房)→ 产品 → 联系
   services.html       服务内页(四项业务详情,#source #integrate #optimize #recover)
   contact.html        需求表单(?w=0–4 预选需求类型)
   assets/content.js   产品、业务、表单文案和链接、表单设置(改内容只动这里)
   assets/site.css     设计系统(颜色、字体、间距在 :root)
-  assets/site.js      首页:滚动时间线、产品、方案场景
+  assets/site.js      首页:长镜头播放引擎(后台解码、相邻帧融合)、滚动时间线、产品
   assets/inner.js     内页:业务展开、表单
-  assets/scenes/      方案场景图(-m 为手机竖版)
-  assets/seq/         服务器拆解序列帧(l 桌面 / s 手机 / full 高清特写 / mask 部件遮罩)
+  assets/film/        长镜头画面(l 横版 / p 手机竖版 / film.js 帧位置)
+  assets/seq/         服务页右侧的拆解图序列(l 桌面 / s 手机)
 render/               三维模型与渲染(Blender Python,Cycles)
 scripts/fonts.py      中文字体按用字裁切
 ```
@@ -34,15 +34,18 @@ scripts/fonts.py      中文字体按用字裁切
 ## 重新渲染
 
     pip install bpy pillow numpy fonttools
-    python supermart/render/textures.py TEX
-    python supermart/render/hero.py --tex TEX --out OUT/seq   --t seq41 --w 1500 --spp 48
-    python supermart/render/hero.py --tex TEX --out OUT/relit --t 0.5   --w 1500 --spp 64 --relit
-    python supermart/render/hero.py --tex TEX --out OUT/m     --t 1     --w 1500 --masks
-    python supermart/render/hero.py --tex TEX --out OUT/full  --t 1     --w 2400 --spp 48
-    python supermart/render/hero.py --tex TEX --out OUT/meta  --t seq41 --w 200 --meta
-    python supermart/render/products.py --tex TEX --out OUT/P --w 1400 --spp 64
-    python supermart/render/hall.py --tex TEX --out OUT/H --w 2000 --spp 48
-    python supermart/render/scenes.py OUT/H public/supermart-exploded
-    python supermart/render/pack.py OUT public/supermart-exploded
+    cd supermart/render
+    python textures.py TEX && python chiptex.py TEX
 
-特写焦点由三维相机投影导出(`meta.json`),改模型或机位后会自动对齐。
+首页长镜头(4 核 CPU 约 3 小时;可中断,重跑会跳过已完成的帧):
+
+    python film.py --tex TEX --out OUT/film --n 145 --meta
+    python film.py --tex TEX --out OUT/F  --n 145 --w 1344 --spp 12
+    python film.py --tex TEX --out OUT/HD --us 0  --w 2400 --spp 40
+    python film.py --tex TEX --out OUT/V  --n 145 --w 630  --spp 12 --portrait
+    python film.py --tex TEX --out OUT/FM --n 145 --w 1344 --spp 12 --mid 84,130
+    python film.py --tex TEX --out OUT/VM --n 145 --w 630  --spp 12 --mid 84,130 --portrait
+    python filmpack.py OUT ../../public/supermart-exploded
+
+镜头路线、部件进场和灯光都在 `film.py` 里按进度 u(0–1)写;先用 `--us 0,.2,.5 --w 640 --spp 10` 出草图。
+产品图用 `products.py`,服务页拆解图用 `hero.py`,由 `pack.py` 打包。
