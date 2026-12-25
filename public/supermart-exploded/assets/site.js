@@ -24,7 +24,7 @@ tabs.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1
 pick(0);
 
 /* ---- 片源:压缩数据全部常驻,解码后的画面只留当前位置附近,滚动时不解码、不占满显存 ---- */
-const N=F.u.length,IX=F.u.map((_,i)=>i),dir=`assets/film/${tall?'p':'l'}/`,blob=Array(N),bmp=new Map,busy=new Set,KEY=12;
+const N=F.u.length,IX=F.u.map((_,i)=>i),dir=`assets/film/${tall&&F.p?'p':'l'}/`,blob=Array(N),bmp=new Map,busy=new Set,KEY=12;
 const url=i=>dir+String(i).padStart(3,'0')+'.webp?v='+F.v;
 const decode=b=>window.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const m=new Image;m.onload=()=>r(m);m.onerror=x;m.src=URL.createObjectURL(b)});
 let pos=0,vel=0,dirty=true;
@@ -50,6 +50,8 @@ function draw(){
   cx.globalAlpha=1;cx.drawImage(m,0,0);if(k>.02){cx.globalAlpha=k;cx.drawImage(b,0,0)}
   root.classList.add('ready');
 }
+
+if(tall&&!F.p)cv.style.objectPosition='64% 50%';
 
 /* ---- 时间线 ---- */
 const film=$('#film'),stage=$('#stage'),hero=$('#hero'),beats=[...$('#beats').children],names=[...$('#sol').children],scale=$('#scale'),sl=[...scale.querySelectorAll('a')],fov=$('#fov'),shade=$('#shade'),dawn=$('#dawn'),glow=$('#glow'),fins=$('#fins');

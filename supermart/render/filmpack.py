@@ -10,6 +10,6 @@ for d,k in(('l',1),('p',2)):
     if d=='p' and len(V)<N: print('竖版未齐,跳过'); continue
     os.makedirs(f'{A}/{d}'); print(d,len(P),sum(ThreadPoolExecutor(4).map(enc,[(q[k],f'{A}/{d}/{i:03d}.webp',74) for i,q in enumerate(P)]))//1024,'KB')
     for f in sorted(glob.glob(f'{A}/{d}/*.webp')): h.update(open(f,'rb').read())
-enc((f'{r}/HD_000.png',A+'/poster.webp',84)); enc((F[112],A+'/end.webp',82)); enc((V.get(0) or F[0],A+'/poster-p.webp',86))
+enc((f'{r}/HD_000.png',A+'/poster.webp',84)); enc((F[112],A+'/end.webp',82)); p0=Image.open(V[0] if len(V)==N else r+'/HD_000.png').convert('RGB'); w,k=p0.size; p0=p0 if len(V)==N else p0.crop((int((w-k*.5625)*.64),0,int((w-k*.5625)*.64+k*.5625),k)); p0.save(A+'/poster-p.webp',quality=86,method=6)
 m=json.load(open(r+'/film.json')); x=range(0,N,4)
-open(A+'/film.js','w').write('/* 由 supermart/render/filmpack.py 生成:u 每帧在镜头中的位置,x/w 画面宽度(×100 mm) */\nwindow.SM_FILM='+json.dumps({'v':h.hexdigest()[:6],'u':[round(q[0]/(N-1),5) for q in P],'x':[round(i/(N-1),4) for i in x],'w':[round(m[i],2) for i in x]},separators=(',',':'))+';\n')
+open(A+'/film.js','w').write('/* 由 supermart/render/filmpack.py 生成:u 每帧在镜头中的位置,x/w 画面宽度(×100 mm) */\nwindow.SM_FILM='+json.dumps({'v':h.hexdigest()[:6],'p':int(len(V)==N),'u':[round(q[0]/(N-1),5) for q in P],'x':[round(i/(N-1),4) for i in x],'w':[round(m[i],2) for i in x]},separators=(',',':'))+';\n')
